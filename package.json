@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "questions:import": "tsx scripts/questions.ts import",
     "questions:check": "tsx scripts/questions.ts check",
-    "questions:export": "tsx scripts/questions.ts export"
+    "questions:export": "tsx scripts/questions.ts export",
+    "questions:new-cert": "tsx scripts/questions.ts new-cert"
   },
   "dependencies": {
     "next": "16.5.1",

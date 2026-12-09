@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { QuestionView } from "@/components/question-view";
 import { Badge, ButtonLink, Card, PageTitle, ProgressBar, cn, pct } from "@/components/ui";
+import { certHref } from "@/lib/routes";
 import { useHistory } from "@/lib/storage/store";
 
 type Filter = "all" | "incorrect" | "flagged";
@@ -13,9 +14,9 @@ function formatDuration(ms: number) {
   return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`;
 }
 
-export function ResultView() {
+export function ResultView({ certId }: { certId: string }) {
   const id = useSearchParams().get("id");
-  const history = useHistory();
+  const history = useHistory(certId);
   const [filter, setFilter] = useState<Filter>("all");
 
   if (history === undefined) return null;
@@ -26,7 +27,7 @@ export function ResultView() {
       <Card className="mx-auto max-w-md text-center">
         <p className="font-medium">Result not found.</p>
         <p className="mt-1 text-sm text-zinc-500">Results are stored in the browser you took the exam in.</p>
-        <ButtonLink href="/progress" className="mt-4">
+        <ButtonLink href={certHref(certId, "/progress")} className="mt-4">
           See your progress
         </ButtonLink>
       </Card>
@@ -90,14 +91,14 @@ export function ResultView() {
 
       <div className="flex flex-wrap gap-3">
         {incorrectCount > 0 && (
-          <ButtonLink href={`/practice?retry=${encodeURIComponent(record.id)}`}>
+          <ButtonLink href={certHref(certId, `/practice?retry=${encodeURIComponent(record.id)}`)}>
             Practise the {incorrectCount} missed {incorrectCount === 1 ? "question" : "questions"}
           </ButtonLink>
         )}
-        <ButtonLink href={isMock ? "/exam" : "/practice"} variant="secondary">
+        <ButtonLink href={certHref(certId, isMock ? "/exam" : "/practice")} variant="secondary">
           {isMock ? "New mock exam" : "New practice session"}
         </ButtonLink>
-        <ButtonLink href="/progress" variant="ghost">
+        <ButtonLink href={certHref(certId, "/progress")} variant="ghost">
           Progress
         </ButtonLink>
       </div>

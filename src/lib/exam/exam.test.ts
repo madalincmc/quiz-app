@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { rawChapters, rawQuestions } from "@/content";
-import { validateBank, type Chapter, type Question } from "@/lib/content/schema";
+import { rawCerts } from "@/content";
+import { validateBank, validateCert, type Chapter, type Question } from "@/lib/content/schema";
 import { allocateByWeight, buildMockExam, buildPractice, toPublicQuestion } from "./generator";
 import { feedbackFor, grade, isCorrect } from "./scoring";
 
@@ -32,9 +32,15 @@ function makeBank(perChapter: Record<string, number>, weights: Record<string, nu
   return { chapters, questions };
 }
 
-describe("question bank", () => {
-  it("is valid", () => {
-    expect(() => validateBank(rawChapters, rawQuestions)).not.toThrow();
+describe("question banks", () => {
+  it("are all valid, with unique certification ids", () => {
+    const certs = rawCerts.map(({ cert, questions }) => validateCert(cert, questions));
+    expect(certs.length).toBeGreaterThan(0);
+    expect(new Set(certs.map((c) => c.id)).size).toBe(certs.length);
+  });
+
+  it("rejects an invalid certification config", () => {
+    expect(() => validateCert({ id: "Bad Id", chapters: [] }, [])).toThrow(/invalid/);
   });
 
   it("rejects a correct answer that is not an option", () => {
@@ -97,10 +103,12 @@ describe("buildMockExam", () => {
     expect(exam.every((q) => !seen.has(q.id))).toBe(true);
   });
 
-  it("works with the real bank", () => {
-    const { chapters, questions } = validateBank(rawChapters, rawQuestions);
-    const exam = buildMockExam(chapters, questions, 70, seeded());
-    expect(exam.length).toBe(Math.min(70, questions.length));
+  it("works with every real bank", () => {
+    for (const { cert, questions: raw } of rawCerts) {
+      const c = validateCert(cert, raw);
+      const exam = buildMockExam(c.chapters, c.questions, c.exam.questionCount, seeded());
+      expect(exam.length).toBe(Math.min(c.exam.questionCount, c.questions.length));
+    }
   });
 });
 

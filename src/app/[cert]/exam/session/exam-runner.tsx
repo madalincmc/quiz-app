@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { gradeAttempt } from "@/actions/quiz";
 import { QuestionView, toggleSelection } from "@/components/question-view";
 import { Button, ButtonLink, Card, cn } from "@/components/ui";
+import { certHref } from "@/lib/routes";
 import { useNow } from "@/lib/use-now";
 import { addAttempt, clearActiveExam, getActiveExam, saveActiveExam, useActiveExam, type ActiveExam } from "@/lib/storage/store";
 
@@ -18,9 +19,9 @@ function formatTime(ms: number) {
   return h ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
 }
 
-export function ExamRunner() {
+export function ExamRunner({ certId }: { certId: string }) {
   const router = useRouter();
-  const exam = useActiveExam();
+  const exam = useActiveExam(certId);
   const now = useNow();
   const [reviewing, setReviewing] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -28,23 +29,24 @@ export function ExamRunner() {
   const submittedRef = useRef(false);
 
   const update = useCallback((fn: (e: ActiveExam) => ActiveExam) => {
-    const current = getActiveExam();
-    if (current) saveActiveExam(fn(current));
-  }, []);
+    const current = getActiveExam(certId);
+    if (current) saveActiveExam(certId, fn(current));
+  }, [certId]);
 
   const submit = useCallback(async () => {
-    const current = getActiveExam();
+    const current = getActiveExam(certId);
     if (!current || submittedRef.current) return;
     submittedRef.current = true;
     setSubmitting(true);
     setError(null);
     try {
       const result = await gradeAttempt({
+        certId,
         questionIds: current.questions.map((q) => q.id),
         answers: current.answers,
       });
       const id = current.id;
-      addAttempt({
+      addAttempt(certId, {
         id,
         mode: "mock",
         label: "Mock exam",
@@ -55,23 +57,23 @@ export function ExamRunner() {
         flagged: current.flagged,
         result,
       });
-      clearActiveExam();
-      router.replace(`/results?id=${encodeURIComponent(id)}`);
+      clearActiveExam(certId);
+      router.replace(certHref(certId, `/results?id=${encodeURIComponent(id)}`));
     } catch {
       submittedRef.current = false;
       setSubmitting(false);
       setError("Could not submit your exam. Check your connection and try again — your answers are saved.");
     }
-  }, [router]);
+  }, [router, certId]);
 
   // Countdown + auto-submit when time is up
   useEffect(() => {
     const id = setInterval(() => {
-      const current = getActiveExam();
+      const current = getActiveExam(certId);
       if (current && Date.now() >= current.endsAt) void submit();
     }, 1000);
     return () => clearInterval(id);
-  }, [submit]);
+  }, [submit, certId]);
   const timeLeft = exam && now ? exam.endsAt - now : null;
 
   // Keyboard shortcuts
@@ -80,7 +82,7 @@ export function ExamRunner() {
       if (e.metaKey || e.ctrlKey || e.altKey || reviewing || submitting) return;
       const target = e.target as HTMLElement | null;
       if (target && ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) return;
-      const ex = getActiveExam();
+      const ex = getActiveExam(certId);
       if (!ex) return;
       const q = ex.questions[ex.current];
       if (/^[1-8]$/.test(e.key)) {
@@ -96,7 +98,7 @@ export function ExamRunner() {
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [update, reviewing, submitting]);
+  }, [update, reviewing, submitting, certId]);
 
   if (exam === undefined) return null;
 
@@ -108,7 +110,7 @@ export function ExamRunner() {
     return (
       <Card className="mx-auto max-w-md text-center">
         <p className="font-medium">No exam in progress.</p>
-        <ButtonLink href="/exam" className="mt-4">
+        <ButtonLink href={certHref(certId, "/exam")} className="mt-4">
           Start a mock exam
         </ButtonLink>
       </Card>

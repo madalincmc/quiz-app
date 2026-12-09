@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { EXAM_CONFIG } from "@/config/exam";
 import { Badge, Button, ButtonLink, Card, PageTitle, ProgressBar, pct } from "@/components/ui";
-import type { ChapterSummary } from "@/lib/exam/types";
+import type { CertInfo, ChapterSummary } from "@/lib/exam/types";
+import { certHref } from "@/lib/routes";
 import { clearHistory, missedQuestionIds, useHistory, type AttemptRecord } from "@/lib/storage/store";
 
 /** Mastery = share of seen questions whose most recent answer was correct. */
@@ -23,8 +23,8 @@ function chapterMastery(history: AttemptRecord[], chapters: ChapterSummary[]) {
   });
 }
 
-export function ProgressView({ chapters }: { chapters: ChapterSummary[] }) {
-  const history = useHistory();
+export function ProgressView({ cert, chapters }: { cert: CertInfo; chapters: ChapterSummary[] }) {
+  const history = useHistory(cert.id);
   const [confirmClear, setConfirmClear] = useState(false);
 
   if (history === undefined) return null;
@@ -37,8 +37,8 @@ export function ProgressView({ chapters }: { chapters: ChapterSummary[] }) {
           <p className="font-medium">No attempts yet.</p>
           <p className="mt-1 text-sm text-zinc-500">Take a mock exam or a practice session and your results will show up here.</p>
           <div className="mt-4 flex justify-center gap-3">
-            <ButtonLink href="/exam">Mock exam</ButtonLink>
-            <ButtonLink href="/practice" variant="secondary">
+            <ButtonLink href={certHref(cert.id, "/exam")}>Mock exam</ButtonLink>
+            <ButtonLink href={certHref(cert.id, "/practice")} variant="secondary">
               Practice
             </ButtonLink>
           </div>
@@ -58,7 +58,7 @@ export function ProgressView({ chapters }: { chapters: ChapterSummary[] }) {
 
   return (
     <div className="space-y-8">
-      <PageTitle title="Progress" subtitle="Saved in this browser." />
+      <PageTitle title="Progress" subtitle={`${cert.title} · saved in this browser.`} />
 
       <div className="grid gap-4 sm:grid-cols-4">
         {[
@@ -83,7 +83,7 @@ export function ProgressView({ chapters }: { chapters: ChapterSummary[] }) {
               .map((c) => (
                 <div key={c.id}>
                   <div className="mb-1 flex justify-between gap-2 text-sm">
-                    <Link href={`/practice?chapter=${c.id}`} className="hover:underline">
+                    <Link href={certHref(cert.id, `/practice?chapter=${c.id}`)} className="hover:underline">
                       {c.title}
                     </Link>
                     <span className="shrink-0 tabular-nums text-zinc-500">
@@ -92,7 +92,7 @@ export function ProgressView({ chapters }: { chapters: ChapterSummary[] }) {
                   </div>
                   <ProgressBar
                     value={c.mastery}
-                    tone={c.mastery >= EXAM_CONFIG.passingScore ? "emerald" : c.mastery >= 0.5 ? "amber" : "red"}
+                    tone={c.mastery >= cert.exam.passingScore ? "emerald" : c.mastery >= 0.5 ? "amber" : "red"}
                   />
                 </div>
               ))}
@@ -108,7 +108,7 @@ export function ProgressView({ chapters }: { chapters: ChapterSummary[] }) {
               : "Nothing to retry. Every question you've seen was answered correctly the last time."}
           </p>
           {missed.length > 0 && (
-            <ButtonLink href="/practice?missed=all" className="mt-4 self-start">
+            <ButtonLink href={certHref(cert.id, "/practice?missed=all")} className="mt-4 self-start">
               Practise missed questions
             </ButtonLink>
           )}
@@ -120,7 +120,7 @@ export function ProgressView({ chapters }: { chapters: ChapterSummary[] }) {
         <ul className="divide-y divide-zinc-200 dark:divide-zinc-800">
           {history.map((r) => (
             <li key={r.id}>
-              <Link href={`/results?id=${encodeURIComponent(r.id)}`} className="flex items-center justify-between gap-4 py-3 hover:bg-zinc-50 dark:hover:bg-zinc-800/50">
+              <Link href={certHref(cert.id, `/results?id=${encodeURIComponent(r.id)}`)} className="flex items-center justify-between gap-4 py-3 hover:bg-zinc-50 dark:hover:bg-zinc-800/50">
                 <div>
                   <p className="font-medium">{r.label}</p>
                   <p className="text-xs text-zinc-500">
@@ -144,7 +144,7 @@ export function ProgressView({ chapters }: { chapters: ChapterSummary[] }) {
             <Button
               variant="danger"
               onClick={() => {
-                clearHistory();
+                clearHistory(cert.id);
                 setConfirmClear(false);
               }}
             >

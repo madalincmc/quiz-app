@@ -3,14 +3,15 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { startMockExam } from "@/actions/quiz";
-import { EXAM_CONFIG } from "@/config/exam";
 import { Button } from "@/components/ui";
+import type { CertInfo } from "@/lib/exam/types";
+import { certHref } from "@/lib/routes";
 import { useNow } from "@/lib/use-now";
 import { clearActiveExam, newId, saveActiveExam, seenQuestionIds, useActiveExam } from "@/lib/storage/store";
 
-export function ExamStart() {
+export function ExamStart({ cert }: { cert: CertInfo }) {
   const router = useRouter();
-  const active = useActiveExam();
+  const active = useActiveExam(cert.id);
   const [pending, startTransition] = useTransition();
   const [confirmDiscard, setConfirmDiscard] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -20,19 +21,19 @@ export function ExamStart() {
     setError(null);
     startTransition(async () => {
       try {
-        const questions = await startMockExam({ seenIds: seenQuestionIds() });
+        const questions = await startMockExam({ certId: cert.id, seenIds: seenQuestionIds(cert.id) });
         if (!questions.length) throw new Error("The question bank is empty.");
         const now = Date.now();
-        saveActiveExam({
+        saveActiveExam(cert.id, {
           id: newId(),
           startedAt: now,
-          endsAt: now + EXAM_CONFIG.durationMinutes * 60_000,
+          endsAt: now + cert.exam.durationMinutes * 60_000,
           questions,
           answers: {},
           flagged: [],
           current: 0,
         });
-        router.push("/exam/session");
+        router.push(certHref(cert.id, "/exam/session"));
       } catch (e) {
         setError(e instanceof Error ? e.message : "Could not start the exam.");
       }
@@ -51,7 +52,7 @@ export function ExamStart() {
           {minsLeft > 0 ? `${minsLeft} min left` : "time is up"}.
         </p>
         <div className="flex flex-wrap gap-3">
-          <Button onClick={() => router.push("/exam/session")}>{minsLeft > 0 ? "Resume exam" : "See results"}</Button>
+          <Button onClick={() => router.push(certHref(cert.id, "/exam/session"))}>{minsLeft > 0 ? "Resume exam" : "See results"}</Button>
           <Button variant="secondary" onClick={() => setConfirmDiscard(true)}>
             Start a new exam
           </Button>
@@ -70,7 +71,7 @@ export function ExamStart() {
       <div className="flex flex-wrap gap-3">
         <Button
           onClick={() => {
-            if (confirmDiscard) clearActiveExam();
+            if (confirmDiscard) clearActiveExam(cert.id);
             begin();
           }}
           disabled={pending}

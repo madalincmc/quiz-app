@@ -53,8 +53,54 @@ export const QuestionSchema = z
     }
   });
 
+const Slug = z.string().regex(/^[a-z0-9-]+$/, "must be kebab-case");
+
+/** One certification: its exam rules and chapters. Lives in src/content/certs/<id>/cert.json. */
+export const CertSchema = z.object({
+  /** URL segment, e.g. /claude-associate-foundations/exam. Never change it once published. */
+  id: Slug,
+  title: z.string().min(1),
+  /** Used where space is tight (navigation, tab titles). */
+  shortTitle: z.string().min(1),
+  /** The provider's exam code, e.g. "CCAO-F". */
+  code: z.string().min(1).optional(),
+  provider: z.string().min(1),
+  description: z.string().min(1),
+  /** Position in the catalog. */
+  order: z.number().int(),
+  exam: z.object({
+    questionCount: z.number().int().positive(),
+    durationMinutes: z.number().int().positive(),
+    /** Fraction of questions that must be correct to pass (0–1). */
+    passingScore: z.number().gt(0).lte(1),
+    /** Where the rules come from and how they differ from the real exam. */
+    note: z.string().optional(),
+  }),
+  practiceSizes: z.array(z.number().int().positive()).min(1).default([10, 20, 40]),
+  chapters: z.array(ChapterSchema).min(1),
+});
+
 export type Chapter = z.infer<typeof ChapterSchema>;
 export type Question = z.infer<typeof QuestionSchema>;
+export type CertConfig = z.infer<typeof CertSchema>;
+export type Cert = Omit<CertConfig, "chapters"> & { chapters: Chapter[]; questions: Question[] };
+
+/** Validates a certification and its questions. Throws with every problem listed. */
+export function validateCert(rawCert: unknown, rawQuestions: unknown[]): Cert {
+  const parsed = CertSchema.safeParse(rawCert);
+  if (!parsed.success) {
+    const id = (rawCert as { id?: unknown })?.id ?? "?";
+    throw new Error(
+      `Certification "${String(id)}" is invalid:\n  - ${parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("\n  - ")}`,
+    );
+  }
+  try {
+    const { chapters, questions } = validateBank(parsed.data.chapters, rawQuestions);
+    return { ...parsed.data, chapters: [...chapters].sort((a, b) => a.order - b.order), questions };
+  } catch (e) {
+    throw new Error(`[${parsed.data.id}] ${e instanceof Error ? e.message : String(e)}`);
+  }
+}
 
 /** Validates the whole bank, including cross-file rules. Throws with every problem listed. */
 export function validateBank(chapters: unknown, questions: unknown[]): { chapters: Chapter[]; questions: Question[] } {

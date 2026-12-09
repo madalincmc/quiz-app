@@ -1,5 +1,18 @@
 /** Types shared between server and browser. Nothing here may contain answers before grading. */
 
+/** Public facts about a certification, safe to send to the browser. */
+export type CertInfo = {
+  id: string;
+  title: string;
+  shortTitle: string;
+  code?: string;
+  provider: string;
+  exam: { questionCount: number; durationMinutes: number; passingScore: number; note?: string };
+  practiceSizes: number[];
+};
+
+export type CertSummary = CertInfo & { description: string; questionCount: number; chapterCount: number };
+
 export type ChapterSummary = {
   id: string;
   title: string;

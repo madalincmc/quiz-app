@@ -3,10 +3,10 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { checkAnswer, gradeAttempt, startPractice } from "@/actions/quiz";
-import { PRACTICE_SIZES } from "@/config/exam";
 import { QuestionView, toggleSelection } from "@/components/question-view";
 import { Button, Card, PageTitle, ProgressBar, cn } from "@/components/ui";
-import type { Answers, ChapterSummary, PublicQuestion, QuestionFeedback } from "@/lib/exam/types";
+import type { Answers, CertInfo, ChapterSummary, PublicQuestion, QuestionFeedback } from "@/lib/exam/types";
+import { certHref } from "@/lib/routes";
 import { addAttempt, missedQuestionIds, newId, seenQuestionIds, useHistory } from "@/lib/storage/store";
 
 type Session = {
@@ -19,20 +19,28 @@ type Session = {
   index: number;
 };
 
-export function Practice({ chapters }: { chapters: ChapterSummary[] }) {
+export function Practice({ cert, chapters }: { cert: CertInfo; chapters: ChapterSummary[] }) {
   const [session, setSession] = useState<Session | null>(null);
   return session ? (
-    <PracticeRunner session={session} setSession={setSession} chapters={chapters} />
+    <PracticeRunner cert={cert} session={session} setSession={setSession} chapters={chapters} />
   ) : (
-    <PracticeSetup chapters={chapters} onStart={setSession} />
+    <PracticeSetup cert={cert} chapters={chapters} onStart={setSession} />
   );
 }
 
 // ---- setup ----------------------------------------------------------------------------------
 
-function PracticeSetup({ chapters, onStart }: { chapters: ChapterSummary[]; onStart: (s: Session) => void }) {
+function PracticeSetup({
+  cert,
+  chapters,
+  onStart,
+}: {
+  cert: CertInfo;
+  chapters: ChapterSummary[];
+  onStart: (s: Session) => void;
+}) {
   const params = useSearchParams();
-  const history = useHistory();
+  const history = useHistory(cert.id);
   const preselected = params.get("chapter");
   const retryId = params.get("retry");
   const missedAll = params.get("missed") === "all";
@@ -40,7 +48,7 @@ function PracticeSetup({ chapters, onStart }: { chapters: ChapterSummary[]; onSt
   const [selected, setSelected] = useState<string[]>(() =>
     preselected && chapters.some((c) => c.id === preselected) ? [preselected] : chapters.map((c) => c.id),
   );
-  const [size, setSize] = useState<number | "all">(PRACTICE_SIZES[0]);
+  const [size, setSize] = useState<number | "all">(cert.practiceSizes[0]);
   const [unseenFirst, setUnseenFirst] = useState(true);
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -56,11 +64,11 @@ function PracticeSetup({ chapters, onStart }: { chapters: ChapterSummary[]; onSt
     retry = { label: "All missed questions", ids: missedQuestionIds(history) };
   }
 
-  function launch(label: string, request: Parameters<typeof startPractice>[0]) {
+  function launch(label: string, request: Omit<Parameters<typeof startPractice>[0], "certId">) {
     setError(null);
     startTransition(async () => {
       try {
-        const questions = await startPractice(request);
+        const questions = await startPractice({ ...request, certId: cert.id });
         if (!questions.length) {
           setError("No questions found for this selection.");
           return;
@@ -139,7 +147,7 @@ function PracticeSetup({ chapters, onStart }: { chapters: ChapterSummary[]; onSt
         <fieldset>
           <legend className="mb-2 font-medium">Number of questions</legend>
           <div className="flex flex-wrap gap-2">
-            {[...PRACTICE_SIZES, "all" as const].map((s) => (
+            {[...cert.practiceSizes, "all" as const].map((s) => (
               <button
                 key={s}
                 type="button"
@@ -167,7 +175,7 @@ function PracticeSetup({ chapters, onStart }: { chapters: ChapterSummary[]; onSt
             onClick={() => {
               const label =
                 selected.length === 1 ? chapters.find((c) => c.id === selected[0])!.title : allSelected ? "All chapters" : `${selected.length} chapters`;
-              launch(label, { chapterIds: selected, count, seenIds: unseenFirst ? seenQuestionIds() : undefined });
+              launch(label, { chapterIds: selected, count, seenIds: unseenFirst ? seenQuestionIds(cert.id) : undefined });
             }}
           >
             {pending ? "Loading…" : `Start ${count} ${count === 1 ? "question" : "questions"}`}
@@ -182,10 +190,12 @@ function PracticeSetup({ chapters, onStart }: { chapters: ChapterSummary[]; onSt
 // ---- runner ---------------------------------------------------------------------------------
 
 function PracticeRunner({
+  cert,
   session,
   setSession,
   chapters,
 }: {
+  cert: CertInfo;
   session: Session;
   setSession: (s: Session | null) => void;
   chapters: ChapterSummary[];
@@ -210,7 +220,7 @@ function PracticeRunner({
     setError(null);
     startCheck(async () => {
       try {
-        const f = await checkAnswer({ questionId: q.id, selected });
+        const f = await checkAnswer({ certId: cert.id, questionId: q.id, selected });
         setSession({ ...session, feedback: { ...session.feedback, [q.id]: f } });
       } catch {
         setError("Could not check your answer. Please try again.");
@@ -223,8 +233,8 @@ function PracticeRunner({
     startFinish(async () => {
       try {
         const answered = session.questions.filter((x) => session.feedback[x.id]);
-        const result = await gradeAttempt({ questionIds: answered.map((x) => x.id), answers: session.answers });
-        addAttempt({
+        const result = await gradeAttempt({ certId: cert.id, questionIds: answered.map((x) => x.id), answers: session.answers });
+        addAttempt(cert.id, {
           id: session.id,
           mode: "practice",
           label: session.label,
@@ -235,7 +245,7 @@ function PracticeRunner({
           flagged: [],
           result,
         });
-        router.push(`/results?id=${encodeURIComponent(session.id)}`);
+        router.push(certHref(cert.id, `/results?id=${encodeURIComponent(session.id)}`));
       } catch {
         setError("Could not save your results. Please try again.");
       }

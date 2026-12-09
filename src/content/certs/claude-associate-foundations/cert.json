@@ -1,0 +1,64 @@
+{
+  "id": "claude-associate-foundations",
+  "title": "Claude Certified Associate – Foundations",
+  "shortTitle": "Claude Associate",
+  "code": "CCAO-F",
+  "provider": "Anthropic",
+  "description": "Using Claude effectively and responsibly at work: prompting, evaluating output, choosing capabilities, designing workflows, configuring knowledge and governing use.",
+  "order": 1,
+  "exam": {
+    "questionCount": 70,
+    "durationMinutes": 120,
+    "passingScore": 0.72,
+    "note": "Based on Exam Guide v1.1 (effective 7 December 2026) as reported by third-party study guides; not verified against the official guide. The real exam has 70 items (60 scored, 10 unscored) and reports a scaled score of 100–1,000 with 720 to pass, so 72% is an approximation. Every question counts in these mocks."
+  },
+  "practiceSizes": [
+    10,
+    20,
+    40
+  ],
+  "chapters": [
+    {
+      "id": "prompting",
+      "title": "Task Definition and Prompting",
+      "description": "Building prompts, breaking tasks into steps, and diagnosing and iterating on prompts.",
+      "order": 1,
+      "examWeight": 15
+    },
+    {
+      "id": "output-evaluation",
+      "title": "Output Evaluation and Quality Control",
+      "description": "Judging fitness for purpose, spotting hallucinations, deciding review depth and escalation, adapting output and format.",
+      "order": 2,
+      "examWeight": 20
+    },
+    {
+      "id": "capability-selection",
+      "title": "Capability, Model, and Context Selection",
+      "description": "Choosing the right capability, model and effort level, and managing context and memory.",
+      "order": 3,
+      "examWeight": 15
+    },
+    {
+      "id": "workflow-design",
+      "title": "Workflow Design and Integration",
+      "description": "End-to-end deliverables, delegation and workflow redesign, and repeatable workflows.",
+      "order": 4,
+      "examWeight": 18
+    },
+    {
+      "id": "configuration",
+      "title": "Configuration and Knowledge Management",
+      "description": "Project configuration, connectors and knowledge sources, and persistent instructions.",
+      "order": 5,
+      "examWeight": 15
+    },
+    {
+      "id": "responsible-use",
+      "title": "Responsible Use, Data Protection, and Governance",
+      "description": "Appropriate use cases, data protection, policy, ethics and due diligence.",
+      "order": 6,
+      "examWeight": 17
+    }
+  ]
+}

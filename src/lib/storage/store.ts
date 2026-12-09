@@ -4,8 +4,9 @@ import { useSyncExternalStore } from "react";
 import type { Answers, GradeResult, PublicQuestion } from "@/lib/exam/types";
 
 /**
- * Browser persistence (v1). Everything goes through this module, so moving to
- * accounts + a database later means replacing this file, not the UI.
+ * Browser persistence (v2: one namespace per certification). Everything goes through
+ * this module, so moving to accounts + a database later means replacing this file,
+ * not the UI.
  */
 
 export type ActiveExam = {
@@ -30,10 +31,33 @@ export type AttemptRecord = {
   result: GradeResult;
 };
 
-const KEYS = {
-  activeExam: "quiz:v1:active-exam",
-  history: "quiz:v1:history",
-} as const;
+const keys = (certId: string) => ({
+  activeExam: `quiz:v2:${certId}:active-exam`,
+  history: `quiz:v2:${certId}:history`,
+});
+
+/** Before certifications had their own namespace, everything belonged to this one. */
+const LEGACY_CERT_ID = "claude-associate-foundations";
+const LEGACY_KEYS = { activeExam: "quiz:v1:active-exam", history: "quiz:v1:history" } as const;
+let migrated = false;
+
+/** Moves v1 data into the legacy certification's namespace, once per page load. */
+function migrateLegacy() {
+  if (migrated) return;
+  migrated = true;
+  try {
+    const ls = window.localStorage;
+    const target = keys(LEGACY_CERT_ID);
+    for (const name of ["activeExam", "history"] as const) {
+      const old = ls.getItem(LEGACY_KEYS[name]);
+      if (old === null) continue;
+      if (ls.getItem(target[name]) === null) ls.setItem(target[name], old);
+      ls.removeItem(LEGACY_KEYS[name]);
+    }
+  } catch {
+    // Storage unavailable (private mode, quota): nothing to migrate.
+  }
+}
 
 const MAX_HISTORY = 50;
 
@@ -59,6 +83,7 @@ function subscribe(listener: () => void) {
 }
 
 function read<T>(key: string, fallback: T): T {
+  migrateLegacy();
   let raw: string | null = null;
   try {
     raw = window.localStorage.getItem(key);
@@ -102,30 +127,32 @@ function useStored<T>(key: string, fallback: T): T | undefined {
 
 // ---- public API -------------------------------------------------------------------------
 
-export const useActiveExam = () => useStored<ActiveExam | null>(KEYS.activeExam, null);
-export const useHistory = () => useStored<AttemptRecord[]>(KEYS.history, EMPTY_HISTORY);
+// Every function takes the certification id: progress is kept per certification.
 
-export const getActiveExam = () => read<ActiveExam | null>(KEYS.activeExam, null);
-export const saveActiveExam = (exam: ActiveExam) => write(KEYS.activeExam, exam);
-export const clearActiveExam = () => write(KEYS.activeExam, null);
+export const useActiveExam = (certId: string) => useStored<ActiveExam | null>(keys(certId).activeExam, null);
+export const useHistory = (certId: string) => useStored<AttemptRecord[]>(keys(certId).history, EMPTY_HISTORY);
 
-export const getHistory = () => read<AttemptRecord[]>(KEYS.history, EMPTY_HISTORY);
+export const getActiveExam = (certId: string) => read<ActiveExam | null>(keys(certId).activeExam, null);
+export const saveActiveExam = (certId: string, exam: ActiveExam) => write(keys(certId).activeExam, exam);
+export const clearActiveExam = (certId: string) => write(keys(certId).activeExam, null);
 
-export function addAttempt(record: AttemptRecord) {
-  write(KEYS.history, [record, ...getHistory().filter((r) => r.id !== record.id)].slice(0, MAX_HISTORY));
+export const getHistory = (certId: string) => read<AttemptRecord[]>(keys(certId).history, EMPTY_HISTORY);
+
+export function addAttempt(certId: string, record: AttemptRecord) {
+  write(keys(certId).history, [record, ...getHistory(certId).filter((r) => r.id !== record.id)].slice(0, MAX_HISTORY));
 }
 
-export function clearHistory() {
-  write(KEYS.history, null);
+export function clearHistory(certId: string) {
+  write(keys(certId).history, null);
 }
 
-/** Every question id the user has already been shown. */
-export function seenQuestionIds(): string[] {
-  return [...new Set(getHistory().flatMap((r) => r.questions.map((q) => q.id)))];
+/** Every question id the user has already been shown in this certification. */
+export function seenQuestionIds(certId: string): string[] {
+  return [...new Set(getHistory(certId).flatMap((r) => r.questions.map((q) => q.id)))];
 }
 
 /** Ids the user most recently answered incorrectly (and has not since answered correctly). */
-export function missedQuestionIds(history: AttemptRecord[] = getHistory()): string[] {
+export function missedQuestionIds(history: AttemptRecord[]): string[] {
   const latest = new Map<string, boolean>();
   // history is newest-first; the first verdict seen for a question is the latest one
   for (const r of history) {
