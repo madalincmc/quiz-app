@@ -1,0 +1,30 @@
+[
+  {
+    "id": "chapter-1",
+    "title": "Chapter 1 (placeholder)",
+    "description": "Replace with the first exam domain.",
+    "order": 1,
+    "examWeight": 0.25
+  },
+  {
+    "id": "chapter-2",
+    "title": "Chapter 2 (placeholder)",
+    "description": "Replace with the second exam domain.",
+    "order": 2,
+    "examWeight": 0.3
+  },
+  {
+    "id": "chapter-3",
+    "title": "Chapter 3 (placeholder)",
+    "description": "Replace with the third exam domain.",
+    "order": 3,
+    "examWeight": 0.25
+  },
+  {
+    "id": "chapter-4",
+    "title": "Chapter 4 (placeholder)",
+    "description": "Replace with the fourth exam domain.",
+    "order": 4,
+    "examWeight": 0.2
+  }
+]

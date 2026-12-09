@@ -1,0 +1,14 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { chapterSummaries } from "@/lib/content/bank";
+import { Practice } from "./practice";
+
+export const metadata: Metadata = { title: "Practice" };
+
+export default function PracticePage() {
+  return (
+    <Suspense fallback={null}>
+      <Practice chapters={chapterSummaries()} />
+    </Suspense>
+  );
+}
