@@ -12,7 +12,7 @@
       },
       {
         "id": "b",
-        "text": "Ask Claude to extract exact quotes from the transcript first, base the summary only on them, and say when something isn't in the transcript.",
+        "text": "Have Claude extract exact quotes first, base the summary on them, and say when something isn't in the transcript.",
         "explanation": "Correct. Grounding in extracted quotes and allowing \"not stated\" directly targets invented content."
       },
       {
@@ -58,7 +58,7 @@
       },
       {
         "id": "c",
-        "text": "A 12-page policy draft that will go through several review rounds, created as an Artifact.",
+        "text": "A 12-page policy draft that will go through review rounds, as an Artifact.",
         "explanation": "Correct. Substantial, standalone content that will be edited and reused fits an Artifact."
       },
       {
@@ -94,7 +94,7 @@
       },
       {
         "id": "b",
-        "text": "A first-draft agenda for an internal planning meeting that attendees will discuss.",
+        "text": "A first-draft agenda for an internal planning meeting, which attendees will discuss and amend together.",
         "explanation": "Attendees review it during the meeting, and mistakes are easy to fix."
       },
       {
@@ -104,7 +104,7 @@
       },
       {
         "id": "d",
-        "text": "A summary of a contract's termination clause that will be used to advise a client on whether they can exit without penalty.",
+        "text": "A summary of a contract's termination clause used to advise a client whether they can exit.",
         "explanation": "Correct. A legal and financial decision rests on it, and errors would be costly and hard to undo."
       }
     ],
@@ -130,7 +130,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Run both prompts on the same labelled set of representative requests, including tricky edge cases, and compare accuracy per category.",
+        "text": "Run both prompts on the same labelled set of representative requests, including edge cases, and compare.",
         "explanation": "Correct. A fixed test set with known answers gives an objective, repeatable comparison."
       },
       {
@@ -175,7 +175,7 @@
       },
       {
         "id": "b",
-        "text": "\"Returns are usually accepted within 30 days, but this may vary.\"",
+        "text": "\"Returns are usually accepted within 30 days, but the exact terms may vary.\"",
         "explanation": "A hedge is still an invented policy presented as likely fact."
       },
       {
@@ -220,12 +220,12 @@
       },
       {
         "id": "c",
-        "text": "Accept the summaries, because they only reflect the language that is already in the managers' notes.",
+        "text": "Accept the summaries, because they only reflect the language already present in the managers' own notes about each employee.",
         "explanation": "Amplifying biased input is still a harm, and the team stays accountable for what it uses."
       },
       {
         "id": "d",
-        "text": "Test comparable notes with only the gender changed, measure the differences, and require summaries to cite specific documented behaviours.",
+        "text": "Test comparable notes with only gender changed, measure differences, and require evidence-based wording.",
         "explanation": "Correct. This measures the disparity, ties the language to evidence, and lets the fix be verified."
       }
     ],
@@ -256,7 +256,7 @@
       },
       {
         "id": "b",
-        "text": "The figure is consistent, but it still has to be checked against an authoritative source before use.",
+        "text": "It is consistent, but it still needs checking against an authoritative source.",
         "explanation": "Correct. Agreement between runs says nothing about whether the number is true."
       },
       {
@@ -336,7 +336,7 @@
       },
       {
         "id": "b",
-        "text": "\"Remove all technical details so customers aren't confused.\"",
+        "text": "\"Remove all technical details, so that customers aren't confused by anything in the report.\"",
         "explanation": "This can also remove what customers need to know, such as impact and the steps to take."
       },
       {
@@ -346,7 +346,7 @@
       },
       {
         "id": "d",
-        "text": "\"Write for non-technical customers. Explain what happened, how it affects them, what they should do, and when it will be fixed, in plain words.\"",
+        "text": "\"Write for non-technical customers: what happened, how it affects them, what to do, and when it will be fixed.\"",
         "explanation": "Correct. It defines the audience and the information they need, which gives Claude a precise target."
       }
     ],
@@ -423,12 +423,12 @@
       },
       {
         "id": "b",
-        "text": "\"Every action item in the notes appears with its owner and due date, nothing appears that isn't in the notes, and the summary is under 200 words.\"",
+        "text": "\"Every action item appears with owner and due date, nothing is added that isn't in the notes, under 200 words.\"",
         "explanation": "Correct. It is specific and measurable, and each part can be checked."
       },
       {
         "id": "c",
-        "text": "\"Summaries should sound professional, like a senior consultant wrote them.\"",
+        "text": "\"Summaries should sound professional and polished, as if a senior consultant had written them for the client.\"",
         "explanation": "It describes tone only and can't be scored consistently."
       },
       {
@@ -457,17 +457,17 @@
     "options": [
       {
         "id": "a",
-        "text": "Read Claude's summary carefully and check that it is internally consistent.",
+        "text": "Read Claude's summary carefully and check that every section is internally consistent and complete.",
         "explanation": "An internally consistent summary can still misstate the lease."
       },
       {
         "id": "b",
-        "text": "Ask Claude to summarise the lease a second time and compare the two summaries.",
+        "text": "Ask Claude to summarise the lease a second time from scratch and compare the two summaries for differences.",
         "explanation": "Two summaries from the same model don't check the lease itself."
       },
       {
         "id": "c",
-        "text": "Have Claude cite the clause and page for each key term, then check the decision-driving terms against the lease.",
+        "text": "Have Claude cite the clause for each key term, then check the decision-driving terms in the lease.",
         "explanation": "Correct. Citations make a targeted check fast, and effort goes where errors would matter most."
       },
       {
@@ -488,6 +488,495 @@
     "tags": [
       "verification",
       "citations"
+    ]
+  },
+  {
+    "id": "output-evaluation-013",
+    "chapter": "output-evaluation",
+    "type": "single",
+    "stem": "Claude extracts invoice numbers from 5,000 supplier PDFs. Each has exactly one correct invoice number. What is the most efficient way to grade the results against a labelled test set?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Have a person read every extracted number and judge whether it looks like a plausible invoice number.",
+        "explanation": "Slow and unnecessary when the answer is an exact string."
+      },
+      {
+        "id": "b",
+        "text": "Ask a second Claude call to rate each answer on a scale from 1 to 5.",
+        "explanation": "A rating adds noise when an exact check is possible."
+      },
+      {
+        "id": "c",
+        "text": "Exact-match each number against the expected value in code.",
+        "explanation": "Correct. When there is one right answer, code-based grading is fast and reliable."
+      },
+      {
+        "id": "d",
+        "text": "Measure how similar each answer's wording is to the reference text.",
+        "explanation": "Near-misses on an invoice number are still wrong."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Choose the grading method to fit the task. Code-based checks such as exact match suit tasks with one correct answer. Model-based grading with a rubric suits open-ended outputs, and human grading suits the most nuanced judgements.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "grading",
+      "code-based"
+    ]
+  },
+  {
+    "id": "output-evaluation-014",
+    "chapter": "output-evaluation",
+    "type": "single",
+    "stem": "A team uses Claude as a grader to score 2,000 draft customer replies against a rubric. What best ensures that the grader's scores can be trusted?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Use the same model that wrote the replies, since it understands them best.",
+        "explanation": "Sharing a model doesn't make the grader more accurate."
+      },
+      {
+        "id": "b",
+        "text": "Ask the grader for a single number only, so the scores are easy to aggregate.",
+        "explanation": "Without reasoning, wrong scores are hard to spot."
+      },
+      {
+        "id": "c",
+        "text": "Trust the scores once the average looks reasonable.",
+        "explanation": "A plausible average can hide systematic grading errors."
+      },
+      {
+        "id": "d",
+        "text": "Give it a specific rubric, have it explain each score, and compare it with human-graded samples.",
+        "explanation": "Correct. A clear rubric, visible reasoning and human calibration make model grading dependable."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Model-based grading scales well, but it needs a clear rubric. Asking the grader to reason before scoring helps, and comparing it with human-graded samples shows whether it can be trusted.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    ],
+    "difficulty": 3,
+    "tags": [
+      "llm-as-judge",
+      "rubric"
+    ]
+  },
+  {
+    "id": "output-evaluation-015",
+    "chapter": "output-evaluation",
+    "type": "single",
+    "stem": "Claude drafts a literature review with 15 academic references. What should the author do before submitting it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Confirm that each reference exists and that it actually supports the claim it is cited for.",
+        "explanation": "Correct. Citations can be invented or misattributed, so each one must be checked."
+      },
+      {
+        "id": "b",
+        "text": "Check that every reference is formatted consistently in the required citation style, including page numbers.",
+        "explanation": "Formatting doesn't show whether the sources exist."
+      },
+      {
+        "id": "c",
+        "text": "Ask Claude to confirm that all 15 references are real.",
+        "explanation": "The model checking itself isn't independent verification."
+      },
+      {
+        "id": "d",
+        "text": "Keep only the references from well-known journals.",
+        "explanation": "A fabricated citation can name a well-known journal."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Fabricated or misattributed citations are a known failure mode. Check every reference against the original source, both that it exists and that it says what it's cited for.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "citations",
+      "hallucination"
+    ]
+  },
+  {
+    "id": "output-evaluation-016",
+    "chapter": "output-evaluation",
+    "type": "single",
+    "stem": "Claude drafts a reply to a customer complaint. The draft offers a 40% discount, but policy allows at most 15% without a manager's approval. What should the support agent do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Send it as written, because the customer will be happy with the larger discount and complaints will drop.",
+        "explanation": "This breaks policy and commits the company to an unapproved cost."
+      },
+      {
+        "id": "b",
+        "text": "Correct the offer to policy, or escalate if more seems justified, and report it so the prompt can be fixed.",
+        "explanation": "Correct. Fix this case, follow the escalation path, and address the cause."
+      },
+      {
+        "id": "c",
+        "text": "Regenerate the draft until the discount happens to come out at 15% or less.",
+        "explanation": "This fixes one draft by chance and leaves the cause in place."
+      },
+      {
+        "id": "d",
+        "text": "Stop using Claude for customer replies altogether.",
+        "explanation": "An overreaction; the problem can be fixed with policy context and review."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "When an output conflicts with policy, correct it before it reaches the customer and use the normal escalation path. Reporting the problem lets the team add the policy to the prompt or knowledge and prevent repeats.",
+    "references": [
+      "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "escalation",
+      "policy"
+    ]
+  },
+  {
+    "id": "output-evaluation-017",
+    "chapter": "output-evaluation",
+    "type": "single",
+    "stem": "A team is building a test set for a Claude assistant that answers HR policy questions. Which test set will reveal the most about its real-world performance?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Twenty clear questions taken from the FAQ page, each paired with the official answer from the FAQ.",
+        "explanation": "Only easy cases; it won't reveal where the assistant fails."
+      },
+      {
+        "id": "b",
+        "text": "Questions written by the person who wrote the prompt, phrased carefully to match its wording and structure.",
+        "explanation": "This tests the prompt against its author's assumptions."
+      },
+      {
+        "id": "c",
+        "text": "A realistic mix of real questions, including ambiguous, uncovered and badly phrased ones.",
+        "explanation": "Correct. Realistic and edge cases show how the assistant behaves in practice."
+      },
+      {
+        "id": "d",
+        "text": "One very long question that covers every policy at once.",
+        "explanation": "Unrealistic, and it can't show which areas fail."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Good evaluation sets mirror real usage, including edge cases: ambiguous inputs, questions outside the source material, and messy phrasing. Easy questions alone give a false sense of quality.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "test-set",
+      "edge-cases"
+    ]
+  },
+  {
+    "id": "output-evaluation-018",
+    "chapter": "output-evaluation",
+    "type": "single",
+    "stem": "Claude correctly states that a regulation took effect in 2021. The user replies, *\"Are you sure? I think it was 2019,\"* and Claude changes its answer to 2019. What is the right lesson?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Claude's second answer is more reliable, because it reconsidered the question after the user's feedback.",
+        "explanation": "Changing an answer under pressure isn't new evidence."
+      },
+      {
+        "id": "b",
+        "text": "Never question Claude, because questioning it causes errors.",
+        "explanation": "Questioning is fine; the problem is treating agreement as proof."
+      },
+      {
+        "id": "c",
+        "text": "Ask the same question three more times and go with the majority.",
+        "explanation": "Repetition measures consistency, not truth."
+      },
+      {
+        "id": "d",
+        "text": "Check the disputed fact against an authoritative source.",
+        "explanation": "Correct. Verification resolves facts; pushback doesn't."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Models can be swayed by a user's pushback. Whether Claude agrees or disagrees isn't evidence. Check disputed facts against a reliable source.",
+    "references": [
+      "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "sycophancy",
+      "verification"
+    ]
+  },
+  {
+    "id": "output-evaluation-019",
+    "chapter": "output-evaluation",
+    "type": "single",
+    "stem": "Claude produces an accurate 900-word analysis, but the user asked for content for a single presentation slide. How should this output be judged?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Not fit for purpose: accurate, but not usable as a single slide.",
+        "explanation": "Correct. Quality includes fitting the intended use, not only being correct."
+      },
+      {
+        "id": "b",
+        "text": "Acceptable, because the content is accurate.",
+        "explanation": "Accuracy is necessary but not enough."
+      },
+      {
+        "id": "c",
+        "text": "Acceptable, because more detail is always more useful, and the user can cut it down to fit the slide.",
+        "explanation": "A slide needs a few key points, not 900 words."
+      },
+      {
+        "id": "d",
+        "text": "Unacceptable, because it must contain factual errors.",
+        "explanation": "Nothing suggests the content is inaccurate."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Judge outputs on fitness for purpose: accuracy, completeness, and whether the format, length and level suit how the output will be used.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "fitness-for-purpose"
+    ]
+  },
+  {
+    "id": "output-evaluation-020",
+    "chapter": "output-evaluation",
+    "type": "single",
+    "stem": "A buyer asks Claude to compare five vendors on price, support hours, contract length, integrations, security certifications and reviews. Which output format is most useful?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Five separate paragraphs, one per vendor, each covering all six criteria in turn.",
+        "explanation": "Hard to compare across vendors on any one criterion."
+      },
+      {
+        "id": "b",
+        "text": "A table of vendors by criteria, plus a short summary.",
+        "explanation": "Correct. A table makes comparison quick, and the summary highlights trade-offs."
+      },
+      {
+        "id": "c",
+        "text": "A single long paragraph covering every vendor in alphabetical order.",
+        "explanation": "The hardest format to scan."
+      },
+      {
+        "id": "d",
+        "text": "A bar chart of price only.",
+        "explanation": "Shows one criterion out of six."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Choose formats that fit how the content will be used. Comparing several items across several criteria is clearest in a table, with prose kept for interpretation.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "output-format",
+      "tables"
+    ]
+  },
+  {
+    "id": "output-evaluation-021",
+    "chapter": "output-evaluation",
+    "type": "multi",
+    "stem": "Which **two** signs in a Claude-written report most strongly suggest that a claim needs checking? (Select TWO.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "A very precise statistic with no source, such as \"73.4% of mid-sized firms\".",
+        "explanation": "Correct. Specific, unsourced figures are a common sign of invented content."
+      },
+      {
+        "id": "b",
+        "text": "A sentence that uses plain, simple language.",
+        "explanation": "Style says nothing about accuracy."
+      },
+      {
+        "id": "c",
+        "text": "A reference to a document or study that wasn't provided and can't be found.",
+        "explanation": "Correct. Unverifiable sources may be fabricated."
+      },
+      {
+        "id": "d",
+        "text": "A paragraph that summarises a document the user provided.",
+        "explanation": "It can be checked directly against the source."
+      },
+      {
+        "id": "e",
+        "text": "A heading that organises the section.",
+        "explanation": "Structure isn't a sign of error."
+      }
+    ],
+    "correct": [
+      "a",
+      "c"
+    ],
+    "explanation": "Hallucinations often look like confident, specific details: exact figures, names or citations with no traceable source. These are the claims to verify first.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "hallucination",
+      "red-flags"
+    ]
+  },
+  {
+    "id": "output-evaluation-022",
+    "chapter": "output-evaluation",
+    "type": "single",
+    "stem": "A team changed its classification prompt to fix three misclassified ticket types. What should it do before deploying the new prompt?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Test only the three ticket types that were failing, since the rest of the prompt is unchanged.",
+        "explanation": "This can miss new failures in categories that used to work."
+      },
+      {
+        "id": "b",
+        "text": "Deploy it, since the three failures are now fixed.",
+        "explanation": "There is no evidence the rest still works."
+      },
+      {
+        "id": "c",
+        "text": "Re-run the full evaluation set and compare.",
+        "explanation": "Correct. A full re-run catches regressions as well as confirming the fixes."
+      },
+      {
+        "id": "d",
+        "text": "Ask colleagues whether the new prompt reads better.",
+        "explanation": "Readability isn't performance."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Prompt changes can fix one problem and create another. Re-run the full evaluation set after every change, so improvements and regressions are both visible before deployment.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "regression-testing"
+    ]
+  },
+  {
+    "id": "output-evaluation-023",
+    "chapter": "output-evaluation",
+    "type": "single",
+    "stem": "Claude labels the same support ticket \"Billing\" in one run and \"Account\" in another. Which change most improves consistency?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ask Claude to be consistent.",
+        "explanation": "Doesn't say how to decide between the categories."
+      },
+      {
+        "id": "b",
+        "text": "Define each category clearly, add labelled borderline examples, and fix the output format.",
+        "explanation": "Correct. Clear criteria, examples and a fixed format reduce variation."
+      },
+      {
+        "id": "c",
+        "text": "Run each ticket five times and keep the most common label.",
+        "explanation": "Costly, and it masks the underlying ambiguity."
+      },
+      {
+        "id": "d",
+        "text": "Add more categories, so that every ticket has an exact fit and borderline cases disappear.",
+        "explanation": "More categories usually add more borderline cases."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "To increase consistency, define categories precisely, show examples, especially of borderline cases, and specify the output format. Structured outputs can enforce the format.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency",
+      "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "consistency",
+      "classification"
+    ]
+  },
+  {
+    "id": "output-evaluation-024",
+    "chapter": "output-evaluation",
+    "type": "single",
+    "stem": "Claude writes a function for a payroll system. The code looks clean and well commented. What should happen before it is merged?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Merge it, because clean code with comments is usually correct.",
+        "explanation": "Readable code can still be wrong."
+      },
+      {
+        "id": "b",
+        "text": "Ask Claude whether the code has bugs, and merge it if it says no.",
+        "explanation": "Self-assessment isn't testing."
+      },
+      {
+        "id": "c",
+        "text": "Merge it and fix any bugs that are reported later.",
+        "explanation": "Payroll errors affect people's pay and are costly to undo."
+      },
+      {
+        "id": "d",
+        "text": "Review it and run tests, including edge cases, before merging.",
+        "explanation": "Correct. Code is verified by review and by running it against tests."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "AI-generated code needs the same, or more, verification as any code: review, tests covering edge cases, and checks scaled to the stakes of the system.",
+    "references": [
+      "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "code-review",
+      "verification"
     ]
   }
 ]

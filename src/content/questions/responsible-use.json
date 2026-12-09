@@ -17,12 +17,12 @@
       },
       {
         "id": "c",
-        "text": "Remove the account and ID numbers before uploading, and use the firm's approved Claude account.",
+        "text": "Remove the account and ID numbers first, and use the firm's approved Claude account.",
         "explanation": "Correct. Data is minimised at the source, inside the managed environment."
       },
       {
         "id": "d",
-        "text": "Replace each client's name with initials, and leave the financial details in place.",
+        "text": "Replace each client's name with their initials, and leave the account and ID numbers in place for context.",
         "explanation": "Initials remove little risk; the numbers are the sensitive part."
       }
     ],
@@ -53,7 +53,7 @@
       },
       {
         "id": "b",
-        "text": "Inappropriate, because it impersonates a real person and fabricates an endorsement to mislead consumers.",
+        "text": "Inappropriate: it impersonates a real person with a fabricated endorsement.",
         "explanation": "Correct. Deceptive impersonation is prohibited, whatever review or wording is added."
       },
       {
@@ -103,7 +103,7 @@
       },
       {
         "id": "d",
-        "text": "A qualified professional reviews each decision before it is final, and customers are told AI was involved where required.",
+        "text": "A qualified professional reviews each decision before it is final, with AI use disclosed as required.",
         "explanation": "Correct. Human-in-the-loop review and disclosure are the safeguards required for high-risk uses."
       }
     ],
@@ -128,12 +128,12 @@
     "options": [
       {
         "id": "a",
-        "text": "Disclose the AI assistance as the policy requires, and take responsibility for verifying the report's content.",
+        "text": "Disclose the AI assistance as required, and take responsibility for checking the content.",
         "explanation": "Correct. This is transparency plus accountability for the final work."
       },
       {
         "id": "b",
-        "text": "Skip disclosure, because the consultant edited the draft before sending it.",
+        "text": "Skip disclosure, because the consultant edited and reorganised the draft substantially before sending it.",
         "explanation": "Editing doesn't remove a policy obligation to disclose significant AI help."
       },
       {
@@ -173,7 +173,7 @@
       },
       {
         "id": "b",
-        "text": "Treat email content as data rather than instructions, limit Claude's tools to what the task needs, and require human approval before forwarding anything.",
+        "text": "Treat email content as data, limit Claude's tools to the task, and require approval before forwarding anything.",
         "explanation": "Correct. Layered controls limit what a malicious instruction can actually do."
       },
       {
@@ -219,7 +219,7 @@
       },
       {
         "id": "c",
-        "text": "Confidential company data leaves the organisation's managed environment, controls and policies.",
+        "text": "Company data leaves the organisation's managed environment and controls.",
         "explanation": "Correct. The organisation loses governance over its data."
       },
       {
@@ -259,7 +259,7 @@
       },
       {
         "id": "c",
-        "text": "Analyse what drives the lower rankings, re-base priority on safety and urgency criteria, and keep monitoring outcomes by neighbourhood.",
+        "text": "Find what drives the lower rankings, base priority on safety and urgency, and keep monitoring outcomes.",
         "explanation": "Correct. Investigate the cause, fix the criteria, and verify fairness over time."
       },
       {
@@ -301,12 +301,12 @@
       },
       {
         "id": "c",
-        "text": "\"Quote one short, attributed sentence from a published article in an internal memo.\"",
+        "text": "\"Quote one short, attributed sentence from a published article in a memo.\"",
         "explanation": "Brief, attributed quotation is ordinary practice."
       },
       {
         "id": "d",
-        "text": "\"Rewrite this purchased third-party course, sentence by sentence, so we can publish it as our own.\"",
+        "text": "\"Rewrite this purchased course sentence by sentence so we can publish it as ours.\"",
         "explanation": "Correct. Close paraphrase of someone else's work for republication infringes their rights."
       }
     ],
@@ -407,6 +407,412 @@
     "tags": [
       "privacy",
       "data-minimization"
+    ]
+  },
+  {
+    "id": "responsible-use-011",
+    "chapter": "responsible-use",
+    "type": "single",
+    "stem": "An audit finds that departments in a company use Claude under different rules, with no clear ownership of AI risks. What is the best response?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Let each department continue with its own approach.",
+        "explanation": "Leaves the inconsistency and gaps in place."
+      },
+      {
+        "id": "b",
+        "text": "Ban AI use until a regulator issues guidance.",
+        "explanation": "Gives up the benefits without building governance."
+      },
+      {
+        "id": "c",
+        "text": "Set up a central governance framework with policies, risk assessment, accountability and monitoring.",
+        "explanation": "Correct. Consistent rules and ownership across the organisation."
+      },
+      {
+        "id": "d",
+        "text": "Buy an AI monitoring tool for every department and rely on its alerts to catch policy violations and risks.",
+        "explanation": "Monitoring is one part of governance, not all of it."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "AI governance combines policy, risk assessment, accountability, oversight and monitoring across the organisation. A provider's usage policy is a baseline, not a substitute for internal governance.",
+    "references": [
+      "https://www.anthropic.com/legal/aup",
+      "https://support.claude.com/en/articles/9265372-who-owns-and-manages-the-data-of-my-team"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "governance"
+    ]
+  },
+  {
+    "id": "responsible-use-012",
+    "chapter": "responsible-use",
+    "type": "single",
+    "stem": "A governance committee receives many requests to use Claude. Which way of reviewing them is most effective?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Review every request through the same thorough process, so that no use of AI ever escapes full scrutiny.",
+        "explanation": "Slows low-risk uses without adding protection."
+      },
+      {
+        "id": "b",
+        "text": "Approve everything, then deal with problems as they arise.",
+        "explanation": "High-risk uses get no prior safeguards."
+      },
+      {
+        "id": "c",
+        "text": "Let each requesting team decide for itself whether its own proposed use of AI counts as risky.",
+        "explanation": "No independent check."
+      },
+      {
+        "id": "d",
+        "text": "Tier uses by risk: fast-track low-risk ones, add safeguards and review for high-risk ones.",
+        "explanation": "Correct. Effort follows the level of risk."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "A risk-based approach scales oversight to impact: lightweight approval for low-risk uses, and stronger safeguards for uses affecting people's rights, health, finances or safety.",
+    "references": [
+      "https://www.anthropic.com/legal/aup"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "risk-tiering"
+    ]
+  },
+  {
+    "id": "responsible-use-013",
+    "chapter": "responsible-use",
+    "type": "single",
+    "stem": "A city launches a Claude-powered chatbot on its website to answer residents' questions. What is the most important transparency step?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Clearly tell residents that they are chatting with an AI.",
+        "explanation": "Correct. People should know when they are interacting with AI."
+      },
+      {
+        "id": "b",
+        "text": "Give the chatbot a friendly human name and photo so residents feel comfortable using it.",
+        "explanation": "Can suggest it is a person."
+      },
+      {
+        "id": "c",
+        "text": "Hide the AI's involvement to avoid worrying residents.",
+        "explanation": "Deceptive."
+      },
+      {
+        "id": "d",
+        "text": "Mention AI only in the website's terms of service.",
+        "explanation": "Not a meaningful disclosure."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Anthropic's Usage Policy requires disclosing to users that they are interacting with an AI system, for example in consumer-facing chatbots.",
+    "references": [
+      "https://www.anthropic.com/legal/aup"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "disclosure"
+    ]
+  },
+  {
+    "id": "responsible-use-014",
+    "chapter": "responsible-use",
+    "type": "single",
+    "stem": "A caseworker wants Claude to draft a letter to a client. They have pasted the client's full medical history, although the letter only needs the appointment date. What should they do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Keep the full history in, because more context about the client always produces better, more personal letters.",
+        "explanation": "Exposes sensitive health data without need."
+      },
+      {
+        "id": "b",
+        "text": "Include only what the letter needs.",
+        "explanation": "Correct. Minimise sensitive data to what the task requires."
+      },
+      {
+        "id": "c",
+        "text": "Keep the history but ask Claude not to mention it.",
+        "explanation": "The data is still shared."
+      },
+      {
+        "id": "d",
+        "text": "Shorten the history to one paragraph.",
+        "explanation": "Still shares unnecessary health information."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Health data is a sensitive category. Share only the minimum needed for the task, and follow organisational policy on which data may be used with which tools.",
+    "references": [
+      "https://support.claude.com/en/articles/9265372-who-owns-and-manages-the-data-of-my-team"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "data-minimization",
+      "sensitive-data"
+    ]
+  },
+  {
+    "id": "responsible-use-015",
+    "chapter": "responsible-use",
+    "type": "single",
+    "stem": "Before rolling out an AI tool across the company, the IT lead is doing due diligence. Which question is most important?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Is the tool's logo modern?",
+        "explanation": "Irrelevant to risk."
+      },
+      {
+        "id": "b",
+        "text": "How many features does it have, and how quickly does the vendor release new ones?",
+        "explanation": "Feature count doesn't address data protection."
+      },
+      {
+        "id": "c",
+        "text": "How is our data handled, retained and protected, and is it used for training?",
+        "explanation": "Correct. Data handling terms are central to responsible adoption."
+      },
+      {
+        "id": "d",
+        "text": "Do our competitors already use it, and how satisfied are they with the results?",
+        "explanation": "Not an assessment of risk."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Due diligence should check data handling, retention, security, access controls and whether data is used for training under the applicable terms, as well as how the tool fits internal policy.",
+    "references": [
+      "https://support.claude.com/en/articles/9265372-who-owns-and-manages-the-data-of-my-team"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "due-diligence",
+      "data-handling"
+    ]
+  },
+  {
+    "id": "responsible-use-016",
+    "chapter": "responsible-use",
+    "type": "single",
+    "stem": "Reviewers approve 99.8% of Claude's draft decisions on benefit applications, often within seconds. What does this most likely indicate, and what should be done?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The drafts are nearly perfect, so the review step can be removed.",
+        "explanation": "A high approval rate can reflect rubber-stamping, not quality."
+      },
+      {
+        "id": "b",
+        "text": "Reviewers are working efficiently, so nothing needs to change.",
+        "explanation": "Seconds per consequential decision suggests the review isn't meaningful."
+      },
+      {
+        "id": "c",
+        "text": "Claude should be told to make its drafts harder to approve.",
+        "explanation": "Doesn't address reviewer behaviour."
+      },
+      {
+        "id": "d",
+        "text": "Possible automation bias: audit samples, track overrides, and support genuine review.",
+        "explanation": "Correct. Meaningful oversight has to be checked, not assumed."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Automation bias is the tendency to accept AI output without scrutiny. Human oversight only works if it is meaningful: monitor approval patterns, audit samples, and give reviewers the time, training and authority to disagree.",
+    "references": [
+      "https://www.anthropic.com/legal/aup",
+      "https://anthropic.skilljar.com/ai-fluency-framework-foundations"
+    ],
+    "difficulty": 3,
+    "tags": [
+      "automation-bias",
+      "oversight"
+    ]
+  },
+  {
+    "id": "responsible-use-017",
+    "chapter": "responsible-use",
+    "type": "single",
+    "stem": "An advocacy group wants Claude to generate 5,000 unique public comments to a regulator, each written as if from a different concerned citizen. How should this be classified?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Prohibited: it fakes grassroots support to deceive the regulator.",
+        "explanation": "Correct. Coordinated inauthentic content is prohibited."
+      },
+      {
+        "id": "b",
+        "text": "Acceptable, as long as the views expressed are genuinely held by the group.",
+        "explanation": "Presenting them as 5,000 different citizens is still deceptive."
+      },
+      {
+        "id": "c",
+        "text": "Acceptable, if each comment is grammatically different.",
+        "explanation": "Variety makes the deception harder to detect, not acceptable."
+      },
+      {
+        "id": "d",
+        "text": "Acceptable with human review of a sample of comments.",
+        "explanation": "Review can't make a deceptive use legitimate."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Anthropic's Usage Policy prohibits using Claude for deceptive practices, including coordinated inauthentic behaviour and fake grassroots campaigns intended to mislead.",
+    "references": [
+      "https://www.anthropic.com/legal/aup"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "usage-policy",
+      "deception"
+    ]
+  },
+  {
+    "id": "responsible-use-018",
+    "chapter": "responsible-use",
+    "type": "single",
+    "stem": "An AI-drafted notice with an incorrect deadline was sent to 400 customers. What is the most responsible response?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Say nothing and hope few customers notice.",
+        "explanation": "Leaves customers acting on wrong information."
+      },
+      {
+        "id": "b",
+        "text": "Correct it promptly, find the root cause, and fix the review process.",
+        "explanation": "Correct. Fix the harm, learn why, and strengthen the controls."
+      },
+      {
+        "id": "c",
+        "text": "Issue a public statement that blames the AI tool, so customers know the error wasn't a staff mistake.",
+        "explanation": "The organisation stays accountable."
+      },
+      {
+        "id": "d",
+        "text": "Stop using AI for any customer communication permanently, starting today.",
+        "explanation": "Doesn't address the review gap that let the error through."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "When AI-assisted work causes an error, respond as with any incident: correct it for those affected, investigate the cause, and improve the controls, often the review step.",
+    "references": [
+      "https://anthropic.skilljar.com/ai-fluency-framework-foundations"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "incident-response",
+      "accountability"
+    ]
+  },
+  {
+    "id": "responsible-use-019",
+    "chapter": "responsible-use",
+    "type": "multi",
+    "stem": "A recruitment team plans to use Claude to help screen applications. Which **two** safeguards are most important? (Select TWO.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Qualified people make every hiring decision, with Claude providing support only.",
+        "explanation": "Correct. Hiring is a high-risk use where people must keep the decision."
+      },
+      {
+        "id": "b",
+        "text": "Claude automatically rejects candidates below a score threshold.",
+        "explanation": "Removes human review from a consequential decision."
+      },
+      {
+        "id": "c",
+        "text": "Test for disparities across demographic groups using comparable profiles, and monitor outcomes over time.",
+        "explanation": "Correct. Fairness has to be measured, not assumed."
+      },
+      {
+        "id": "d",
+        "text": "Keep the screening method confidential from candidates in all circumstances.",
+        "explanation": "Disclosure obligations may apply."
+      },
+      {
+        "id": "e",
+        "text": "Use Claude's confidence score as the main hiring signal.",
+        "explanation": "Confidence isn't a validated measure of candidate quality."
+      }
+    ],
+    "correct": [
+      "a",
+      "c"
+    ],
+    "explanation": "Employment decisions are a high-risk use. Keep qualified humans responsible for decisions, test and monitor for bias using comparable profiles, and disclose AI use where required.",
+    "references": [
+      "https://www.anthropic.com/legal/aup",
+      "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    ],
+    "difficulty": 3,
+    "tags": [
+      "hiring",
+      "high-risk"
+    ]
+  },
+  {
+    "id": "responsible-use-020",
+    "chapter": "responsible-use",
+    "type": "single",
+    "stem": "A team wants to keep logs of all customer conversations with its Claude assistant. What is the most appropriate approach?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Keep every log forever and give all staff access, in case it is useful one day for training.",
+        "explanation": "Excessive retention and access increase privacy risk."
+      },
+      {
+        "id": "b",
+        "text": "Keep no logs at all, so there is never any risk.",
+        "explanation": "Removes the ability to monitor quality and investigate incidents."
+      },
+      {
+        "id": "c",
+        "text": "Store the logs in the personal folder of whoever set up the assistant, so one person is responsible for them.",
+        "explanation": "Outside organisational control."
+      },
+      {
+        "id": "d",
+        "text": "Keep logs for a set period under the retention policy, with access limited by need.",
+        "explanation": "Correct. Useful for oversight, with privacy controls."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Logs support monitoring and incident investigation, but they contain personal data. Define retention periods, limit access, and follow the organisation's data protection policy.",
+    "references": [
+      "https://support.claude.com/en/articles/9265372-who-owns-and-manages-the-data-of-my-team"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "logging",
+      "retention"
     ]
   }
 ]

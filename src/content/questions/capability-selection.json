@@ -12,12 +12,12 @@
       },
       {
         "id": "b",
-        "text": "Test Haiku on the routing task with an evaluation set, and move it only if accuracy meets the target.",
+        "text": "Test Haiku on the routing task and switch only if it hits the target.",
         "explanation": "Correct. Matching the model to the task, and confirming it with data, controls cost without risking quality."
       },
       {
         "id": "c",
-        "text": "Keep Sonnet for all tasks and only shorten the prompts to reduce token costs.",
+        "text": "Keep Sonnet for every task and shorten the prompts instead, since prompt length is the main driver of token cost.",
         "explanation": "Shorter prompts help a little but leave the main lever, model choice, unused."
       },
       {
@@ -97,7 +97,7 @@
       },
       {
         "id": "c",
-        "text": "Submit the tickets through the Message Batches API for asynchronous processing.",
+        "text": "Submit the tickets through the Message Batches API, which processes them asynchronously at lower cost.",
         "explanation": "Correct. Batch processing suits large, non-urgent workloads and costs less than standard requests."
       },
       {
@@ -132,12 +132,12 @@
       },
       {
         "id": "b",
-        "text": "Extended thinking, so Claude can work through the constraints before giving its answer.",
+        "text": "Extended thinking, so Claude can reason through the constraints.",
         "explanation": "Correct. More reasoning effort helps on complex, multi-constraint problems."
       },
       {
         "id": "c",
-        "text": "Prompt caching, so the staff list doesn't have to be processed again each time.",
+        "text": "Prompt caching, so the staff list and shift rules don't have to be processed again on every request.",
         "explanation": "Caching saves cost and time but doesn't improve reasoning."
       },
       {
@@ -212,17 +212,17 @@
       },
       {
         "id": "b",
-        "text": "Tokens that come from the prompt cache don't count toward the context window.",
+        "text": "Tokens read from the prompt cache don't count toward the context window, which is why caching frees up space.",
         "explanation": "Caching lowers cost and latency, but cached tokens still occupy the window."
       },
       {
         "id": "c",
-        "text": "The system prompt, conversation history, documents, tool results and Claude's own output all use up the context window.",
+        "text": "The system prompt, history, documents, tool results and Claude's own output all count toward it.",
         "explanation": "Correct. Everything in the request and the response draws on the same budget."
       },
       {
         "id": "d",
-        "text": "The context window is a permanent memory that carries over into every future conversation.",
+        "text": "The context window is a permanent memory that carries over into every future conversation you have.",
         "explanation": "It is working memory for one request, not storage between conversations."
       }
     ],
@@ -287,12 +287,12 @@
     "options": [
       {
         "id": "a",
-        "text": "Retype the forms by hand, because Claude can't read text inside images.",
+        "text": "Retype the forms by hand, because Claude can read printed text in images but not handwriting.",
         "explanation": "Current Claude models accept image input and can read handwriting."
       },
       {
         "id": "b",
-        "text": "Upload the photos, ask Claude to transcribe the fields into a table, and spot-check the results against the originals.",
+        "text": "Upload the photos, have Claude transcribe the fields into a table, and spot-check values against the originals.",
         "explanation": "Correct. This uses Claude's vision capability, with verification for misread handwriting."
       },
       {
@@ -366,6 +366,372 @@
     "tags": [
       "compaction",
       "memory"
+    ]
+  },
+  {
+    "id": "capability-selection-010",
+    "chapter": "capability-selection",
+    "type": "single",
+    "stem": "A research team runs about 20 requests a week, each a complex multi-step analysis where the quality of the reasoning matters far more than speed or cost. Which model choice fits best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Haiku, because it is the fastest and cheapest model and quality differences are small.",
+        "explanation": "Optimises for speed and cost, which aren't the priority here."
+      },
+      {
+        "id": "b",
+        "text": "Whichever model the team used first, to avoid changing anything.",
+        "explanation": "Habit isn't a selection criterion."
+      },
+      {
+        "id": "c",
+        "text": "The most capable tier, such as Opus, confirmed on sample tasks.",
+        "explanation": "Correct. Low volume and demanding reasoning justify the most capable model."
+      },
+      {
+        "id": "d",
+        "text": "Alternating between models at random to compare them.",
+        "explanation": "Random use makes results inconsistent and hard to evaluate."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Model choice balances capability, speed and cost. For low-volume work where reasoning quality matters most, the most capable model is often worth it. Confirm the choice on representative tasks.",
+    "references": [
+      "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "model-selection",
+      "opus"
+    ]
+  },
+  {
+    "id": "capability-selection-011",
+    "chapter": "capability-selection",
+    "type": "single",
+    "stem": "Claude's output is passed straight into a program that crashes whenever a field is missing or the JSON is malformed. Which capability addresses this most directly?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Structured outputs, which constrain the response to a supplied JSON schema.",
+        "explanation": "Correct. The response is guaranteed to match the schema the program expects."
+      },
+      {
+        "id": "b",
+        "text": "Asking for JSON in the prompt, with an example, and assuming the format will always hold.",
+        "explanation": "Usually works, but nothing guarantees it."
+      },
+      {
+        "id": "c",
+        "text": "Extended thinking, so that Claude plans the JSON carefully.",
+        "explanation": "Better reasoning doesn't guarantee valid output."
+      },
+      {
+        "id": "d",
+        "text": "A longer context window.",
+        "explanation": "Context size doesn't affect output format."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Structured outputs make Claude's response conform to a provided JSON schema, which is important when another system parses the result. The content still needs checking for accuracy.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "structured-outputs",
+      "json"
+    ]
+  },
+  {
+    "id": "capability-selection-012",
+    "chapter": "capability-selection",
+    "type": "single",
+    "stem": "A company wants Claude to answer questions using 3,000 internal documents, far more than fit in one context window. Which approach fits best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Paste as many documents as fit into each prompt and hope the right ones are included.",
+        "explanation": "Arbitrary selection misses relevant documents."
+      },
+      {
+        "id": "b",
+        "text": "Retrieve the passages relevant to each question, for example via Project knowledge, and give those to Claude.",
+        "explanation": "Correct. Retrieval brings in only what each question needs."
+      },
+      {
+        "id": "c",
+        "text": "Ask Claude to memorise the documents over several conversations.",
+        "explanation": "Claude doesn't learn documents across conversations."
+      },
+      {
+        "id": "d",
+        "text": "Summarise all 3,000 documents into one page and use that for every question.",
+        "explanation": "Far too much detail is lost."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "When knowledge exceeds the context window, retrieval-augmented generation finds the most relevant passages for each question and supplies them to Claude. Projects in Claude apps use retrieval when knowledge grows large.",
+    "references": [
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "rag",
+      "retrieval"
+    ]
+  },
+  {
+    "id": "capability-selection-013",
+    "chapter": "capability-selection",
+    "type": "single",
+    "stem": "A live chat assistant answers simple questions about store opening hours. Users complain about slow replies. Extended thinking is enabled for every message. What should the team do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Keep extended thinking on for every message, because more reasoning always produces better answers.",
+        "explanation": "It adds latency without improving simple answers."
+      },
+      {
+        "id": "b",
+        "text": "Switch to the most capable model, which will compensate for the delay with better answers.",
+        "explanation": "A larger model is typically slower, not faster."
+      },
+      {
+        "id": "c",
+        "text": "Turn extended thinking off or down for these questions, and confirm answer quality holds.",
+        "explanation": "Correct. Reasoning effort should match the task's difficulty."
+      },
+      {
+        "id": "d",
+        "text": "Ask users to wait longer, since accuracy matters.",
+        "explanation": "Simple factual answers don't need extra reasoning."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Extended thinking helps on complex problems but adds latency and cost. For simple, latency-sensitive tasks, turn it off or reduce it, and confirm with evaluation that quality is unaffected.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/extended-thinking",
+      "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "extended-thinking",
+      "latency"
+    ]
+  },
+  {
+    "id": "capability-selection-014",
+    "chapter": "capability-selection",
+    "type": "single",
+    "stem": "A customer service assistant must tell customers the current status of their orders, which changes many times a day in the order system. How should Claude get this information?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Upload a fresh export of the order table to the assistant's knowledge base every morning.",
+        "explanation": "Out of date within hours."
+      },
+      {
+        "id": "b",
+        "text": "Train Claude on the order history.",
+        "explanation": "Training isn't how current data reaches Claude, and it would be out of date anyway."
+      },
+      {
+        "id": "c",
+        "text": "Ask customers to paste the latest status email they received into the chat so Claude can read it.",
+        "explanation": "Customers come to find out their status; they don't have it."
+      },
+      {
+        "id": "d",
+        "text": "Give Claude a tool, such as an API or connector, that looks up the status on demand.",
+        "explanation": "Correct. Tool use gives Claude live data at the moment it is needed."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Tool use lets Claude call external functions or APIs, such as an order lookup, and use the result in its answer. It is the right fit for live, frequently changing data.",
+    "references": [
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+      "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "tool-use",
+      "live-data"
+    ]
+  },
+  {
+    "id": "capability-selection-015",
+    "chapter": "capability-selection",
+    "type": "single",
+    "stem": "A trainer wants Claude to build a small interactive loan calculator that colleagues can open and use. Which feature fits best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An Artifact containing a small interactive app.",
+        "explanation": "Correct. Artifacts suit standalone, interactive content that people can use and share."
+      },
+      {
+        "id": "b",
+        "text": "A long chat reply that explains the formula.",
+        "explanation": "Not interactive; colleagues would have to calculate by hand."
+      },
+      {
+        "id": "c",
+        "text": "Project instructions that describe the calculator's formula and inputs.",
+        "explanation": "Instructions configure behaviour; they don't produce a tool."
+      },
+      {
+        "id": "d",
+        "text": "Memory, so that Claude remembers the formula in later chats.",
+        "explanation": "Memory doesn't produce something colleagues can use."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Artifacts hold substantial, standalone content, including small interactive apps, that can be iterated on and shared.",
+    "references": [
+      "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "artifacts"
+    ]
+  },
+  {
+    "id": "capability-selection-016",
+    "chapter": "capability-selection",
+    "type": "single",
+    "stem": "An analyst needs a thorough report comparing regulations across five countries, drawing on many current web sources with citations. Which capability fits best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A single quick chat reply from Claude's built-in knowledge.",
+        "explanation": "Not current, and not thorough enough for five countries."
+      },
+      {
+        "id": "b",
+        "text": "Research, which investigates across many sources and cites them.",
+        "explanation": "Correct. Built for in-depth, multi-source investigation with citations."
+      },
+      {
+        "id": "c",
+        "text": "Prompt caching, so that repeated questions are cheaper.",
+        "explanation": "About cost, not about finding sources."
+      },
+      {
+        "id": "d",
+        "text": "Writing style settings, so the report reads like a formal regulatory comparison.",
+        "explanation": "Style doesn't add research."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Research conducts multiple searches and builds on what it finds to produce a cited report. It suits complex questions that need many current sources. Check key claims against the cited sources.",
+    "references": [
+      "https://support.claude.com/en/articles/11088861-use-research-on-claude"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "research"
+    ]
+  },
+  {
+    "id": "capability-selection-017",
+    "chapter": "capability-selection",
+    "type": "single",
+    "stem": "In a very long chat, Claude has started to lose track of decisions made at the beginning. What is the most practical fix for a user of the Claude app?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Keep going in the same chat, because Claude will eventually re-read and recall everything.",
+        "explanation": "Long histories can dilute attention to early details."
+      },
+      {
+        "id": "b",
+        "text": "Paste the entire conversation back into the same chat so that Claude can read it all again.",
+        "explanation": "This makes the context even longer."
+      },
+      {
+        "id": "c",
+        "text": "Ask Claude to summarise the key decisions, then start a new chat with that summary.",
+        "explanation": "Correct. A focused summary gives a clean, relevant starting context."
+      },
+      {
+        "id": "d",
+        "text": "Turn on extended thinking to improve its memory.",
+        "explanation": "Thinking doesn't restore lost focus on earlier content."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Long conversations accumulate context that can dilute attention. Summarising what matters and continuing in a new conversation keeps the context focused.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "context-management",
+      "long-chats"
+    ]
+  },
+  {
+    "id": "capability-selection-018",
+    "chapter": "capability-selection",
+    "type": "multi",
+    "stem": "Which **two** factors should mainly drive the choice of Claude model for a task? (Select TWO.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "How complex the task is and the quality it requires.",
+        "explanation": "Correct. Capability should match the task's difficulty."
+      },
+      {
+        "id": "b",
+        "text": "Which model was released most recently.",
+        "explanation": "Newer isn't automatically the right fit for a given task."
+      },
+      {
+        "id": "c",
+        "text": "Constraints on latency, volume and cost.",
+        "explanation": "Correct. Speed, scale and budget determine what is practical."
+      },
+      {
+        "id": "d",
+        "text": "Which model a colleague happens to prefer.",
+        "explanation": "Personal preference isn't evidence."
+      },
+      {
+        "id": "e",
+        "text": "The length of the model's name.",
+        "explanation": "Irrelevant."
+      }
+    ],
+    "correct": [
+      "a",
+      "c"
+    ],
+    "explanation": "Anthropic's guidance frames model selection as balancing capability against speed and cost. Test candidate models against your own requirements.",
+    "references": [
+      "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "model-selection"
     ]
   }
 ]

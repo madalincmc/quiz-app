@@ -12,7 +12,7 @@
       },
       {
         "id": "b",
-        "text": "Move the rule into the Project instructions, and keep the knowledge base for reference documents.",
+        "text": "Move the rule into the Project instructions.",
         "explanation": "Correct. Instructions apply to every chat; knowledge is consulted when relevant."
       },
       {
@@ -102,7 +102,7 @@
       },
       {
         "id": "d",
-        "text": "Upload the approved handbook to the Project, and access the inventory sheet through the Google Drive connector.",
+        "text": "Upload the approved handbook, and read the inventory sheet through the Drive connector.",
         "explanation": "Correct. The fixed, approved version is uploaded, and fast-changing data is read live."
       }
     ],
@@ -138,7 +138,7 @@
       },
       {
         "id": "c",
-        "text": "In the consultant's personal preferences, which apply across all of their conversations.",
+        "text": "In their personal preferences, which apply across all their chats.",
         "explanation": "Correct. Account-wide preferences apply everywhere."
       },
       {
@@ -183,7 +183,7 @@
       },
       {
         "id": "d",
-        "text": "Carrying useful context, such as the user's role and ongoing work, into later conversations, where the user can view and edit it.",
+        "text": "Carrying context, like the user's role and ongoing work, into later chats, under the user's control.",
         "explanation": "Correct. Memory provides continuity across conversations, under the user's control."
       }
     ],
@@ -212,7 +212,7 @@
       },
       {
         "id": "b",
-        "text": "Share only a separate marketing Project with the contractor, keeping the confidential contracts in a restricted Project.",
+        "text": "Share only a separate marketing Project with them, keeping the contracts in a restricted Project.",
         "explanation": "Correct. Access is limited to the material the contractor's work needs."
       },
       {
@@ -248,7 +248,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Create a second Project with the same files that has no formatting instruction.",
+        "text": "Create a second Project with the same files and no formatting instruction, for people who want paragraphs.",
         "explanation": "This duplicates the setup and splits the team's work."
       },
       {
@@ -258,12 +258,12 @@
       },
       {
         "id": "c",
-        "text": "Write it as a default with an exception: \"Use bullet points unless the user asks for a different format.\"",
+        "text": "Make it a default with an exception: \"Use bullet points unless the user asks otherwise.\"",
         "explanation": "Correct. A clear default plus a stated exception gives both consistency and flexibility."
       },
       {
         "id": "d",
-        "text": "Move the formatting instruction into a document in the Project's knowledge base.",
+        "text": "Move the formatting instruction out of the instructions and into a document in the knowledge base.",
         "explanation": "Knowledge files are reference material, not reliable behavioural instructions."
       }
     ],
@@ -289,7 +289,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Curate the knowledge base: remove duplicates and superseded drafts, use clear file names, and split unrelated material into separate Projects.",
+        "text": "Curate it: remove duplicates and old drafts, name files clearly, and split off unrelated material.",
         "explanation": "Correct. Clean, focused knowledge improves what Claude retrieves."
       },
       {
@@ -299,7 +299,7 @@
       },
       {
         "id": "c",
-        "text": "Add an instruction telling Claude to ignore any documents that aren't relevant.",
+        "text": "Add an instruction telling Claude to ignore any documents that are outdated, duplicated or otherwise not relevant.",
         "explanation": "Claude can't reliably tell outdated drafts from approved versions without help."
       },
       {
@@ -366,6 +366,374 @@
     "tags": [
       "projects",
       "setup"
+    ]
+  },
+  {
+    "id": "configuration-010",
+    "chapter": "configuration",
+    "type": "single",
+    "stem": "A Project's instructions have grown to four pages, written by different people. Some rules repeat and some contradict each other. Answers are inconsistent. What is the best fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add a new rule at the top: \"Follow all of the rules below carefully.\"",
+        "explanation": "Doesn't resolve contradictions."
+      },
+      {
+        "id": "b",
+        "text": "Consolidate them: remove duplicates, resolve conflicts, state priorities, then test.",
+        "explanation": "Correct. Clear, consistent instructions, checked against real questions."
+      },
+      {
+        "id": "c",
+        "text": "Move all of the instructions into a knowledge file.",
+        "explanation": "Knowledge isn't a reliable place for behavioural rules."
+      },
+      {
+        "id": "d",
+        "text": "Delete the instructions and start without any.",
+        "explanation": "Loses the requirements the team needs."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Treat Project instructions like any configuration: keep them concise and consistent, resolve conflicts explicitly, and test after changes.",
+    "references": [
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "instructions",
+      "maintenance"
+    ]
+  },
+  {
+    "id": "configuration-011",
+    "chapter": "configuration",
+    "type": "single",
+    "stem": "A company relies on one Project for compliance answers. Several people edit its instructions, and nobody knows what changed when answers got worse. What practice should be introduced?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Record who changed what, when and why, and test answers before and after each change.",
+        "explanation": "Correct. Change tracking and testing make regressions visible and reversible."
+      },
+      {
+        "id": "b",
+        "text": "Let anyone edit at any time, so the instructions can keep up with policy changes quickly.",
+        "explanation": "That is how the current problem arose."
+      },
+      {
+        "id": "c",
+        "text": "Never change the instructions again.",
+        "explanation": "Policies change; the configuration has to keep up."
+      },
+      {
+        "id": "d",
+        "text": "Create a new Project every time something changes, so each version is kept separately.",
+        "explanation": "Fragments the work and history."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Configurations that support important work need change control: limited editors, a record of changes, and validation with representative questions after each update.",
+    "references": [
+      "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+      "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "change-control",
+      "versioning"
+    ]
+  },
+  {
+    "id": "configuration-012",
+    "chapter": "configuration",
+    "type": "single",
+    "stem": "An employee asks why a Google Drive connector can't find a folder that a colleague can see. What is the most likely reason?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The connector only reads files created in the last week.",
+        "explanation": "There is no such limit."
+      },
+      {
+        "id": "b",
+        "text": "Claude refuses to read folders it considers unimportant or unrelated to the question asked.",
+        "explanation": "Claude doesn't filter by importance."
+      },
+      {
+        "id": "c",
+        "text": "The connector is broken and must be removed and reinstalled before it can see shared folders.",
+        "explanation": "Possible, but not the most likely reason."
+      },
+      {
+        "id": "d",
+        "text": "The connector uses the employee's own permissions, and they can't access that folder.",
+        "explanation": "Correct. Connectors respect the user's existing access rights."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Connectors act with the permissions of the user who connected them. Claude can only access what that user can access, which keeps existing access controls in place.",
+    "references": [
+      "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "connectors",
+      "permissions"
+    ]
+  },
+  {
+    "id": "configuration-013",
+    "chapter": "configuration",
+    "type": "single",
+    "stem": "A user wants to discuss a sensitive personal matter with Claude without it being saved to memory or chat history. What should they use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A normal chat, deleted afterwards.",
+        "explanation": "Memory could still be updated before deletion."
+      },
+      {
+        "id": "b",
+        "text": "An incognito chat.",
+        "explanation": "Correct. Incognito chats aren't saved to history and don't use or update memory."
+      },
+      {
+        "id": "c",
+        "text": "A new Project with no files.",
+        "explanation": "Project chats are still saved."
+      },
+      {
+        "id": "d",
+        "text": "A request at the end of the chat asking Claude to forget it.",
+        "explanation": "Not a reliable control."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Incognito chats don't appear in chat history and aren't used for memory. Users can also view and manage what memory holds.",
+    "references": [
+      "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "memory",
+      "incognito"
+    ]
+  },
+  {
+    "id": "configuration-014",
+    "chapter": "configuration",
+    "type": "single",
+    "stem": "Two documents in a Project's knowledge give different sick-leave rules. Until the conflict is fixed, which Project instruction helps most?",
+    "options": [
+      {
+        "id": "a",
+        "text": "\"Pick whichever answer sounds most generous.\"",
+        "explanation": "Arbitrary, and could mislead staff."
+      },
+      {
+        "id": "b",
+        "text": "\"Never answer questions about leave.\"",
+        "explanation": "Too broad; it blocks every leave question."
+      },
+      {
+        "id": "c",
+        "text": "\"Cite your source; if sources conflict, say so and refer the user to HR.\"",
+        "explanation": "Correct. Users see the conflict and are directed to an authoritative answer."
+      },
+      {
+        "id": "d",
+        "text": "\"If the documents disagree, combine the two rules into an average and give that answer.\"",
+        "explanation": "Invents a rule that exists in neither document."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Ask Claude to cite its sources and to surface conflicts rather than resolve them silently. Then fix the root cause by removing or correcting the outdated document.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "https://support.claude.com/en/articles/9517075-what-are-projects"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "conflicts",
+      "citations"
+    ]
+  },
+  {
+    "id": "configuration-015",
+    "chapter": "configuration",
+    "type": "single",
+    "stem": "A development team wants Claude Code to follow its conventions (test command, folder structure, naming rules) in every session in a repository. Where should these go?",
+    "options": [
+      {
+        "id": "a",
+        "text": "In a CLAUDE.md file in the repository, which Claude Code loads each session.",
+        "explanation": "Correct. CLAUDE.md is Claude Code's persistent project memory."
+      },
+      {
+        "id": "b",
+        "text": "In the first message of every session, typed by each developer before they start work.",
+        "explanation": "Repetitive and easily forgotten."
+      },
+      {
+        "id": "c",
+        "text": "In a comment at the top of the main source file, where Claude Code will notice it.",
+        "explanation": "Not a configuration Claude Code reliably loads."
+      },
+      {
+        "id": "d",
+        "text": "In each developer's personal chat memory.",
+        "explanation": "Not shared with the team or tied to the repository."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Claude Code loads CLAUDE.md files as persistent instructions. Committing one to the repository shares the project's conventions with everyone who uses Claude Code there.",
+    "references": [
+      "https://code.claude.com/docs/en/memory"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "claude-code",
+      "claude-md"
+    ]
+  },
+  {
+    "id": "configuration-016",
+    "chapter": "configuration",
+    "type": "single",
+    "stem": "A team shares a Project with 30 colleagues. Someone accidentally changed the instructions, and answers changed for everyone. What is the best preventive measure?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Give everyone edit rights so that anyone can fix mistakes quickly.",
+        "explanation": "Widens the risk of the same mistake."
+      },
+      {
+        "id": "b",
+        "text": "Restrict who can edit the Project, and give others use-only access.",
+        "explanation": "Correct. Least privilege protects shared configuration."
+      },
+      {
+        "id": "c",
+        "text": "Copy the Project for each colleague.",
+        "explanation": "Creates 30 configurations to maintain."
+      },
+      {
+        "id": "d",
+        "text": "Write \"DO NOT EDIT\" at the top of the instructions so that colleagues know to leave them alone.",
+        "explanation": "Not a control."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Shared Projects can give different people different permissions. Limit editing of shared configuration to the people responsible for it.",
+    "references": [
+      "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "permissions",
+      "projects"
+    ]
+  },
+  {
+    "id": "configuration-017",
+    "chapter": "configuration",
+    "type": "single",
+    "stem": "A writer wants Claude's responses to match their own writing voice in all of their drafting work. Which personalisation feature fits best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Uploading their writing to every Project's knowledge base.",
+        "explanation": "Works only inside those Projects."
+      },
+      {
+        "id": "b",
+        "text": "Asking Claude in each chat to copy their voice.",
+        "explanation": "Manual and inconsistent."
+      },
+      {
+        "id": "c",
+        "text": "Writing the voice rules in a document they paste in each time.",
+        "explanation": "Repetitive, and easy to forget."
+      },
+      {
+        "id": "d",
+        "text": "A custom style created from samples of their writing.",
+        "explanation": "Correct. Styles adjust how Claude writes and can be applied across chats."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Styles let users shape how Claude writes, including custom styles created from writing samples. They work alongside preferences, Project instructions and memory, each with its own scope.",
+    "references": [
+      "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "styles",
+      "personalization"
+    ]
+  },
+  {
+    "id": "configuration-018",
+    "chapter": "configuration",
+    "type": "multi",
+    "stem": "Which **two** items belong in a customer-support Project's **instructions** rather than its knowledge base? (Select TWO.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "The tone to use and the format each answer should follow.",
+        "explanation": "Correct. Standing behaviour belongs in the instructions."
+      },
+      {
+        "id": "b",
+        "text": "The full product catalogue with specifications.",
+        "explanation": "Reference material goes in knowledge."
+      },
+      {
+        "id": "c",
+        "text": "The rule that refund requests over a set amount must be referred to a supervisor.",
+        "explanation": "Correct. A behavioural rule that should apply in every chat."
+      },
+      {
+        "id": "d",
+        "text": "Last quarter's support ticket statistics.",
+        "explanation": "Reference data, which goes in knowledge or the chat."
+      },
+      {
+        "id": "e",
+        "text": "A transcript of a past team meeting.",
+        "explanation": "Reference material at most."
+      }
+    ],
+    "correct": [
+      "a",
+      "c"
+    ],
+    "explanation": "Instructions define how Claude should behave in every chat: tone, format, escalation rules. Knowledge holds the reference material Claude consults to answer.",
+    "references": [
+      "https://support.claude.com/en/articles/9517075-what-are-projects"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "instructions-vs-knowledge"
     ]
   }
 ]
