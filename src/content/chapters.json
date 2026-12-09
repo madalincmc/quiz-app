@@ -1,30 +1,44 @@
 [
   {
-    "id": "chapter-1",
-    "title": "Chapter 1 (placeholder)",
-    "description": "Replace with the first exam domain.",
+    "id": "prompting",
+    "title": "Task Definition and Prompting",
+    "description": "Building prompts, breaking tasks into steps, and diagnosing and iterating on prompts.",
     "order": 1,
-    "examWeight": 0.25
+    "examWeight": 15
   },
   {
-    "id": "chapter-2",
-    "title": "Chapter 2 (placeholder)",
-    "description": "Replace with the second exam domain.",
+    "id": "output-evaluation",
+    "title": "Output Evaluation and Quality Control",
+    "description": "Judging fitness for purpose, spotting hallucinations, deciding review depth and escalation, adapting output and format.",
     "order": 2,
-    "examWeight": 0.3
+    "examWeight": 20
   },
   {
-    "id": "chapter-3",
-    "title": "Chapter 3 (placeholder)",
-    "description": "Replace with the third exam domain.",
+    "id": "capability-selection",
+    "title": "Capability, Model, and Context Selection",
+    "description": "Choosing the right capability, model and effort level, and managing context and memory.",
     "order": 3,
-    "examWeight": 0.25
+    "examWeight": 15
   },
   {
-    "id": "chapter-4",
-    "title": "Chapter 4 (placeholder)",
-    "description": "Replace with the fourth exam domain.",
+    "id": "workflow-design",
+    "title": "Workflow Design and Integration",
+    "description": "End-to-end deliverables, delegation and workflow redesign, and repeatable workflows.",
     "order": 4,
-    "examWeight": 0.2
+    "examWeight": 18
+  },
+  {
+    "id": "configuration",
+    "title": "Configuration and Knowledge Management",
+    "description": "Project configuration, connectors and knowledge sources, and persistent instructions.",
+    "order": 5,
+    "examWeight": 15
+  },
+  {
+    "id": "responsible-use",
+    "title": "Responsible Use, Data Protection, and Governance",
+    "description": "Appropriate use cases, data protection, policy, ethics and due diligence.",
+    "order": 6,
+    "examWeight": 17
   }
 ]

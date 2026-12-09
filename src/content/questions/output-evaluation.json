@@ -1,0 +1,497 @@
+[
+  {
+    "id": "output-evaluation-sample-01",
+    "chapter": "output-evaluation",
+    "type": "single",
+    "stem": "**[Sample]** Output Evaluation and Quality Control, question 1. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C (correct)"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Sample explanation: the correct answer is C.",
+    "difficulty": 2,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "output-evaluation-sample-02",
+    "chapter": "output-evaluation",
+    "type": "single",
+    "stem": "**[Sample]** Output Evaluation and Quality Control, question 2. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C"
+      },
+      {
+        "id": "d",
+        "text": "Option D (correct)"
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Sample explanation: the correct answer is D.",
+    "difficulty": 3,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "output-evaluation-sample-03",
+    "chapter": "output-evaluation",
+    "type": "single",
+    "stem": "**[Sample]** Output Evaluation and Quality Control, question 3. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A (correct)"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Sample explanation: the correct answer is A.",
+    "difficulty": 1,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "output-evaluation-sample-04",
+    "chapter": "output-evaluation",
+    "type": "single",
+    "stem": "**[Sample]** Output Evaluation and Quality Control, question 4. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A"
+      },
+      {
+        "id": "b",
+        "text": "Option B (correct)"
+      },
+      {
+        "id": "c",
+        "text": "Option C"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Sample explanation: the correct answer is B.",
+    "difficulty": 2,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "output-evaluation-sample-05",
+    "chapter": "output-evaluation",
+    "type": "multi",
+    "stem": "**[Sample]** Output Evaluation and Quality Control, question 5. Which **two** options are correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A (correct)"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C (correct)"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      },
+      {
+        "id": "e",
+        "text": "Option E"
+      }
+    ],
+    "correct": [
+      "a",
+      "c"
+    ],
+    "explanation": "Sample explanation: the correct answer is A and C.",
+    "difficulty": 3,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "output-evaluation-sample-06",
+    "chapter": "output-evaluation",
+    "type": "single",
+    "stem": "**[Sample]** Output Evaluation and Quality Control, question 6. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C"
+      },
+      {
+        "id": "d",
+        "text": "Option D (correct)"
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Sample explanation: the correct answer is D.",
+    "difficulty": 1,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "output-evaluation-sample-07",
+    "chapter": "output-evaluation",
+    "type": "single",
+    "stem": "**[Sample]** Output Evaluation and Quality Control, question 7. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A (correct)"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Sample explanation: the correct answer is A.",
+    "difficulty": 2,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "output-evaluation-sample-08",
+    "chapter": "output-evaluation",
+    "type": "single",
+    "stem": "**[Sample]** Output Evaluation and Quality Control, question 8. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A"
+      },
+      {
+        "id": "b",
+        "text": "Option B (correct)"
+      },
+      {
+        "id": "c",
+        "text": "Option C"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Sample explanation: the correct answer is B.",
+    "difficulty": 3,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "output-evaluation-sample-09",
+    "chapter": "output-evaluation",
+    "type": "single",
+    "stem": "**[Sample]** Output Evaluation and Quality Control, question 9. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C (correct)"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Sample explanation: the correct answer is C.",
+    "difficulty": 1,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "output-evaluation-sample-10",
+    "chapter": "output-evaluation",
+    "type": "multi",
+    "stem": "**[Sample]** Output Evaluation and Quality Control, question 10. Which **two** options are correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A (correct)"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C (correct)"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      },
+      {
+        "id": "e",
+        "text": "Option E"
+      }
+    ],
+    "correct": [
+      "a",
+      "c"
+    ],
+    "explanation": "Sample explanation: the correct answer is A and C.",
+    "difficulty": 2,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "output-evaluation-sample-11",
+    "chapter": "output-evaluation",
+    "type": "single",
+    "stem": "**[Sample]** Output Evaluation and Quality Control, question 11. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A (correct)"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Sample explanation: the correct answer is A.",
+    "difficulty": 3,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "output-evaluation-sample-12",
+    "chapter": "output-evaluation",
+    "type": "single",
+    "stem": "**[Sample]** Output Evaluation and Quality Control, question 12. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A"
+      },
+      {
+        "id": "b",
+        "text": "Option B (correct)"
+      },
+      {
+        "id": "c",
+        "text": "Option C"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Sample explanation: the correct answer is B.",
+    "difficulty": 1,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "output-evaluation-sample-13",
+    "chapter": "output-evaluation",
+    "type": "single",
+    "stem": "**[Sample]** Output Evaluation and Quality Control, question 13. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C (correct)"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Sample explanation: the correct answer is C.",
+    "difficulty": 2,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "output-evaluation-sample-14",
+    "chapter": "output-evaluation",
+    "type": "single",
+    "stem": "**[Sample]** Output Evaluation and Quality Control, question 14. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C"
+      },
+      {
+        "id": "d",
+        "text": "Option D (correct)"
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Sample explanation: the correct answer is D.",
+    "difficulty": 3,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "output-evaluation-sample-15",
+    "chapter": "output-evaluation",
+    "type": "multi",
+    "stem": "**[Sample]** Output Evaluation and Quality Control, question 15. Which **two** options are correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A (correct)"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C (correct)"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      },
+      {
+        "id": "e",
+        "text": "Option E"
+      }
+    ],
+    "correct": [
+      "a",
+      "c"
+    ],
+    "explanation": "Sample explanation: the correct answer is A and C.",
+    "difficulty": 1,
+    "tags": [
+      "sample"
+    ]
+  }
+]

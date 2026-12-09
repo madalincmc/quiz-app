@@ -1,0 +1,497 @@
+[
+  {
+    "id": "workflow-design-sample-01",
+    "chapter": "workflow-design",
+    "type": "single",
+    "stem": "**[Sample]** Workflow Design and Integration, question 1. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A (correct)"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Sample explanation: the correct answer is A.",
+    "difficulty": 2,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "workflow-design-sample-02",
+    "chapter": "workflow-design",
+    "type": "single",
+    "stem": "**[Sample]** Workflow Design and Integration, question 2. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A"
+      },
+      {
+        "id": "b",
+        "text": "Option B (correct)"
+      },
+      {
+        "id": "c",
+        "text": "Option C"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Sample explanation: the correct answer is B.",
+    "difficulty": 3,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "workflow-design-sample-03",
+    "chapter": "workflow-design",
+    "type": "single",
+    "stem": "**[Sample]** Workflow Design and Integration, question 3. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C (correct)"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Sample explanation: the correct answer is C.",
+    "difficulty": 1,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "workflow-design-sample-04",
+    "chapter": "workflow-design",
+    "type": "single",
+    "stem": "**[Sample]** Workflow Design and Integration, question 4. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C"
+      },
+      {
+        "id": "d",
+        "text": "Option D (correct)"
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Sample explanation: the correct answer is D.",
+    "difficulty": 2,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "workflow-design-sample-05",
+    "chapter": "workflow-design",
+    "type": "multi",
+    "stem": "**[Sample]** Workflow Design and Integration, question 5. Which **two** options are correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A (correct)"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C (correct)"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      },
+      {
+        "id": "e",
+        "text": "Option E"
+      }
+    ],
+    "correct": [
+      "a",
+      "c"
+    ],
+    "explanation": "Sample explanation: the correct answer is A and C.",
+    "difficulty": 3,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "workflow-design-sample-06",
+    "chapter": "workflow-design",
+    "type": "single",
+    "stem": "**[Sample]** Workflow Design and Integration, question 6. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A"
+      },
+      {
+        "id": "b",
+        "text": "Option B (correct)"
+      },
+      {
+        "id": "c",
+        "text": "Option C"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Sample explanation: the correct answer is B.",
+    "difficulty": 1,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "workflow-design-sample-07",
+    "chapter": "workflow-design",
+    "type": "single",
+    "stem": "**[Sample]** Workflow Design and Integration, question 7. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C (correct)"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Sample explanation: the correct answer is C.",
+    "difficulty": 2,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "workflow-design-sample-08",
+    "chapter": "workflow-design",
+    "type": "single",
+    "stem": "**[Sample]** Workflow Design and Integration, question 8. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C"
+      },
+      {
+        "id": "d",
+        "text": "Option D (correct)"
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Sample explanation: the correct answer is D.",
+    "difficulty": 3,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "workflow-design-sample-09",
+    "chapter": "workflow-design",
+    "type": "single",
+    "stem": "**[Sample]** Workflow Design and Integration, question 9. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A (correct)"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Sample explanation: the correct answer is A.",
+    "difficulty": 1,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "workflow-design-sample-10",
+    "chapter": "workflow-design",
+    "type": "multi",
+    "stem": "**[Sample]** Workflow Design and Integration, question 10. Which **two** options are correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A (correct)"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C (correct)"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      },
+      {
+        "id": "e",
+        "text": "Option E"
+      }
+    ],
+    "correct": [
+      "a",
+      "c"
+    ],
+    "explanation": "Sample explanation: the correct answer is A and C.",
+    "difficulty": 2,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "workflow-design-sample-11",
+    "chapter": "workflow-design",
+    "type": "single",
+    "stem": "**[Sample]** Workflow Design and Integration, question 11. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C (correct)"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Sample explanation: the correct answer is C.",
+    "difficulty": 3,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "workflow-design-sample-12",
+    "chapter": "workflow-design",
+    "type": "single",
+    "stem": "**[Sample]** Workflow Design and Integration, question 12. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C"
+      },
+      {
+        "id": "d",
+        "text": "Option D (correct)"
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Sample explanation: the correct answer is D.",
+    "difficulty": 1,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "workflow-design-sample-13",
+    "chapter": "workflow-design",
+    "type": "single",
+    "stem": "**[Sample]** Workflow Design and Integration, question 13. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A (correct)"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Sample explanation: the correct answer is A.",
+    "difficulty": 2,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "workflow-design-sample-14",
+    "chapter": "workflow-design",
+    "type": "single",
+    "stem": "**[Sample]** Workflow Design and Integration, question 14. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A"
+      },
+      {
+        "id": "b",
+        "text": "Option B (correct)"
+      },
+      {
+        "id": "c",
+        "text": "Option C"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Sample explanation: the correct answer is B.",
+    "difficulty": 3,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "workflow-design-sample-15",
+    "chapter": "workflow-design",
+    "type": "multi",
+    "stem": "**[Sample]** Workflow Design and Integration, question 15. Which **two** options are correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A (correct)"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C (correct)"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      },
+      {
+        "id": "e",
+        "text": "Option E"
+      }
+    ],
+    "correct": [
+      "a",
+      "c"
+    ],
+    "explanation": "Sample explanation: the correct answer is A and C.",
+    "difficulty": 1,
+    "tags": [
+      "sample"
+    ]
+  }
+]

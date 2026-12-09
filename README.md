@@ -20,55 +20,56 @@ npm run build      # production build (fails if the question bank is invalid)
 - **Practice** (`/practice`): choose chapters and a question count, with unseen questions first. You get feedback after each question. `?chapter=<id>` preselects a chapter, `?retry=<attemptId>` retries an attempt's mistakes, and `?missed=all` gives every question you currently have wrong.
 - **Progress** (`/progress`): mock exam scores, mastery per chapter, missed questions and history.
 
-## Adding questions
+## Adding questions (spreadsheet)
 
-Questions live in `src/content/`:
+The question bank is kept in a spreadsheet: **`content/questions.csv`**. Edit it in Excel or Google Sheets, then import it:
 
-```
-src/content/
-  chapters.json            # list of chapters
-  questions/<chapter>.json # questions for each chapter
-  index.ts                 # registry: import each chapter file here
-```
-
-Chapter:
-
-```json
-{ "id": "prompt-engineering", "title": "Prompt engineering", "description": "…", "order": 1, "examWeight": 0.25 }
+```bash
+npm run questions:check     # validate only, writes nothing
+npm run questions:import    # writes src/content/questions/*.json and src/content/index.ts
+npm test                    # then commit and push; Vercel redeploys
 ```
 
-Question:
+`content/questions-template.csv` has two worked examples (one single-answer, one multiple-answer).
+`npm run questions:export` goes the other way: it rebuilds the CSV from the JSON files.
 
-```json
-{
-  "id": "prompt-engineering-q001",
-  "chapter": "prompt-engineering",
-  "type": "single",
-  "stem": "Markdown is supported, including `code` and lists.",
-  "options": [
-    { "id": "a", "text": "…" },
-    { "id": "b", "text": "…" },
-    { "id": "c", "text": "…" },
-    { "id": "d", "text": "…" }
-  ],
-  "correct": ["b"],
-  "explanation": "Why B is right and the others are wrong.",
-  "reference": "https://docs.anthropic.com/…",
-  "difficulty": 2
-}
-```
+### Columns
 
-- `type: "multi"` means "select N": give two or more `correct` ids. The UI tells the user how many to pick.
-- Question ids must be unique and must never be reused. Saved history refers to them.
-- Options are shuffled for each attempt, so don't write "all of the above".
-- `examWeight` values are relative and don't need to add up to 1.
-- Run `npm test` after editing. Validation reports every problem it finds, such as a wrong chapter id, a correct answer that isn't an option, or a duplicate id.
+| Column | Required | Notes |
+|---|---|---|
+| `id` | no | Leave blank to generate one from the chapter + question text. Once a question is live, keep its id: saved history refers to it. Generated ids change if you edit the question text. |
+| `chapter` | yes | One of the chapter ids below. |
+| `type` | no | `single` or `multi`. Blank = worked out from `correct`. |
+| `question` | yes | Markdown allowed (`**bold**`, `` `code` ``, lists, line breaks). |
+| `option_a` … `option_f` | A and B | Fill them in order without gaps. Up to `option_h` is accepted. |
+| `correct` | yes | Letter(s): `B`, or `A,C` for multiple answers. The app shows "Select 2" and so on. |
+| `explanation` | yes | Shown after answering and in the review. |
+| `reference` | no | A URL, shown as "Read more". |
+| `difficulty` | no | `1`, `2` or `3`. |
+| `tags` | no | Separate with `\|` or `;`. |
 
-The current content is **placeholder** content. Replace the four `chapter-N` files and `chapters.json` with the real ones.
+The script also accepts friendlier header names such as "Question", "Domain", "Option A" and "Correct answer", along with Excel's semicolon-separated CSV and non-UTF-8 files. If any row has a problem, nothing is written and every problem is listed with its row number.
+
+Tips: options are shuffled each attempt, so avoid "all of the above" and "both A and B". Aim for 150–250 questions so 70-question mocks don't repeat too much.
+
+### Chapters (exam domains)
+
+`src/content/chapters.json`. Weights are relative, and a mock exam takes questions from each domain in proportion to them.
+
+| id | Domain | Weight |
+|---|---|---|
+| `prompting` | Task Definition and Prompting | 15% |
+| `output-evaluation` | Output Evaluation and Quality Control | 20% |
+| `capability-selection` | Capability, Model, and Context Selection | 15% |
+| `workflow-design` | Workflow Design and Integration | 18% |
+| `configuration` | Configuration and Knowledge Management | 15% |
+| `responsible-use` | Responsible Use, Data Protection, and Governance | 17% |
+
+The bank currently holds **placeholder** `[Sample]` questions. Replace the rows in `content/questions.csv` with real ones.
 
 ## Exam rules
 
-`src/config/exam.ts`: question count, time limit and passing score. Set the time limit and passing score from the official exam guide.
+`src/config/exam.ts`: 70 questions, 120 minutes, 72% to pass. This follows Exam Guide v1.1 (effective 7 Dec 2026): 70 items (60 scored), 120 minutes, 720/1000 scaled score to pass. These figures come from third-party study guides, so check them against Anthropic's official guide.
 
 ## Architecture notes
 

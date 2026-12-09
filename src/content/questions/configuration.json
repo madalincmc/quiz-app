@@ -1,0 +1,497 @@
+[
+  {
+    "id": "configuration-sample-01",
+    "chapter": "configuration",
+    "type": "single",
+    "stem": "**[Sample]** Configuration and Knowledge Management, question 1. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A"
+      },
+      {
+        "id": "b",
+        "text": "Option B (correct)"
+      },
+      {
+        "id": "c",
+        "text": "Option C"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Sample explanation: the correct answer is B.",
+    "difficulty": 2,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "configuration-sample-02",
+    "chapter": "configuration",
+    "type": "single",
+    "stem": "**[Sample]** Configuration and Knowledge Management, question 2. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C (correct)"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Sample explanation: the correct answer is C.",
+    "difficulty": 3,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "configuration-sample-03",
+    "chapter": "configuration",
+    "type": "single",
+    "stem": "**[Sample]** Configuration and Knowledge Management, question 3. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C"
+      },
+      {
+        "id": "d",
+        "text": "Option D (correct)"
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Sample explanation: the correct answer is D.",
+    "difficulty": 1,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "configuration-sample-04",
+    "chapter": "configuration",
+    "type": "single",
+    "stem": "**[Sample]** Configuration and Knowledge Management, question 4. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A (correct)"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Sample explanation: the correct answer is A.",
+    "difficulty": 2,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "configuration-sample-05",
+    "chapter": "configuration",
+    "type": "multi",
+    "stem": "**[Sample]** Configuration and Knowledge Management, question 5. Which **two** options are correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A (correct)"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C (correct)"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      },
+      {
+        "id": "e",
+        "text": "Option E"
+      }
+    ],
+    "correct": [
+      "a",
+      "c"
+    ],
+    "explanation": "Sample explanation: the correct answer is A and C.",
+    "difficulty": 3,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "configuration-sample-06",
+    "chapter": "configuration",
+    "type": "single",
+    "stem": "**[Sample]** Configuration and Knowledge Management, question 6. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C (correct)"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Sample explanation: the correct answer is C.",
+    "difficulty": 1,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "configuration-sample-07",
+    "chapter": "configuration",
+    "type": "single",
+    "stem": "**[Sample]** Configuration and Knowledge Management, question 7. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C"
+      },
+      {
+        "id": "d",
+        "text": "Option D (correct)"
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Sample explanation: the correct answer is D.",
+    "difficulty": 2,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "configuration-sample-08",
+    "chapter": "configuration",
+    "type": "single",
+    "stem": "**[Sample]** Configuration and Knowledge Management, question 8. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A (correct)"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Sample explanation: the correct answer is A.",
+    "difficulty": 3,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "configuration-sample-09",
+    "chapter": "configuration",
+    "type": "single",
+    "stem": "**[Sample]** Configuration and Knowledge Management, question 9. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A"
+      },
+      {
+        "id": "b",
+        "text": "Option B (correct)"
+      },
+      {
+        "id": "c",
+        "text": "Option C"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Sample explanation: the correct answer is B.",
+    "difficulty": 1,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "configuration-sample-10",
+    "chapter": "configuration",
+    "type": "multi",
+    "stem": "**[Sample]** Configuration and Knowledge Management, question 10. Which **two** options are correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A (correct)"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C (correct)"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      },
+      {
+        "id": "e",
+        "text": "Option E"
+      }
+    ],
+    "correct": [
+      "a",
+      "c"
+    ],
+    "explanation": "Sample explanation: the correct answer is A and C.",
+    "difficulty": 2,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "configuration-sample-11",
+    "chapter": "configuration",
+    "type": "single",
+    "stem": "**[Sample]** Configuration and Knowledge Management, question 11. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C"
+      },
+      {
+        "id": "d",
+        "text": "Option D (correct)"
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Sample explanation: the correct answer is D.",
+    "difficulty": 3,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "configuration-sample-12",
+    "chapter": "configuration",
+    "type": "single",
+    "stem": "**[Sample]** Configuration and Knowledge Management, question 12. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A (correct)"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Sample explanation: the correct answer is A.",
+    "difficulty": 1,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "configuration-sample-13",
+    "chapter": "configuration",
+    "type": "single",
+    "stem": "**[Sample]** Configuration and Knowledge Management, question 13. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A"
+      },
+      {
+        "id": "b",
+        "text": "Option B (correct)"
+      },
+      {
+        "id": "c",
+        "text": "Option C"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Sample explanation: the correct answer is B.",
+    "difficulty": 2,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "configuration-sample-14",
+    "chapter": "configuration",
+    "type": "single",
+    "stem": "**[Sample]** Configuration and Knowledge Management, question 14. Which option is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C (correct)"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Sample explanation: the correct answer is C.",
+    "difficulty": 3,
+    "tags": [
+      "sample"
+    ]
+  },
+  {
+    "id": "configuration-sample-15",
+    "chapter": "configuration",
+    "type": "multi",
+    "stem": "**[Sample]** Configuration and Knowledge Management, question 15. Which **two** options are correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option A (correct)"
+      },
+      {
+        "id": "b",
+        "text": "Option B"
+      },
+      {
+        "id": "c",
+        "text": "Option C (correct)"
+      },
+      {
+        "id": "d",
+        "text": "Option D"
+      },
+      {
+        "id": "e",
+        "text": "Option E"
+      }
+    ],
+    "correct": [
+      "a",
+      "c"
+    ],
+    "explanation": "Sample explanation: the correct answer is A and C.",
+    "difficulty": 1,
+    "tags": [
+      "sample"
+    ]
+  }
+]
