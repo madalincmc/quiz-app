@@ -103,6 +103,11 @@ export function QuestionView({
               </span>
               <span className="flex-1">
                 <Markdown>{opt.text}</Markdown>
+                {feedback?.optionExplanations?.[opt.id] && (
+                  <span className="mt-1.5 block text-sm text-zinc-600 dark:text-zinc-400">
+                    <Markdown>{feedback.optionExplanations[opt.id]}</Markdown>
+                  </span>
+                )}
               </span>
               {state === "correct" && <span className="text-sm font-medium text-emerald-700 dark:text-emerald-400">Correct</span>}
               {state === "wrong" && <span className="text-sm font-medium text-red-600 dark:text-red-400">Your answer</span>}
@@ -124,10 +129,19 @@ export function QuestionView({
             {feedback.correct ? "Correct" : selected.length ? "Incorrect" : "Not answered"}
           </p>
           <Markdown className="text-sm">{feedback.explanation}</Markdown>
-          {feedback.reference && (
-            <a href={feedback.reference} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm text-emerald-700 underline dark:text-emerald-400">
-              Read more
-            </a>
+          {!!feedback.references?.length && (
+            <div className="mt-3 text-sm">
+              <p className="font-medium">References</p>
+              <ul className="mt-1 space-y-0.5">
+                {feedback.references.map((url) => (
+                  <li key={url} className="truncate">
+                    <a href={url} target="_blank" rel="noreferrer" className="text-emerald-700 underline dark:text-emerald-400">
+                      {url.replace(/^https?:\/\/(www\.)?/, "")}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
         </div>
       )}

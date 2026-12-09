@@ -94,11 +94,37 @@ describe("rowsToQuestions", () => {
     expect(issues).toEqual([{ row: 3, message: 'duplicate id "same" (also on row 2)' }]);
   });
 
-  it("export → import gives back the same questions", () => {
-    const { questions } = rowsToQuestions(
-      [header, ["What?", "prompting", "x", "y", "z", "b", "Because.", "t"], ["Two", "governance", "x", "y", "z", "A,C", "Both.", ""]],
+  it("reads per-option explanations and multiple references", () => {
+    const h = ["Question", "Chapter", "Option A", "Option B", "Correct", "Explanation", "Why A", "why_b", "References"];
+    const { questions, issues } = rowsToQuestions(
+      [h, ["Q", "prompting", "x", "y", "B", "E", "A is wrong because…", "B is right.", "https://a.example/1 | https://b.example/2"]],
       chapters,
     );
+    expect(issues).toEqual([]);
+    expect(questions[0].options).toEqual([
+      { id: "a", text: "x", explanation: "A is wrong because…" },
+      { id: "b", text: "y", explanation: "B is right." },
+    ]);
+    expect(questions[0].references).toEqual(["https://a.example/1", "https://b.example/2"]);
+  });
+
+  it("flags an explanation for an option that does not exist", () => {
+    const h = ["Question", "Chapter", "Option A", "Option B", "Correct", "Explanation", "why_c"];
+    const { issues } = rowsToQuestions([h, ["Q", "prompting", "x", "y", "A", "E", "orphan"]], chapters);
+    expect(issues).toEqual([{ row: 2, message: "why_c is filled in but option C is empty" }]);
+  });
+
+  it("export → import gives back the same questions", () => {
+    const h = [...header, "why_a", "why_c", "reference"];
+    const { questions } = rowsToQuestions(
+      [
+        h,
+        ["What?", "prompting", "x", "y", "z", "b", "Because.", "t", "Not x.", "Not z.", "https://a.example | https://b.example"],
+        ["Two", "governance", "x", "y", "z", "A,C", "Both.", "", "", "", ""],
+      ],
+      chapters,
+    );
+    expect(questions[0].options[0].explanation).toBe("Not x.");
     const again = rowsToQuestions(parseCsv(toCsv(questionsToRows(questions))), chapters);
     expect(again.issues).toEqual([]);
     expect(again.questions).toEqual(questions);

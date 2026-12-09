@@ -1,497 +1,371 @@
 [
   {
-    "id": "capability-selection-sample-01",
+    "id": "capability-selection-001",
     "chapter": "capability-selection",
     "type": "single",
-    "stem": "**[Sample]** Capability, Model, and Context Selection, question 1. Which option is correct?",
+    "stem": "A company runs every Claude task on Sonnet. Costs are rising, and most of the volume is short, routine work routing FAQ messages to one of six queues. What should they do first?",
     "options": [
       {
         "id": "a",
-        "text": "Option A"
+        "text": "Move every task to Opus so that quality is as high as possible everywhere.",
+        "explanation": "This raises cost on the simplest work without evidence it's needed."
       },
       {
         "id": "b",
-        "text": "Option B"
+        "text": "Test Haiku on the routing task with an evaluation set, and move it only if accuracy meets the target.",
+        "explanation": "Correct. Matching the model to the task, and confirming it with data, controls cost without risking quality."
       },
       {
         "id": "c",
-        "text": "Option C"
+        "text": "Keep Sonnet for all tasks and only shorten the prompts to reduce token costs.",
+        "explanation": "Shorter prompts help a little but leave the main lever, model choice, unused."
       },
       {
         "id": "d",
-        "text": "Option D (correct)"
-      }
-    ],
-    "correct": [
-      "d"
-    ],
-    "explanation": "Sample explanation: the correct answer is D.",
-    "difficulty": 2,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "capability-selection-sample-02",
-    "chapter": "capability-selection",
-    "type": "single",
-    "stem": "**[Sample]** Capability, Model, and Context Selection, question 2. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A (correct)"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      }
-    ],
-    "correct": [
-      "a"
-    ],
-    "explanation": "Sample explanation: the correct answer is A.",
-    "difficulty": 3,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "capability-selection-sample-03",
-    "chapter": "capability-selection",
-    "type": "single",
-    "stem": "**[Sample]** Capability, Model, and Context Selection, question 3. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B (correct)"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
+        "text": "Switch every task to Haiku immediately, because it is the cheapest model.",
+        "explanation": "Some tasks may need Sonnet; switching without testing risks quality."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "Sample explanation: the correct answer is B.",
-    "difficulty": 1,
+    "explanation": "Haiku is the fastest and most economical tier and suits high-volume, straightforward tasks such as classification and routing. Sonnet balances capability, speed and cost, and Opus is for the most demanding work. Choose by testing against your own criteria.",
+    "references": [
+      "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    ],
+    "difficulty": 2,
     "tags": [
-      "sample"
+      "model-selection",
+      "haiku"
     ]
   },
   {
-    "id": "capability-selection-sample-04",
+    "id": "capability-selection-002",
     "chapter": "capability-selection",
     "type": "single",
-    "stem": "**[Sample]** Capability, Model, and Context Selection, question 4. Which option is correct?",
+    "stem": "A support chatbot includes the same 40-page policy handbook at the start of every request. Responses are slow and costly, but the handbook rarely changes. Which capability addresses this most directly?",
     "options": [
       {
         "id": "a",
-        "text": "Option A"
+        "text": "Prompt caching",
+        "explanation": "Correct. It reuses the processed, unchanging prefix across requests, cutting cost and latency."
       },
       {
         "id": "b",
-        "text": "Option B"
+        "text": "Extended thinking",
+        "explanation": "It adds reasoning effort, which makes requests slower and more expensive."
       },
       {
         "id": "c",
-        "text": "Option C (correct)"
+        "text": "Context compaction",
+        "explanation": "It summarises growing conversation history; it isn't for a fixed document repeated in every request."
       },
       {
         "id": "d",
-        "text": "Option D"
+        "text": "Batch processing",
+        "explanation": "It is asynchronous and unsuited to a live chatbot that must reply immediately."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Prompt caching stores a repeated prompt prefix, such as a long handbook or system prompt, so later requests that start with it cost less and respond faster. Cached tokens still count toward the context window.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "prompt-caching",
+      "cost"
+    ]
+  },
+  {
+    "id": "capability-selection-003",
+    "chapter": "capability-selection",
+    "type": "single",
+    "stem": "A team must summarise 20,000 archived support tickets for an analysis due next week. Nobody needs results in real time, and keeping cost low is the priority. Which approach fits best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Stream each summary live so the team can watch the results as they come in.",
+        "explanation": "Streaming improves perceived speed, which this job doesn't need, and doesn't lower cost."
+      },
+      {
+        "id": "b",
+        "text": "Use Opus with extended thinking for each ticket to get the highest-quality summaries.",
+        "explanation": "This maximises cost for a routine, high-volume task."
+      },
+      {
+        "id": "c",
+        "text": "Submit the tickets through the Message Batches API for asynchronous processing.",
+        "explanation": "Correct. Batch processing suits large, non-urgent workloads and costs less than standard requests."
+      },
+      {
+        "id": "d",
+        "text": "Paste all 20,000 tickets into one prompt and ask for every summary at once.",
+        "explanation": "This far exceeds what one context window and response can hold."
       }
     ],
     "correct": [
       "c"
     ],
-    "explanation": "Sample explanation: the correct answer is C.",
+    "explanation": "The Message Batches API processes large volumes of requests asynchronously at a reduced cost. It suits workloads where results aren't needed immediately.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+    ],
     "difficulty": 2,
     "tags": [
-      "sample"
+      "batch-processing",
+      "cost"
     ]
   },
   {
-    "id": "capability-selection-sample-05",
+    "id": "capability-selection-004",
     "chapter": "capability-selection",
-    "type": "multi",
-    "stem": "**[Sample]** Capability, Model, and Context Selection, question 5. Which **two** options are correct?",
+    "type": "single",
+    "stem": "An operations planner gives Claude a scheduling problem: 14 staff, shift rules, leave requests and minimum coverage for each role. Answers sometimes break a constraint. Which capability is most likely to help?",
     "options": [
       {
         "id": "a",
-        "text": "Option A (correct)"
+        "text": "Web search, so Claude can look up common shift-scheduling practices.",
+        "explanation": "General practices don't add the reasoning this specific problem needs."
       },
       {
         "id": "b",
-        "text": "Option B"
+        "text": "Extended thinking, so Claude can work through the constraints before giving its answer.",
+        "explanation": "Correct. More reasoning effort helps on complex, multi-constraint problems."
       },
       {
         "id": "c",
-        "text": "Option C (correct)"
+        "text": "Prompt caching, so the staff list doesn't have to be processed again each time.",
+        "explanation": "Caching saves cost and time but doesn't improve reasoning."
       },
       {
         "id": "d",
-        "text": "Option D"
+        "text": "Structured outputs, so the schedule is always returned as valid JSON.",
+        "explanation": "This guarantees format, not that the schedule satisfies the constraints."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Extended thinking gives Claude more room to reason through complex problems before answering. It improves reasoning-heavy tasks but doesn't add new information. The planner should still validate the schedule against the rules.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "extended-thinking"
+    ]
+  },
+  {
+    "id": "capability-selection-005",
+    "chapter": "capability-selection",
+    "type": "single",
+    "stem": "A compliance officer needs a summary of regulatory changes announced this month, with sources. Which approach is most appropriate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Rely on Claude's built-in knowledge, because it was trained on a large amount of regulatory text.",
+        "explanation": "Training data has a cutoff and won't include this month's announcements."
+      },
+      {
+        "id": "b",
+        "text": "Use a larger model, because larger models know about more recent events.",
+        "explanation": "Model size doesn't extend the knowledge cutoff."
+      },
+      {
+        "id": "c",
+        "text": "Turn on extended thinking so that Claude reasons more carefully about recent changes.",
+        "explanation": "Reasoning can't produce information the model doesn't have."
+      },
+      {
+        "id": "d",
+        "text": "Use web search or Research so that Claude retrieves current sources and cites them.",
+        "explanation": "Correct. Retrieval brings in current information, and the citations let the officer check it."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "For current events, Claude needs retrieval. Web search, or Research for multi-step investigation, pulls in up-to-date information with citations, so the claims can be checked against the original sources.",
+    "references": [
+      "https://support.claude.com/en/articles/10684626-enable-and-use-web-search",
+      "https://support.claude.com/en/articles/11088861-use-research-on-claude"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "web-search",
+      "research"
+    ]
+  },
+  {
+    "id": "capability-selection-006",
+    "chapter": "capability-selection",
+    "type": "single",
+    "stem": "Which statement about Claude's context window is accurate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only the user's most recent message counts toward the context window.",
+        "explanation": "The whole request counts, including history and documents."
+      },
+      {
+        "id": "b",
+        "text": "Tokens that come from the prompt cache don't count toward the context window.",
+        "explanation": "Caching lowers cost and latency, but cached tokens still occupy the window."
+      },
+      {
+        "id": "c",
+        "text": "The system prompt, conversation history, documents, tool results and Claude's own output all use up the context window.",
+        "explanation": "Correct. Everything in the request and the response draws on the same budget."
+      },
+      {
+        "id": "d",
+        "text": "The context window is a permanent memory that carries over into every future conversation.",
+        "explanation": "It is working memory for one request, not storage between conversations."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "The context window is Claude's working memory for a request. Everything included uses it up, and more context isn't automatically better: irrelevant material can reduce focus and recall.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "context-window"
+    ]
+  },
+  {
+    "id": "capability-selection-007",
+    "chapter": "capability-selection",
+    "type": "single",
+    "stem": "A developer wants Claude to make a change across many files in a code repository, run the test suite and fix any failures. Which product fits best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Claude Code",
+        "explanation": "Correct. It is built to work directly in a codebase: reading and editing files and running commands such as tests."
+      },
+      {
+        "id": "b",
+        "text": "Projects",
+        "explanation": "Projects organise chats and knowledge, but they can't edit a repository or run tests."
+      },
+      {
+        "id": "c",
+        "text": "Artifacts",
+        "explanation": "Artifacts hold standalone content in a chat, not changes across a real codebase."
+      },
+      {
+        "id": "d",
+        "text": "Research",
+        "explanation": "Research investigates information across sources; it doesn't modify code."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Claude Code is Anthropic's agentic coding tool. It can explore a codebase, edit files and run commands such as tests, all under the developer's oversight.",
+    "references": [
+      "https://code.claude.com/docs/en/overview"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "claude-code",
+      "products"
+    ]
+  },
+  {
+    "id": "capability-selection-008",
+    "chapter": "capability-selection",
+    "type": "single",
+    "stem": "A building inspector has 40 photos of handwritten inspection forms and needs the values typed into a table. How should Claude be used?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Retype the forms by hand, because Claude can't read text inside images.",
+        "explanation": "Current Claude models accept image input and can read handwriting."
+      },
+      {
+        "id": "b",
+        "text": "Upload the photos, ask Claude to transcribe the fields into a table, and spot-check the results against the originals.",
+        "explanation": "Correct. This uses Claude's vision capability, with verification for misread handwriting."
+      },
+      {
+        "id": "c",
+        "text": "Use Research mode so Claude can find the original forms online.",
+        "explanation": "The forms aren't online; the photos are the source."
+      },
+      {
+        "id": "d",
+        "text": "Describe each form to Claude in words and ask it to rebuild the values.",
+        "explanation": "This adds manual work and room for error, and Claude can read the images directly."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "All current Claude models accept image input and can extract text, including handwriting. Handwriting can be misread, so values that matter should be spot-checked against the originals.",
+    "references": [
+      "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "vision",
+      "images"
+    ]
+  },
+  {
+    "id": "capability-selection-009",
+    "chapter": "capability-selection",
+    "type": "multi",
+    "stem": "A long-running research agent builds up large tool outputs and many turns. Older material crowds the context, but key decisions must survive across sessions. Which **two** techniques best manage this? (Select TWO.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Compaction, to summarise older conversation history once it grows past a threshold.",
+        "explanation": "Correct. It shrinks accumulated history while keeping what's needed to continue."
+      },
+      {
+        "id": "b",
+        "text": "Prompt caching, to stop earlier turns from taking up space in the context window.",
+        "explanation": "Cached tokens still count toward the window; caching only saves cost and latency."
+      },
+      {
+        "id": "c",
+        "text": "A memory tool or persistent store, so that durable decisions are saved and retrieved only when needed.",
+        "explanation": "Correct. Durable facts live outside the window and come back on demand."
+      },
+      {
+        "id": "d",
+        "text": "Keeping every tool output in context permanently so that nothing is ever lost.",
+        "explanation": "This is exactly what causes the context bloat."
       },
       {
         "id": "e",
-        "text": "Option E"
+        "text": "Starting a new session each time and pasting the full history back in.",
+        "explanation": "This rebuilds the same oversized context in a new place."
       }
     ],
     "correct": [
       "a",
       "c"
     ],
-    "explanation": "Sample explanation: the correct answer is A and C.",
+    "explanation": "Long-running work needs active context management. Compaction (and context editing) keeps the active window focused, while persistent memory holds the decisions that must last across sessions.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/compaction",
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+      "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+    ],
     "difficulty": 3,
     "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "capability-selection-sample-06",
-    "chapter": "capability-selection",
-    "type": "single",
-    "stem": "**[Sample]** Capability, Model, and Context Selection, question 6. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A (correct)"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      }
-    ],
-    "correct": [
-      "a"
-    ],
-    "explanation": "Sample explanation: the correct answer is A.",
-    "difficulty": 1,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "capability-selection-sample-07",
-    "chapter": "capability-selection",
-    "type": "single",
-    "stem": "**[Sample]** Capability, Model, and Context Selection, question 7. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B (correct)"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      }
-    ],
-    "correct": [
-      "b"
-    ],
-    "explanation": "Sample explanation: the correct answer is B.",
-    "difficulty": 2,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "capability-selection-sample-08",
-    "chapter": "capability-selection",
-    "type": "single",
-    "stem": "**[Sample]** Capability, Model, and Context Selection, question 8. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C (correct)"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      }
-    ],
-    "correct": [
-      "c"
-    ],
-    "explanation": "Sample explanation: the correct answer is C.",
-    "difficulty": 3,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "capability-selection-sample-09",
-    "chapter": "capability-selection",
-    "type": "single",
-    "stem": "**[Sample]** Capability, Model, and Context Selection, question 9. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D (correct)"
-      }
-    ],
-    "correct": [
-      "d"
-    ],
-    "explanation": "Sample explanation: the correct answer is D.",
-    "difficulty": 1,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "capability-selection-sample-10",
-    "chapter": "capability-selection",
-    "type": "multi",
-    "stem": "**[Sample]** Capability, Model, and Context Selection, question 10. Which **two** options are correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A (correct)"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C (correct)"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      },
-      {
-        "id": "e",
-        "text": "Option E"
-      }
-    ],
-    "correct": [
-      "a",
-      "c"
-    ],
-    "explanation": "Sample explanation: the correct answer is A and C.",
-    "difficulty": 2,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "capability-selection-sample-11",
-    "chapter": "capability-selection",
-    "type": "single",
-    "stem": "**[Sample]** Capability, Model, and Context Selection, question 11. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B (correct)"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      }
-    ],
-    "correct": [
-      "b"
-    ],
-    "explanation": "Sample explanation: the correct answer is B.",
-    "difficulty": 3,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "capability-selection-sample-12",
-    "chapter": "capability-selection",
-    "type": "single",
-    "stem": "**[Sample]** Capability, Model, and Context Selection, question 12. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C (correct)"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      }
-    ],
-    "correct": [
-      "c"
-    ],
-    "explanation": "Sample explanation: the correct answer is C.",
-    "difficulty": 1,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "capability-selection-sample-13",
-    "chapter": "capability-selection",
-    "type": "single",
-    "stem": "**[Sample]** Capability, Model, and Context Selection, question 13. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D (correct)"
-      }
-    ],
-    "correct": [
-      "d"
-    ],
-    "explanation": "Sample explanation: the correct answer is D.",
-    "difficulty": 2,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "capability-selection-sample-14",
-    "chapter": "capability-selection",
-    "type": "single",
-    "stem": "**[Sample]** Capability, Model, and Context Selection, question 14. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A (correct)"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      }
-    ],
-    "correct": [
-      "a"
-    ],
-    "explanation": "Sample explanation: the correct answer is A.",
-    "difficulty": 3,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "capability-selection-sample-15",
-    "chapter": "capability-selection",
-    "type": "multi",
-    "stem": "**[Sample]** Capability, Model, and Context Selection, question 15. Which **two** options are correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A (correct)"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C (correct)"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      },
-      {
-        "id": "e",
-        "text": "Option E"
-      }
-    ],
-    "correct": [
-      "a",
-      "c"
-    ],
-    "explanation": "Sample explanation: the correct answer is A and C.",
-    "difficulty": 1,
-    "tags": [
-      "sample"
+      "compaction",
+      "memory"
     ]
   }
 ]

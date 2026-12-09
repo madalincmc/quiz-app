@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { rawChapters, rawQuestions } from "@/content";
 import { validateBank, type Chapter, type Question } from "@/lib/content/schema";
 import { allocateByWeight, buildMockExam, buildPractice, toPublicQuestion } from "./generator";
-import { grade, isCorrect } from "./scoring";
+import { feedbackFor, grade, isCorrect } from "./scoring";
 
 /** Deterministic RNG so failures are reproducible. */
 function seeded(seed = 42) {
@@ -128,6 +128,18 @@ describe("toPublicQuestion", () => {
     expect(pub.selectCount).toBe(1);
     expect(JSON.stringify(pub)).not.toContain("because");
   });
+
+  it("never leaks per-option explanations", () => {
+    const { questions } = makeBank({ a: 1 }, { a: 1 });
+    const q: Question = {
+      ...questions[0],
+      options: [
+        { id: "a", text: "A", explanation: "SECRET-right" },
+        { id: "b", text: "B", explanation: "SECRET-wrong" },
+      ],
+    };
+    expect(JSON.stringify(toPublicQuestion(q, seeded()))).not.toContain("SECRET");
+  });
 });
 
 describe("scoring", () => {
@@ -140,6 +152,17 @@ describe("scoring", () => {
     correct: ["a", "c"],
     explanation: "x",
   };
+
+  it("returns per-option explanations and references in feedback", () => {
+    const q: Question = {
+      ...multi,
+      options: multi.options.map((o) => (o.id === "b" ? { ...o, explanation: "B is a trap." } : o)),
+      references: ["https://example.com/doc"],
+    };
+    const f = feedbackFor(q, ["a", "c"]);
+    expect(f.optionExplanations).toEqual({ b: "B is a trap." });
+    expect(f.references).toEqual(["https://example.com/doc"]);
+  });
 
   it("needs exactly the right set for multi-select", () => {
     expect(isCorrect(multi, ["c", "a"])).toBe(true);

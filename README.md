@@ -44,7 +44,8 @@ npm test                    # then commit and push; Vercel redeploys
 | `option_a` … `option_f` | A and B | Fill them in order without gaps. Up to `option_h` is accepted. |
 | `correct` | yes | Letter(s): `B`, or `A,C` for multiple answers. The app shows "Select 2" and so on. |
 | `explanation` | yes | Shown after answering and in the review. |
-| `reference` | no | A URL, shown as "Read more". |
+| `why_a` … `why_f` | no | Why that option is right or wrong. Shown under the option after answering. Must match an option that exists. |
+| `reference` | no | One or more URLs separated by `\|` (header can also be `references`). Shown as a list under the explanation. |
 | `difficulty` | no | `1`, `2` or `3`. |
 | `tags` | no | Separate with `\|` or `;`. |
 
@@ -73,6 +74,6 @@ The bank currently holds **placeholder** `[Sample]` questions. Replace the rows 
 
 ## Architecture notes
 
-- The answer key never reaches the browser before grading. Server Actions in `src/actions/quiz.ts` build the exams, strip `correct` and `explanation` from each question, and grade the answers.
+- The answer key never reaches the browser before grading. Server Actions in `src/actions/quiz.ts` build the exams, strip `correct` and all explanations (including per-option ones) from each question, and grade the answers.
 - `src/lib/exam/` holds the pure logic (weighted sampling, shuffling, scoring). It is unit tested.
 - `src/lib/storage/store.ts` is the only module that touches persistence. It uses localStorage in v1. To add accounts and synced history, replace this module with a database-backed version.

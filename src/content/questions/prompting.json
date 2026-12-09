@@ -1,497 +1,369 @@
 [
   {
-    "id": "prompting-sample-01",
+    "id": "prompting-001",
     "chapter": "prompting",
     "type": "single",
-    "stem": "**[Sample]** Task Definition and Prompting, question 1. Which option is correct?",
+    "stem": "A library's outreach coordinator asks Claude to *\"write something about our summer reading program.\"* The result is generic, far too long, and misses the sign-up deadline. Which revision to the prompt will most improve the next draft?",
     "options": [
       {
         "id": "a",
-        "text": "Option A"
+        "text": "Ask Claude to make the text more creative and engaging so it stands out from other library news.",
+        "explanation": "Style adjectives don't tell Claude who the reader is, what length is needed, or which facts must appear."
       },
       {
         "id": "b",
-        "text": "Option B (correct)"
+        "text": "State the audience, purpose, format and length, and list the facts that must appear, such as dates, cost and the sign-up deadline.",
+        "explanation": "Correct. Every problem in the first draft came from missing information; supplying it fixes each one at its source."
       },
       {
         "id": "c",
-        "text": "Option C"
+        "text": "Tell Claude to act as an award-winning copywriter and let it decide what details to include.",
+        "explanation": "A role shapes voice, but Claude still has to guess the audience, length and key facts."
       },
       {
         "id": "d",
-        "text": "Option D"
+        "text": "Regenerate the response several times and pick the version that happens to be closest to the right length.",
+        "explanation": "Resampling an underspecified prompt relies on luck and still won't add facts Claude was never given."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "Sample explanation: the correct answer is B.",
-    "difficulty": 2,
+    "explanation": "Claude does best with clear, explicit instructions and the context a new colleague would need: who the text is for, what it should achieve, the format and length, and the facts it must contain. A vague request produces a generic answer.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"
+    ],
+    "difficulty": 1,
     "tags": [
-      "sample"
+      "clarity",
+      "context"
     ]
   },
   {
-    "id": "prompting-sample-02",
+    "id": "prompting-002",
     "chapter": "prompting",
     "type": "single",
-    "stem": "**[Sample]** Task Definition and Prompting, question 2. Which option is correct?",
+    "stem": "A team's prompt says: *\"Don't use markdown. Don't write long paragraphs. Don't use jargon.\"* Claude still returns bulleted lists with bold headings. The text is pasted into an email tool that shows markdown symbols literally. Which change is most likely to fix this?",
     "options": [
       {
         "id": "a",
-        "text": "Option A"
+        "text": "Repeat each \"don't\" rule in capital letters and add the word IMPORTANT in front of every rule.",
+        "explanation": "Shouting the same negative rules adds emphasis but still doesn't describe the output that is wanted."
       },
       {
         "id": "b",
-        "text": "Option B"
+        "text": "Move all of the rules to the very end of the prompt so they are the last thing Claude reads.",
+        "explanation": "Position can matter, but the instructions would still only say what to avoid."
       },
       {
         "id": "c",
-        "text": "Option C (correct)"
+        "text": "Describe the wanted output: short plain-text paragraphs of two or three sentences, and explain that the email tool can't render markdown.",
+        "explanation": "Correct. Saying what to do and why gives Claude a clear target and lets it generalise the reason."
       },
       {
         "id": "d",
-        "text": "Option D"
+        "text": "Switch to a more capable model, because a stronger model follows formatting rules more reliably.",
+        "explanation": "The problem is the instructions, not capability; a larger model gets the same unclear target."
       }
     ],
     "correct": [
       "c"
     ],
-    "explanation": "Sample explanation: the correct answer is C.",
-    "difficulty": 3,
+    "explanation": "Anthropic's prompting guidance recommends telling Claude what to do rather than only what not to do, and explaining the reason behind an instruction. Knowing that the text goes into a tool that can't render markdown lets Claude choose plain prose on its own.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "difficulty": 2,
     "tags": [
-      "sample"
+      "positive-instructions",
+      "format"
     ]
   },
   {
-    "id": "prompting-sample-03",
+    "id": "prompting-003",
     "chapter": "prompting",
     "type": "single",
-    "stem": "**[Sample]** Task Definition and Prompting, question 3. Which option is correct?",
+    "stem": "An analyst pastes three 30-page market reports into one prompt, with the question at the very top. The answers miss details that are clearly in the reports. Which way of structuring the prompt is most likely to improve the answers?",
     "options": [
       {
         "id": "a",
-        "text": "Option A"
+        "text": "Put the three reports first, each in its own XML tag with its title and date, and put the question and instructions at the end.",
+        "explanation": "Correct. Long documents first, clearly separated and labelled, with the query last, is the recommended layout for long-context prompts."
       },
       {
         "id": "b",
-        "text": "Option B"
+        "text": "Shorten each report by hand to a one-paragraph summary before pasting it, so the prompt stays small.",
+        "explanation": "Manual summarising throws away the very details the analyst needs Claude to find."
       },
       {
         "id": "c",
-        "text": "Option C"
+        "text": "Ask the question once at the top and again at the end, both times in capital letters for emphasis.",
+        "explanation": "Repetition doesn't separate the documents or help Claude tell which report says what."
       },
       {
         "id": "d",
-        "text": "Option D (correct)"
-      }
-    ],
-    "correct": [
-      "d"
-    ],
-    "explanation": "Sample explanation: the correct answer is D.",
-    "difficulty": 1,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "prompting-sample-04",
-    "chapter": "prompting",
-    "type": "single",
-    "stem": "**[Sample]** Task Definition and Prompting, question 4. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A (correct)"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
+        "text": "Open three separate chats, ask the question about each report, then combine the three answers by hand.",
+        "explanation": "This loses cross-report comparison and moves the synthesis work back onto the analyst."
       }
     ],
     "correct": [
       "a"
     ],
-    "explanation": "Sample explanation: the correct answer is A.",
+    "explanation": "For long inputs, Anthropic recommends placing the documents near the top, wrapping each in XML tags with metadata such as source and date, and putting the question at the end. Asking Claude to pull out relevant quotes first can improve answers further.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
     "difficulty": 2,
     "tags": [
-      "sample"
+      "long-context",
+      "xml-tags"
     ]
   },
   {
-    "id": "prompting-sample-05",
+    "id": "prompting-004",
     "chapter": "prompting",
     "type": "multi",
-    "stem": "**[Sample]** Task Definition and Prompting, question 5. Which **two** options are correct?",
+    "stem": "A nonprofit grant writer wants Claude to draft funder letters that match the organisation's established style. Which **two** steps are most effective? (Select TWO.)",
     "options": [
       {
         "id": "a",
-        "text": "Option A (correct)"
+        "text": "Provide two or three varied examples of past approved letters, clearly marked as examples.",
+        "explanation": "Correct. Several diverse examples show the style without pushing Claude to copy any single letter."
       },
       {
         "id": "b",
-        "text": "Option B"
+        "text": "Ask Claude to infer the house style from the organisation's name and mission statement.",
+        "explanation": "A name and mission say nothing about sentence length, structure or how funders are addressed."
       },
       {
         "id": "c",
-        "text": "Option C (correct)"
+        "text": "Describe the style rules and why they matter, for example \"funders expect outcomes in the first paragraph\".",
+        "explanation": "Correct. Explicit rules with their reasons let Claude apply the style to new situations."
       },
       {
         "id": "d",
-        "text": "Option D"
+        "text": "Provide one example letter and tell Claude to reuse its wording as closely as possible every time.",
+        "explanation": "A single example copied closely produces near-duplicate letters and generalises poorly."
       },
       {
         "id": "e",
-        "text": "Option E"
+        "text": "Ask Claude to write \"in our usual style\" and fix any differences by hand afterwards.",
+        "explanation": "Claude has no access to \"our usual style\" unless it is shown or described."
       }
     ],
     "correct": [
       "a",
       "c"
     ],
-    "explanation": "Sample explanation: the correct answer is A and C.",
-    "difficulty": 3,
+    "explanation": "Examples (few-shot prompting) are one of the most reliable ways to steer format and tone, especially when they are relevant, varied and clearly labelled. Pairing them with explicit rules and the reasons behind them gives the most consistent results.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "difficulty": 2,
     "tags": [
-      "sample"
+      "examples",
+      "style"
     ]
   },
   {
-    "id": "prompting-sample-06",
+    "id": "prompting-005",
     "chapter": "prompting",
     "type": "single",
-    "stem": "**[Sample]** Task Definition and Prompting, question 6. Which option is correct?",
+    "stem": "A veterinary clinic builds an app that drafts appointment reminders. Every reminder must use the clinic's friendly tone, include the cancellation policy and stay under 80 words. Only the pet's name, the owner's name and the appointment time change. How should the prompt be organised?",
     "options": [
       {
         "id": "a",
-        "text": "Option A"
+        "text": "Write a new full prompt by hand for every reminder so each one can be adjusted to the pet.",
+        "explanation": "Rewriting the stable rules each time invites drift and mistakes."
       },
       {
         "id": "b",
-        "text": "Option B"
+        "text": "Put the pet details in the system prompt and the tone and policy in each user message.",
+        "explanation": "This is reversed: the rules that never change belong in the system prompt."
       },
       {
         "id": "c",
-        "text": "Option C (correct)"
+        "text": "Put only the pet details in the prompt and rely on Claude to remember the policy from earlier reminders.",
+        "explanation": "API requests don't share memory; the policy must be supplied every time."
       },
       {
         "id": "d",
-        "text": "Option D"
-      }
-    ],
-    "correct": [
-      "c"
-    ],
-    "explanation": "Sample explanation: the correct answer is C.",
-    "difficulty": 1,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "prompting-sample-07",
-    "chapter": "prompting",
-    "type": "single",
-    "stem": "**[Sample]** Task Definition and Prompting, question 7. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D (correct)"
+        "text": "Put the role, tone, cancellation policy and length limit in the system prompt, and send the changing details in each user message.",
+        "explanation": "Correct. Stable rules live in one place, and only the variables change per request."
       }
     ],
     "correct": [
       "d"
     ],
-    "explanation": "Sample explanation: the correct answer is D.",
-    "difficulty": 2,
+    "explanation": "The system prompt is the place for stable context: Claude's role, tone, policies and output requirements. The per-request inputs go in the user turn. This keeps behaviour consistent and lets the rules be updated in one place.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency"
+    ],
+    "difficulty": 1,
     "tags": [
-      "sample"
+      "system-prompt"
     ]
   },
   {
-    "id": "prompting-sample-08",
+    "id": "prompting-006",
     "chapter": "prompting",
     "type": "single",
-    "stem": "**[Sample]** Task Definition and Prompting, question 8. Which option is correct?",
+    "stem": "A payroll clerk asks Claude for one employee's overtime pay, giving the hours worked and three overtime rules. Claude replies with only a number, and it is wrong. Which change most improves accuracy on this kind of task?",
     "options": [
       {
         "id": "a",
-        "text": "Option A (correct)"
+        "text": "Ask for only the final number in bold, so the answer is easier to spot and check.",
+        "explanation": "Hiding the working makes errors harder to find and gives Claude no room to reason."
       },
       {
         "id": "b",
-        "text": "Option B"
+        "text": "Ask Claude to work through the calculation step by step, applying each rule, before giving the final figure.",
+        "explanation": "Correct. Letting Claude reason through the steps before answering improves multi-step calculations and makes the working checkable."
       },
       {
         "id": "c",
-        "text": "Option C"
+        "text": "Ask the same question in a new chat and keep the answer only if it matches the first one.",
+        "explanation": "Two matching answers can both be wrong; agreement isn't verification."
       },
       {
         "id": "d",
-        "text": "Option D"
-      }
-    ],
-    "correct": [
-      "a"
-    ],
-    "explanation": "Sample explanation: the correct answer is A.",
-    "difficulty": 3,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "prompting-sample-09",
-    "chapter": "prompting",
-    "type": "single",
-    "stem": "**[Sample]** Task Definition and Prompting, question 9. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B (correct)"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
+        "text": "Shorten the prompt by removing the overtime rules, so Claude can concentrate on the arithmetic.",
+        "explanation": "Without the rules Claude has to guess how overtime is calculated."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "Sample explanation: the correct answer is B.",
-    "difficulty": 1,
+    "explanation": "Giving Claude room to think, by asking it to reason step by step (or enabling extended thinking), improves performance on multi-step problems such as calculations. Visible working also lets a person check each step against the rules.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
+    ],
+    "difficulty": 2,
     "tags": [
-      "sample"
+      "chain-of-thought"
     ]
   },
   {
-    "id": "prompting-sample-10",
+    "id": "prompting-007",
     "chapter": "prompting",
-    "type": "multi",
-    "stem": "**[Sample]** Task Definition and Prompting, question 10. Which **two** options are correct?",
+    "type": "single",
+    "stem": "A transit agency uses Claude to write scripts that a text-to-speech system reads aloud on trains. Scripts keep including \"approx.\", \"&\" and \"10–15 min\", which sound wrong when spoken. Which prompt change is most likely to fix this across future scripts?",
     "options": [
       {
         "id": "a",
-        "text": "Option A (correct)"
+        "text": "Add a list of every abbreviation and symbol that must never appear in a script.",
+        "explanation": "A blocklist only covers the cases someone thought of; new symbols will slip through."
       },
       {
         "id": "b",
-        "text": "Option B"
+        "text": "Add \"NEVER USE ABBREVIATIONS\" in capital letters at the top of the prompt.",
+        "explanation": "Emphasis without the reason doesn't cover symbols, number ranges or units."
       },
       {
         "id": "c",
-        "text": "Option C (correct)"
+        "text": "Explain that the script will be read aloud by a speech engine, so everything should be written as words a person would say.",
+        "explanation": "Correct. Knowing the reason lets Claude handle abbreviations, symbols and ranges it was never told about."
       },
       {
         "id": "d",
-        "text": "Option D"
-      },
-      {
-        "id": "e",
-        "text": "Option E"
+        "text": "Ask Claude to write the scripts entirely in capital letters so the speech engine reads them clearly.",
+        "explanation": "Capitalisation doesn't change how symbols or abbreviations are pronounced."
       }
     ],
     "correct": [
-      "a",
       "c"
     ],
-    "explanation": "Sample explanation: the correct answer is A and C.",
+    "explanation": "Explaining the context or motivation behind an instruction helps Claude generalise. Once it knows the output is spoken aloud, it can work out on its own that symbols, abbreviations and ranges should be written as spoken words.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
     "difficulty": 2,
     "tags": [
-      "sample"
+      "context",
+      "motivation"
     ]
   },
   {
-    "id": "prompting-sample-11",
+    "id": "prompting-008",
     "chapter": "prompting",
     "type": "single",
-    "stem": "**[Sample]** Task Definition and Prompting, question 11. Which option is correct?",
+    "stem": "A school administrator asks Claude, in one prompt, to simplify a 12-page policy, check it against district rules, write an FAQ and translate everything into three languages. Results vary: some parts are skipped and the translations don't match the simplified text. What is the best approach?",
     "options": [
       {
         "id": "a",
-        "text": "Option A"
+        "text": "Keep one prompt but number the four tasks so Claude knows to complete each of them.",
+        "explanation": "Numbering helps a little, but one pass still has to juggle four dependent jobs."
       },
       {
         "id": "b",
-        "text": "Option B"
+        "text": "Translate the original policy first, then simplify and check each translation separately.",
+        "explanation": "This triples the simplification and checking work and lets the language versions drift apart."
       },
       {
         "id": "c",
-        "text": "Option C"
+        "text": "Ask for a much longer response so that Claude has room to finish every task.",
+        "explanation": "Length isn't what's missing; the tasks depend on each other's results."
       },
       {
         "id": "d",
-        "text": "Option D (correct)"
+        "text": "Chain the work: simplify, check the simplified text against the rules, review it, write the FAQ, then translate the approved versions.",
+        "explanation": "Correct. Each step has one goal, and later steps build on checked results."
       }
     ],
     "correct": [
       "d"
     ],
-    "explanation": "Sample explanation: the correct answer is D.",
-    "difficulty": 3,
+    "explanation": "Prompt chaining splits a complex job into ordered subtasks, each feeding the next. It suits work where later steps depend on earlier ones, and it lets a person inspect intermediate results, here the simplified and checked policy, before they're built on.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://www.anthropic.com/engineering/building-effective-agents"
+    ],
+    "difficulty": 2,
     "tags": [
-      "sample"
+      "prompt-chaining",
+      "decomposition"
     ]
   },
   {
-    "id": "prompting-sample-12",
+    "id": "prompting-009",
     "chapter": "prompting",
     "type": "single",
-    "stem": "**[Sample]** Task Definition and Prompting, question 12. Which option is correct?",
+    "stem": "A manager asks Claude to plan a team offsite but hasn't decided the budget or dates yet. Claude's plan assumes a budget and a weekend that don't fit. What should the manager do?",
     "options": [
       {
         "id": "a",
-        "text": "Option A (correct)"
+        "text": "Share the known constraints and ask Claude to list its open questions and assumptions before it produces a plan.",
+        "explanation": "Correct. Unknowns are surfaced and settled up front instead of being silently guessed."
       },
       {
         "id": "b",
-        "text": "Option B"
+        "text": "Accept the plan as written and correct the budget and dates once they are decided.",
+        "explanation": "The whole plan may rest on the wrong assumptions and need redoing."
       },
       {
         "id": "c",
-        "text": "Option C"
+        "text": "Ask Claude to produce a separate full plan for every budget level that might be chosen.",
+        "explanation": "This generates a lot of work that will mostly be thrown away."
       },
       {
         "id": "d",
-        "text": "Option D"
+        "text": "Ask Claude to find the average offsite budget online and use that figure as the budget.",
+        "explanation": "An outside average isn't this team's budget and still hides the open decision."
       }
     ],
     "correct": [
       "a"
     ],
-    "explanation": "Sample explanation: the correct answer is A.",
+    "explanation": "When a task is underspecified, give Claude what is known and invite it to ask clarifying questions or state its assumptions. This avoids confident work built on invented constraints.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
     "difficulty": 1,
     "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "prompting-sample-13",
-    "chapter": "prompting",
-    "type": "single",
-    "stem": "**[Sample]** Task Definition and Prompting, question 13. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B (correct)"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      }
-    ],
-    "correct": [
-      "b"
-    ],
-    "explanation": "Sample explanation: the correct answer is B.",
-    "difficulty": 2,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "prompting-sample-14",
-    "chapter": "prompting",
-    "type": "single",
-    "stem": "**[Sample]** Task Definition and Prompting, question 14. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C (correct)"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      }
-    ],
-    "correct": [
-      "c"
-    ],
-    "explanation": "Sample explanation: the correct answer is C.",
-    "difficulty": 3,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "prompting-sample-15",
-    "chapter": "prompting",
-    "type": "multi",
-    "stem": "**[Sample]** Task Definition and Prompting, question 15. Which **two** options are correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A (correct)"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C (correct)"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      },
-      {
-        "id": "e",
-        "text": "Option E"
-      }
-    ],
-    "correct": [
-      "a",
-      "c"
-    ],
-    "explanation": "Sample explanation: the correct answer is A and C.",
-    "difficulty": 1,
-    "tags": [
-      "sample"
+      "clarifying-questions"
     ]
   }
 ]

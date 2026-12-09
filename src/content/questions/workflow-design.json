@@ -1,497 +1,451 @@
 [
   {
-    "id": "workflow-design-sample-01",
+    "id": "workflow-design-001",
     "chapter": "workflow-design",
     "type": "single",
-    "stem": "**[Sample]** Workflow Design and Integration, question 1. Which option is correct?",
+    "stem": "A clinic's front desk has three tasks: (1) sorting incoming faxes by document type, (2) drafting replies to routine scheduling emails, and (3) talking with a patient about difficult test results. Which mapping of how Claude is involved is most appropriate?",
     "options": [
       {
         "id": "a",
-        "text": "Option A (correct)"
+        "text": "1 Augment, 2 Human-only, 3 Automate",
+        "explanation": "This hands the most sensitive conversation to automation."
       },
       {
         "id": "b",
-        "text": "Option B"
+        "text": "1 Automate (with spot checks), 2 Augment (staff review drafts), 3 Human-only",
+        "explanation": "Correct. Involvement matches each task's risk, reversibility and need for empathy."
       },
       {
         "id": "c",
-        "text": "Option C"
+        "text": "All three tasks Automate, with staff handling any complaints afterwards",
+        "explanation": "This ignores the stakes and the human judgement that task 3 requires."
       },
       {
         "id": "d",
-        "text": "Option D"
-      }
-    ],
-    "correct": [
-      "a"
-    ],
-    "explanation": "Sample explanation: the correct answer is A.",
-    "difficulty": 2,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "workflow-design-sample-02",
-    "chapter": "workflow-design",
-    "type": "single",
-    "stem": "**[Sample]** Workflow Design and Integration, question 2. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B (correct)"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
+        "text": "All three tasks Human-only, because the clinic handles health information",
+        "explanation": "This throws away safe gains on low-risk, repetitive work."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "Sample explanation: the correct answer is B.",
-    "difficulty": 3,
+    "explanation": "Deciding how to involve AI depends on the task. Low-risk, easily reversed work can be automated with checks. Drafting benefits from augmentation with human review. Work that needs empathy and carries high stakes stays with people.",
+    "references": [
+      "https://anthropic.skilljar.com/ai-fluency-framework-foundations"
+    ],
+    "difficulty": 2,
     "tags": [
-      "sample"
+      "delegation",
+      "automation-augmentation"
     ]
   },
   {
-    "id": "workflow-design-sample-03",
+    "id": "workflow-design-002",
     "chapter": "workflow-design",
     "type": "single",
-    "stem": "**[Sample]** Workflow Design and Integration, question 3. Which option is correct?",
+    "stem": "A grants office handles 300 applications per round: intake, an eligibility check against published criteria, reviewer scoring, then an award decision by a committee. Staff spend most of their time on eligibility checks. Where should Claude be introduced first?",
     "options": [
       {
         "id": "a",
-        "text": "Option A"
+        "text": "Have Claude make the award decisions, because that step sits at the end of the process.",
+        "explanation": "That is a consequential decision that should stay with the committee."
       },
       {
         "id": "b",
-        "text": "Option B"
+        "text": "Use Claude only to format the award letters once the committee has decided.",
+        "explanation": "This saves little time and leaves the bottleneck untouched."
       },
       {
         "id": "c",
-        "text": "Option C (correct)"
+        "text": "Have Claude check each application against the criteria and flag missing items with citations, for staff to confirm.",
+        "explanation": "Correct. It targets the bottleneck while staff keep the final call."
       },
       {
         "id": "d",
-        "text": "Option D"
+        "text": "Replace the reviewers' scoring with Claude's scores to speed up the whole round.",
+        "explanation": "This removes expert judgement from a consequential step."
       }
     ],
     "correct": [
       "c"
     ],
-    "explanation": "Sample explanation: the correct answer is C.",
-    "difficulty": 1,
+    "explanation": "Introduce Claude where it relieves the biggest bottleneck and the work is checkable: comparing documents with explicit criteria. Citations make each flag quick to verify, and accountable decisions stay with people.",
+    "references": [
+      "https://anthropic.skilljar.com/ai-fluency-framework-foundations",
+      "https://www.anthropic.com/engineering/building-effective-agents"
+    ],
+    "difficulty": 2,
     "tags": [
-      "sample"
+      "workflow",
+      "bottleneck"
     ]
   },
   {
-    "id": "workflow-design-sample-04",
+    "id": "workflow-design-003",
     "chapter": "workflow-design",
     "type": "single",
-    "stem": "**[Sample]** Workflow Design and Integration, question 4. Which option is correct?",
+    "stem": "Claude is set up to prepare purchase orders by reading requests, checking stock and drafting the order. Where should the main human approval step go?",
     "options": [
       {
         "id": "a",
-        "text": "Option A"
+        "text": "Before the order is sent to the vendor, because sending it is external and hard to reverse.",
+        "explanation": "Correct. A person approves the consequential, irreversible action."
       },
       {
         "id": "b",
-        "text": "Option B"
+        "text": "At the end-of-month audit, after the orders have already been sent and fulfilled.",
+        "explanation": "This catches errors only after money and goods have moved."
       },
       {
         "id": "c",
-        "text": "Option C"
+        "text": "Before Claude reads each incoming request, to confirm it is allowed to read it.",
+        "explanation": "Gating harmless read steps adds friction without reducing real risk."
       },
       {
         "id": "d",
-        "text": "Option D (correct)"
+        "text": "Nowhere, because Claude checks stock levels and doesn't need further oversight.",
+        "explanation": "Automated checks don't replace accountability for external commitments."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Put human checkpoints where actions become consequential, external or irreversible, such as sending orders, payments or messages. Intermediate drafting steps can run without approval when their results are reviewed before that point.",
+    "references": [
+      "https://www.anthropic.com/engineering/building-effective-agents",
+      "https://www.anthropic.com/news/our-framework-for-developing-safe-and-trustworthy-agents"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "human-in-the-loop",
+      "agents"
+    ]
+  },
+  {
+    "id": "workflow-design-004",
+    "chapter": "workflow-design",
+    "type": "single",
+    "stem": "A sales manager wants to automate a weekly summary of one internal email thread. A colleague proposes a multi-agent system with a planner, a researcher and a writer. What is the best advice?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Build the multi-agent system, because more agents produce more thorough summaries.",
+        "explanation": "More agents add cost, latency and failure points without a demonstrated need."
+      },
+      {
+        "id": "b",
+        "text": "Avoid using Claude for this, because the summary is too simple to justify AI at all.",
+        "explanation": "A simple task can still be a good fit for a single, simple call."
+      },
+      {
+        "id": "c",
+        "text": "Have Claude choose the architecture on its own at run time for each weekly summary.",
+        "explanation": "This adds unpredictability to a task with a known, fixed shape."
+      },
+      {
+        "id": "d",
+        "text": "Start with one well-written prompt and add complexity only if evaluations show it is needed.",
+        "explanation": "Correct. Start simple, measure, and add complexity only when it pays off."
       }
     ],
     "correct": [
       "d"
     ],
-    "explanation": "Sample explanation: the correct answer is D.",
+    "explanation": "Anthropic's guidance on building agents recommends finding the simplest solution that works, often a single well-prompted call, and adding workflows or agents only when they clearly improve results.",
+    "references": [
+      "https://www.anthropic.com/engineering/building-effective-agents"
+    ],
     "difficulty": 2,
     "tags": [
-      "sample"
+      "simplicity",
+      "agents"
     ]
   },
   {
-    "id": "workflow-design-sample-05",
+    "id": "workflow-design-005",
     "chapter": "workflow-design",
-    "type": "multi",
-    "stem": "**[Sample]** Workflow Design and Integration, question 5. Which **two** options are correct?",
+    "type": "single",
+    "stem": "Which situation is the best fit for a Claude **Skill**, rather than Project instructions or an ordinary prompt?",
     "options": [
       {
         "id": "a",
-        "text": "Option A (correct)"
+        "text": "Storing this quarter's sales figures so that every chat in a project can reference them.",
+        "explanation": "That's reference knowledge, which fits a Project knowledge base."
       },
       {
         "id": "b",
-        "text": "Option B"
+        "text": "Setting a formal tone for one client's project.",
+        "explanation": "A single project's tone belongs in that project's instructions."
       },
       {
         "id": "c",
-        "text": "Option C (correct)"
+        "text": "A step-by-step procedure with a calculation script and a report template, reused in many different chats and projects.",
+        "explanation": "Correct. Skills package instructions, scripts and resources that load when relevant, wherever the task comes up."
       },
       {
         "id": "d",
-        "text": "Option D"
+        "text": "Writing a single thank-you email to a supplier after a successful delivery.",
+        "explanation": "A one-off task needs a prompt, not a reusable package."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Skills are reusable packages of instructions, scripts and resources that Claude loads when a task calls for them. They suit repeatable procedures that should run the same way across conversations and people.",
+    "references": [
+      "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+    ],
+    "difficulty": 3,
+    "tags": [
+      "skills"
+    ]
+  },
+  {
+    "id": "workflow-design-006",
+    "chapter": "workflow-design",
+    "type": "single",
+    "stem": "An operations lead is enabling connectors so that Claude can draft weekly reports from the team's email and shared drive. Which practice is most appropriate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Connect every available application so that Claude always has the most context possible.",
+        "explanation": "This widens access, and risk, far beyond what the workflow needs."
+      },
+      {
+        "id": "b",
+        "text": "Connect only the services the report needs, and review the actions Claude proposes, such as sending email, before approving them.",
+        "explanation": "Correct. Least access plus human approval of actions keeps the workflow safe."
+      },
+      {
+        "id": "c",
+        "text": "Set up connectors under a shared admin account so the whole team gets the same access.",
+        "explanation": "Shared admin credentials bypass individual permissions and accountability."
+      },
+      {
+        "id": "d",
+        "text": "Turn off action approvals so that the reports go out without any delay.",
+        "explanation": "Approvals are the safeguard for actions that leave the system."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Connectors let Claude work with the user's tools within their existing permissions. Good practice is to connect only what's needed and to review any action Claude proposes, such as sending or editing, before it takes effect.",
+    "references": [
+      "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "connectors",
+      "least-privilege"
+    ]
+  },
+  {
+    "id": "workflow-design-007",
+    "chapter": "workflow-design",
+    "type": "single",
+    "stem": "Which set of subtasks can be run in parallel rather than as a chain?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Drafting a press release, then reviewing that same draft against a checklist",
+        "explanation": "The review needs the finished draft; it must come after."
+      },
+      {
+        "id": "b",
+        "text": "Extracting figures from a report, then analysing the trends in those figures",
+        "explanation": "The analysis depends on the extracted figures."
+      },
+      {
+        "id": "c",
+        "text": "Writing an outline, then writing each section from that outline",
+        "explanation": "The sections depend on the outline."
+      },
+      {
+        "id": "d",
+        "text": "Translating an approved announcement into four languages",
+        "explanation": "Correct. The translations are independent of each other and can run at the same time."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Parallelisation suits independent subtasks that don't need each other's output. Chaining suits steps where each depends on the previous result. Choosing correctly reduces latency without sacrificing quality.",
+    "references": [
+      "https://www.anthropic.com/engineering/building-effective-agents"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "parallelization",
+      "chaining"
+    ]
+  },
+  {
+    "id": "workflow-design-008",
+    "chapter": "workflow-design",
+    "type": "single",
+    "stem": "A communications team wants higher-quality press releases from Claude without adding much staff time. Which workflow is most effective?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Generate twenty versions and publish the longest one, since it is likely to be the most complete.",
+        "explanation": "Length isn't quality, and nothing checks the facts."
+      },
+      {
+        "id": "b",
+        "text": "Generate one draft and publish it right away, because Claude's drafts are usually good enough.",
+        "explanation": "This skips verification and approval for public content."
+      },
+      {
+        "id": "c",
+        "text": "Draft, have Claude check the draft against a checklist (facts match the fact sheet, approved quotes only, length), revise, then send it for human approval.",
+        "explanation": "Correct. An evaluate-and-revise loop against explicit criteria, followed by human sign-off."
+      },
+      {
+        "id": "d",
+        "text": "Ask Claude to make the release \"perfect\" and keep asking until the wording looks right.",
+        "explanation": "\"Perfect\" isn't a criterion, so the iterations have no target."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "In an evaluator-optimiser loop, one step drafts and another evaluates against clear criteria, and the draft is refined from that feedback. It works well when good output can be defined. Public content still needs human approval.",
+    "references": [
+      "https://www.anthropic.com/engineering/building-effective-agents",
+      "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "evaluator-optimizer",
+      "workflow"
+    ]
+  },
+  {
+    "id": "workflow-design-009",
+    "chapter": "workflow-design",
+    "type": "single",
+    "stem": "A team added Claude to its invoice-dispute triage three months ago. How should it judge whether the change actually helped?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Compare baseline measures from before the change, such as handling time, rework rate and backlog, with the same measures now, and spot-check quality.",
+        "explanation": "Correct. A before-and-after comparison on agreed metrics shows the real effect."
+      },
+      {
+        "id": "b",
+        "text": "Count how many prompts the team has sent to Claude since the change went live.",
+        "explanation": "Usage volume shows activity, not improvement."
+      },
+      {
+        "id": "c",
+        "text": "Ask the team whether they enjoy using Claude more than the previous process.",
+        "explanation": "Satisfaction matters, but it doesn't show whether outcomes improved."
+      },
+      {
+        "id": "d",
+        "text": "Assume it helped, because Claude produces first drafts faster than people do.",
+        "explanation": "Faster drafts can still mean more rework; this needs measuring."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Optimising a workflow means defining success measures, recording a baseline, and comparing results after the change, combining efficiency metrics with checks on output quality.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "metrics",
+      "optimization"
+    ]
+  },
+  {
+    "id": "workflow-design-010",
+    "chapter": "workflow-design",
+    "type": "single",
+    "stem": "In Anthropic's AI Fluency Framework, which competency is about clearly communicating goals, context, constraints and the desired output to the AI?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Delegation",
+        "explanation": "Delegation is deciding which work goes to the AI and which stays with people."
+      },
+      {
+        "id": "b",
+        "text": "Discernment",
+        "explanation": "Discernment is evaluating the AI's output and process critically."
+      },
+      {
+        "id": "c",
+        "text": "Description",
+        "explanation": "Correct. Description covers communicating the task, the desired product and the process clearly."
+      },
+      {
+        "id": "d",
+        "text": "Diligence",
+        "explanation": "Diligence is about responsible, transparent and accountable use of AI."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "The framework names four competencies: Delegation (deciding what to give the AI), Description (communicating clearly), Discernment (evaluating outputs) and Diligence (responsibility and transparency).",
+    "references": [
+      "https://anthropic.skilljar.com/ai-fluency-framework-foundations"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "ai-fluency"
+    ]
+  },
+  {
+    "id": "workflow-design-011",
+    "chapter": "workflow-design",
+    "type": "multi",
+    "stem": "When does **redesigning** a workflow around Claude make more sense than simply adding Claude to the existing steps? (Select TWO.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "When Claude makes an existing step unnecessary, for example manual re-keying of data that Claude can now extract directly.",
+        "explanation": "Correct. The process itself can change, not just get faster."
+      },
+      {
+        "id": "b",
+        "text": "Whenever Claude is introduced to any task, because adding AI always requires a new process.",
+        "explanation": "Many workflows benefit from augmentation without being restructured."
+      },
+      {
+        "id": "c",
+        "text": "When measured results show that a different sequence or handoff produces better outcomes.",
+        "explanation": "Correct. A redesign should rest on evidence of a better operating model."
+      },
+      {
+        "id": "d",
+        "text": "When the goal is to remove all human approvals from the process.",
+        "explanation": "Removing accountability isn't a valid redesign goal."
       },
       {
         "id": "e",
-        "text": "Option E"
+        "text": "When competitors have announced that they are adopting AI in similar processes.",
+        "explanation": "Peer pressure isn't evidence that a redesign helps."
       }
     ],
     "correct": [
       "a",
       "c"
     ],
-    "explanation": "Sample explanation: the correct answer is A and C.",
+    "explanation": "Augmentation adds Claude to existing steps. Redesign changes the sequence, roles or handoffs. Redesign is justified when AI changes what work is needed, and when results show the new design performs better. Human accountability for consequential decisions stays.",
+    "references": [
+      "https://anthropic.skilljar.com/ai-fluency-framework-foundations",
+      "https://www.anthropic.com/engineering/building-effective-agents"
+    ],
     "difficulty": 3,
     "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "workflow-design-sample-06",
-    "chapter": "workflow-design",
-    "type": "single",
-    "stem": "**[Sample]** Workflow Design and Integration, question 6. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B (correct)"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      }
-    ],
-    "correct": [
-      "b"
-    ],
-    "explanation": "Sample explanation: the correct answer is B.",
-    "difficulty": 1,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "workflow-design-sample-07",
-    "chapter": "workflow-design",
-    "type": "single",
-    "stem": "**[Sample]** Workflow Design and Integration, question 7. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C (correct)"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      }
-    ],
-    "correct": [
-      "c"
-    ],
-    "explanation": "Sample explanation: the correct answer is C.",
-    "difficulty": 2,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "workflow-design-sample-08",
-    "chapter": "workflow-design",
-    "type": "single",
-    "stem": "**[Sample]** Workflow Design and Integration, question 8. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D (correct)"
-      }
-    ],
-    "correct": [
-      "d"
-    ],
-    "explanation": "Sample explanation: the correct answer is D.",
-    "difficulty": 3,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "workflow-design-sample-09",
-    "chapter": "workflow-design",
-    "type": "single",
-    "stem": "**[Sample]** Workflow Design and Integration, question 9. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A (correct)"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      }
-    ],
-    "correct": [
-      "a"
-    ],
-    "explanation": "Sample explanation: the correct answer is A.",
-    "difficulty": 1,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "workflow-design-sample-10",
-    "chapter": "workflow-design",
-    "type": "multi",
-    "stem": "**[Sample]** Workflow Design and Integration, question 10. Which **two** options are correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A (correct)"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C (correct)"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      },
-      {
-        "id": "e",
-        "text": "Option E"
-      }
-    ],
-    "correct": [
-      "a",
-      "c"
-    ],
-    "explanation": "Sample explanation: the correct answer is A and C.",
-    "difficulty": 2,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "workflow-design-sample-11",
-    "chapter": "workflow-design",
-    "type": "single",
-    "stem": "**[Sample]** Workflow Design and Integration, question 11. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C (correct)"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      }
-    ],
-    "correct": [
-      "c"
-    ],
-    "explanation": "Sample explanation: the correct answer is C.",
-    "difficulty": 3,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "workflow-design-sample-12",
-    "chapter": "workflow-design",
-    "type": "single",
-    "stem": "**[Sample]** Workflow Design and Integration, question 12. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D (correct)"
-      }
-    ],
-    "correct": [
-      "d"
-    ],
-    "explanation": "Sample explanation: the correct answer is D.",
-    "difficulty": 1,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "workflow-design-sample-13",
-    "chapter": "workflow-design",
-    "type": "single",
-    "stem": "**[Sample]** Workflow Design and Integration, question 13. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A (correct)"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      }
-    ],
-    "correct": [
-      "a"
-    ],
-    "explanation": "Sample explanation: the correct answer is A.",
-    "difficulty": 2,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "workflow-design-sample-14",
-    "chapter": "workflow-design",
-    "type": "single",
-    "stem": "**[Sample]** Workflow Design and Integration, question 14. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B (correct)"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      }
-    ],
-    "correct": [
-      "b"
-    ],
-    "explanation": "Sample explanation: the correct answer is B.",
-    "difficulty": 3,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "workflow-design-sample-15",
-    "chapter": "workflow-design",
-    "type": "multi",
-    "stem": "**[Sample]** Workflow Design and Integration, question 15. Which **two** options are correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A (correct)"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C (correct)"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      },
-      {
-        "id": "e",
-        "text": "Option E"
-      }
-    ],
-    "correct": [
-      "a",
-      "c"
-    ],
-    "explanation": "Sample explanation: the correct answer is A and C.",
-    "difficulty": 1,
-    "tags": [
-      "sample"
+      "augmentation",
+      "redesign"
     ]
   }
 ]

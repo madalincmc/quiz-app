@@ -1,497 +1,493 @@
 [
   {
-    "id": "output-evaluation-sample-01",
+    "id": "output-evaluation-001",
     "chapter": "output-evaluation",
     "type": "single",
-    "stem": "**[Sample]** Output Evaluation and Quality Control, question 1. Which option is correct?",
+    "stem": "Claude summarises a city council meeting transcript. The summary includes a direct quote from a councillor that a reviewer cannot find anywhere in the transcript. Which change best prevents this in future summaries?",
     "options": [
       {
         "id": "a",
-        "text": "Option A"
+        "text": "Tell Claude to paraphrase instead of quoting, so the summary contains no direct quotations at all.",
+        "explanation": "This hides the symptom; paraphrased claims can be just as unsupported."
       },
       {
         "id": "b",
-        "text": "Option B"
+        "text": "Ask Claude to extract exact quotes from the transcript first, base the summary only on them, and say when something isn't in the transcript.",
+        "explanation": "Correct. Grounding in extracted quotes and allowing \"not stated\" directly targets invented content."
       },
       {
         "id": "c",
-        "text": "Option C (correct)"
+        "text": "After each summary, ask Claude whether it is sure that every quotation is accurate.",
+        "explanation": "Claude reviewing its own output isn't an independent check and may simply confirm the error."
       },
       {
         "id": "d",
-        "text": "Option D"
-      }
-    ],
-    "correct": [
-      "c"
-    ],
-    "explanation": "Sample explanation: the correct answer is C.",
-    "difficulty": 2,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "output-evaluation-sample-02",
-    "chapter": "output-evaluation",
-    "type": "single",
-    "stem": "**[Sample]** Output Evaluation and Quality Control, question 2. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D (correct)"
-      }
-    ],
-    "correct": [
-      "d"
-    ],
-    "explanation": "Sample explanation: the correct answer is D.",
-    "difficulty": 3,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "output-evaluation-sample-03",
-    "chapter": "output-evaluation",
-    "type": "single",
-    "stem": "**[Sample]** Output Evaluation and Quality Control, question 3. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A (correct)"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      }
-    ],
-    "correct": [
-      "a"
-    ],
-    "explanation": "Sample explanation: the correct answer is A.",
-    "difficulty": 1,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "output-evaluation-sample-04",
-    "chapter": "output-evaluation",
-    "type": "single",
-    "stem": "**[Sample]** Output Evaluation and Quality Control, question 4. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B (correct)"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
+        "text": "Generate the summary twice and keep only the quotes that appear in both versions.",
+        "explanation": "Agreement between two generations doesn't prove a quote exists in the source."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "Sample explanation: the correct answer is B.",
+    "explanation": "Anthropic's guidance for reducing hallucinations includes restricting Claude to the provided material, having it extract word-for-word quotes before answering, and explicitly allowing it to say when information is missing. The reviewer should still spot-check quotes against the transcript.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+    ],
     "difficulty": 2,
     "tags": [
-      "sample"
+      "hallucination",
+      "grounding"
     ]
   },
   {
-    "id": "output-evaluation-sample-05",
+    "id": "output-evaluation-002",
     "chapter": "output-evaluation",
-    "type": "multi",
-    "stem": "**[Sample]** Output Evaluation and Quality Control, question 5. Which **two** options are correct?",
+    "type": "single",
+    "stem": "Which pairing of request and output format is most appropriate?",
     "options": [
       {
         "id": "a",
-        "text": "Option A (correct)"
+        "text": "A one-line confirmation of a meeting time, returned as a structured JSON object.",
+        "explanation": "A quick confirmation is read once by a person; inline text is enough."
       },
       {
         "id": "b",
-        "text": "Option B"
+        "text": "Two hundred product rows for an inventory import, returned as narrative paragraphs.",
+        "explanation": "Prose can't be imported reliably; data going into another system needs consistent fields."
       },
       {
         "id": "c",
-        "text": "Option C (correct)"
+        "text": "A 12-page policy draft that will go through several review rounds, created as an Artifact.",
+        "explanation": "Correct. Substantial, standalone content that will be edited and reused fits an Artifact."
       },
       {
         "id": "d",
-        "text": "Option D"
+        "text": "A quick definition asked mid-conversation, delivered as a separate Artifact.",
+        "explanation": "A short answer belongs inline in the conversation."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Match the format to what happens next. Inline replies suit short answers read immediately. Artifacts suit substantial, self-contained content that will be edited, versioned or reused. Structured data suits information another system will parse.",
+    "references": [
+      "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them",
+      "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "output-format",
+      "artifacts"
+    ]
+  },
+  {
+    "id": "output-evaluation-003",
+    "chapter": "output-evaluation",
+    "type": "single",
+    "stem": "A small business uses Claude for several tasks. Which output needs the most rigorous independent verification before anyone relies on it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A list of name ideas for the annual staff picnic.",
+        "explanation": "Low stakes; a wrong or weak idea costs nothing."
+      },
+      {
+        "id": "b",
+        "text": "A first-draft agenda for an internal planning meeting that attendees will discuss.",
+        "explanation": "Attendees review it during the meeting, and mistakes are easy to fix."
+      },
+      {
+        "id": "c",
+        "text": "Suggested alt text for website images, which an editor reviews before publishing.",
+        "explanation": "A human review step is already built in, and the stakes are modest."
+      },
+      {
+        "id": "d",
+        "text": "A summary of a contract's termination clause that will be used to advise a client on whether they can exit without penalty.",
+        "explanation": "Correct. A legal and financial decision rests on it, and errors would be costly and hard to undo."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "The level of verification should scale with the stakes. Outputs that feed consequential, hard-to-reverse decisions, especially in legal, financial or medical matters, need checking against the source by a qualified person.",
+    "references": [
+      "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "https://www.anthropic.com/legal/aup"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "verification",
+      "stakes"
+    ]
+  },
+  {
+    "id": "output-evaluation-004",
+    "chapter": "output-evaluation",
+    "type": "single",
+    "stem": "A property manager revised the prompt Claude uses to classify tenant maintenance requests into eight categories. How should they decide whether the new prompt is actually better?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Run both prompts on the same labelled set of representative requests, including tricky edge cases, and compare accuracy per category.",
+        "explanation": "Correct. A fixed test set with known answers gives an objective, repeatable comparison."
+      },
+      {
+        "id": "b",
+        "text": "Try the new prompt on three recent requests and keep it if the results look right.",
+        "explanation": "Three hand-picked cases can't show performance across eight categories or edge cases."
+      },
+      {
+        "id": "c",
+        "text": "Ask Claude which of the two prompts it thinks will perform better on maintenance requests.",
+        "explanation": "An opinion about the prompts isn't a measurement of their results."
+      },
+      {
+        "id": "d",
+        "text": "Deploy the new prompt and switch back only if tenants start complaining.",
+        "explanation": "This tests on real tenants and detects problems late, if at all."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Anthropic recommends defining success criteria and building an evaluation set of representative inputs, including edge cases, with expected outputs. Running each prompt version against the same set shows whether a change really helps.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "evaluation",
+      "test-set"
+    ]
+  },
+  {
+    "id": "output-evaluation-005",
+    "chapter": "output-evaluation",
+    "type": "single",
+    "stem": "An assistant answers customer questions using only a product manual. The manual says nothing about returns. A customer asks about the return policy. Which response is best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "\"You can return the product within 30 days for a full refund.\"",
+        "explanation": "This invents a policy that isn't in the source; it is a hallucination."
+      },
+      {
+        "id": "b",
+        "text": "\"Returns are usually accepted within 30 days, but this may vary.\"",
+        "explanation": "A hedge is still an invented policy presented as likely fact."
+      },
+      {
+        "id": "c",
+        "text": "\"The manual doesn't cover returns. Please check with the store where you bought it.\"",
+        "explanation": "Correct. It is honest about the gap and points the customer to a reliable source."
+      },
+      {
+        "id": "d",
+        "text": "\"I can't help with questions about this product.\"",
+        "explanation": "This refuses more than it needs to; the assistant can still explain what the manual covers."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Explicitly allowing Claude to say it doesn't have the information, and restricting answers to the provided documents, reduces hallucinations. The best answer admits the gap rather than filling it with a plausible guess.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "hallucination",
+      "uncertainty"
+    ]
+  },
+  {
+    "id": "output-evaluation-006",
+    "chapter": "output-evaluation",
+    "type": "single",
+    "stem": "Claude drafts summaries of employee performance reviews from managers' notes. A reviewer notices that summaries about women more often use words like \"abrasive\" or \"emotional\" than summaries about men with similar notes. What should the team do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add a list of banned words to the prompt and continue using the summaries as before.",
+        "explanation": "Banning words treats a symptom; the underlying skew can show up in other wording."
+      },
+      {
+        "id": "b",
+        "text": "Remove names and pronouns from the notes and treat the resulting summaries as neutral.",
+        "explanation": "Other details can still signal gender, and removing identifiers doesn't measure the outcome."
+      },
+      {
+        "id": "c",
+        "text": "Accept the summaries, because they only reflect the language that is already in the managers' notes.",
+        "explanation": "Amplifying biased input is still a harm, and the team stays accountable for what it uses."
+      },
+      {
+        "id": "d",
+        "text": "Test comparable notes with only the gender changed, measure the differences, and require summaries to cite specific documented behaviours.",
+        "explanation": "Correct. This measures the disparity, ties the language to evidence, and lets the fix be verified."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "To evaluate bias, measure outcomes: run comparable inputs that differ only in a protected attribute and compare the results. Requiring evidence-based language and keeping human review addresses the problem rather than hiding it.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "https://www.anthropic.com/legal/aup"
+    ],
+    "difficulty": 3,
+    "tags": [
+      "bias",
+      "fairness"
+    ]
+  },
+  {
+    "id": "output-evaluation-007",
+    "chapter": "output-evaluation",
+    "type": "single",
+    "stem": "An analyst runs the same prompt five times, and Claude gives the same market-size figure every time. What can the analyst conclude?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The figure is verified, because Claude produced it consistently across five separate runs.",
+        "explanation": "Consistency isn't accuracy; a model can repeat the same mistake."
+      },
+      {
+        "id": "b",
+        "text": "The figure is consistent, but it still has to be checked against an authoritative source before use.",
+        "explanation": "Correct. Agreement between runs says nothing about whether the number is true."
+      },
+      {
+        "id": "c",
+        "text": "Claude must have looked the figure up in a reliable database during each of the runs.",
+        "explanation": "Without web search or a supplied source, nothing shows the figure came from any database."
+      },
+      {
+        "id": "d",
+        "text": "The figure is wrong, because a correct answer would vary a little from run to run.",
+        "explanation": "Variation isn't a sign of correctness either; this reasoning is backwards."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Comparing several outputs can reveal inconsistencies that hint at hallucination, but agreement doesn't prove a claim. Factual figures must be validated against an authoritative source.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "verification",
+      "consistency"
+    ]
+  },
+  {
+    "id": "output-evaluation-008",
+    "chapter": "output-evaluation",
+    "type": "single",
+    "stem": "A developer sends documents to Claude through the API and wants every claim in the answer linked to the exact passage that supports it, so reviewers can check it quickly. Which capability fits best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Extended thinking",
+        "explanation": "It improves reasoning on hard problems but doesn't attach source passages to claims."
+      },
+      {
+        "id": "b",
+        "text": "Prompt caching",
+        "explanation": "It cuts the cost and latency of repeated input; it has nothing to do with sources."
+      },
+      {
+        "id": "c",
+        "text": "Citations",
+        "explanation": "Correct. Citations ground the response in the provided documents and point to the passages used."
+      },
+      {
+        "id": "d",
+        "text": "Batch processing",
+        "explanation": "It runs many requests asynchronously; it doesn't change what each answer contains."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "The citations feature lets Claude reference the specific parts of the supplied documents it relied on. This makes answers auditable, though reviewers should still confirm that each cited passage supports the claim.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/citations"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "citations"
+    ]
+  },
+  {
+    "id": "output-evaluation-009",
+    "chapter": "output-evaluation",
+    "type": "single",
+    "stem": "A support team asks Claude to rewrite a technical incident report for customers. The rewrite is accurate but still full of internal jargon. Which follow-up instruction will best improve it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "\"Make it simpler.\"",
+        "explanation": "Too vague: simpler in what way, for whom, and what must stay in?"
+      },
+      {
+        "id": "b",
+        "text": "\"Remove all technical details so customers aren't confused.\"",
+        "explanation": "This can also remove what customers need to know, such as impact and the steps to take."
+      },
+      {
+        "id": "c",
+        "text": "\"Add a glossary at the end that explains every technical term.\"",
+        "explanation": "The jargon stays in the main text, and readers have to keep looking things up."
+      },
+      {
+        "id": "d",
+        "text": "\"Write for non-technical customers. Explain what happened, how it affects them, what they should do, and when it will be fixed, in plain words.\"",
+        "explanation": "Correct. It defines the audience and the information they need, which gives Claude a precise target."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Adapting output to an audience works best when the prompt names the audience and states what they need from the text. Vague requests like \"simpler\" leave Claude guessing.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "audience",
+      "iteration"
+    ]
+  },
+  {
+    "id": "output-evaluation-010",
+    "chapter": "output-evaluation",
+    "type": "multi",
+    "stem": "Before a Claude-drafted market summary goes into a board presentation, which **two** checks are most important? (Select TWO.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Trace every statistic to its primary source and confirm the number and its date.",
+        "explanation": "Correct. This is the only way to confirm the figures are real and current."
+      },
+      {
+        "id": "b",
+        "text": "Ask Claude to rate its confidence in each claim and keep the high-confidence ones.",
+        "explanation": "A confidence rating comes from the same model and isn't evidence."
+      },
+      {
+        "id": "c",
+        "text": "Check that each conclusion actually follows from the data cited for it.",
+        "explanation": "Correct. Accurate numbers can still be stretched into conclusions the data doesn't support."
+      },
+      {
+        "id": "d",
+        "text": "Keep the statistics that sound plausible for the industry.",
+        "explanation": "Plausible isn't verified; invented figures are often plausible."
       },
       {
         "id": "e",
-        "text": "Option E"
+        "text": "Regenerate the summary and keep the figures that appear in both versions.",
+        "explanation": "Repetition measures consistency, not accuracy."
       }
     ],
     "correct": [
       "a",
       "c"
     ],
-    "explanation": "Sample explanation: the correct answer is A and C.",
-    "difficulty": 3,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "output-evaluation-sample-06",
-    "chapter": "output-evaluation",
-    "type": "single",
-    "stem": "**[Sample]** Output Evaluation and Quality Control, question 6. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D (correct)"
-      }
+    "explanation": "Validating AI output for a high-stakes audience means checking claims against authoritative sources and checking that the reasoning from data to conclusion holds. Model confidence, plausibility and repetition are not verification.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
     ],
-    "correct": [
-      "d"
-    ],
-    "explanation": "Sample explanation: the correct answer is D.",
-    "difficulty": 1,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "output-evaluation-sample-07",
-    "chapter": "output-evaluation",
-    "type": "single",
-    "stem": "**[Sample]** Output Evaluation and Quality Control, question 7. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A (correct)"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      }
-    ],
-    "correct": [
-      "a"
-    ],
-    "explanation": "Sample explanation: the correct answer is A.",
     "difficulty": 2,
     "tags": [
-      "sample"
+      "verification",
+      "fact-checking"
     ]
   },
   {
-    "id": "output-evaluation-sample-08",
+    "id": "output-evaluation-011",
     "chapter": "output-evaluation",
     "type": "single",
-    "stem": "**[Sample]** Output Evaluation and Quality Control, question 8. Which option is correct?",
+    "stem": "A team wants to measure the quality of Claude's meeting summaries. Which success criterion is best written?",
     "options": [
       {
         "id": "a",
-        "text": "Option A"
+        "text": "\"Summaries should be good and useful for the team.\"",
+        "explanation": "Not measurable: two reviewers would judge \"good\" differently."
       },
       {
         "id": "b",
-        "text": "Option B (correct)"
+        "text": "\"Every action item in the notes appears with its owner and due date, nothing appears that isn't in the notes, and the summary is under 200 words.\"",
+        "explanation": "Correct. It is specific and measurable, and each part can be checked."
       },
       {
         "id": "c",
-        "text": "Option C"
+        "text": "\"Summaries should sound professional, like a senior consultant wrote them.\"",
+        "explanation": "It describes tone only and can't be scored consistently."
       },
       {
         "id": "d",
-        "text": "Option D"
+        "text": "\"Summaries should be accurate and helpful in most cases.\"",
+        "explanation": "\"Accurate\", \"helpful\" and \"most\" are all undefined."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "Sample explanation: the correct answer is B.",
-    "difficulty": 3,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "output-evaluation-sample-09",
-    "chapter": "output-evaluation",
-    "type": "single",
-    "stem": "**[Sample]** Output Evaluation and Quality Control, question 9. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C (correct)"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      }
+    "explanation": "Good success criteria are specific, measurable, achievable and relevant. They turn quality into things a reviewer, or an automated grader, can check consistently across many outputs.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
     ],
-    "correct": [
-      "c"
-    ],
-    "explanation": "Sample explanation: the correct answer is C.",
     "difficulty": 1,
     "tags": [
-      "sample"
+      "success-criteria"
     ]
   },
   {
-    "id": "output-evaluation-sample-10",
+    "id": "output-evaluation-012",
     "chapter": "output-evaluation",
-    "type": "multi",
-    "stem": "**[Sample]** Output Evaluation and Quality Control, question 10. Which **two** options are correct?",
+    "type": "single",
+    "stem": "Claude summarised a 60-page commercial lease. The reviewer has 15 minutes before a decision meeting. What is the most efficient review that is still reliable?",
     "options": [
       {
         "id": "a",
-        "text": "Option A (correct)"
+        "text": "Read Claude's summary carefully and check that it is internally consistent.",
+        "explanation": "An internally consistent summary can still misstate the lease."
       },
       {
         "id": "b",
-        "text": "Option B"
+        "text": "Ask Claude to summarise the lease a second time and compare the two summaries.",
+        "explanation": "Two summaries from the same model don't check the lease itself."
       },
       {
         "id": "c",
-        "text": "Option C (correct)"
+        "text": "Have Claude cite the clause and page for each key term, then check the decision-driving terms against the lease.",
+        "explanation": "Correct. Citations make a targeted check fast, and effort goes where errors would matter most."
       },
       {
         "id": "d",
-        "text": "Option D"
-      },
-      {
-        "id": "e",
-        "text": "Option E"
+        "text": "Skip the review, because commercial leases follow standard wording.",
+        "explanation": "Leases differ in exactly the terms that matter; assuming a standard is risky."
       }
     ],
     "correct": [
-      "a",
       "c"
     ],
-    "explanation": "Sample explanation: the correct answer is A and C.",
+    "explanation": "When time is short, make output traceable through citations to the source, then focus verification on the claims that drive the decision, such as rent, term, renewal and termination.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "https://platform.claude.com/docs/en/build-with-claude/citations"
+    ],
     "difficulty": 2,
     "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "output-evaluation-sample-11",
-    "chapter": "output-evaluation",
-    "type": "single",
-    "stem": "**[Sample]** Output Evaluation and Quality Control, question 11. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A (correct)"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      }
-    ],
-    "correct": [
-      "a"
-    ],
-    "explanation": "Sample explanation: the correct answer is A.",
-    "difficulty": 3,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "output-evaluation-sample-12",
-    "chapter": "output-evaluation",
-    "type": "single",
-    "stem": "**[Sample]** Output Evaluation and Quality Control, question 12. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B (correct)"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      }
-    ],
-    "correct": [
-      "b"
-    ],
-    "explanation": "Sample explanation: the correct answer is B.",
-    "difficulty": 1,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "output-evaluation-sample-13",
-    "chapter": "output-evaluation",
-    "type": "single",
-    "stem": "**[Sample]** Output Evaluation and Quality Control, question 13. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C (correct)"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      }
-    ],
-    "correct": [
-      "c"
-    ],
-    "explanation": "Sample explanation: the correct answer is C.",
-    "difficulty": 2,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "output-evaluation-sample-14",
-    "chapter": "output-evaluation",
-    "type": "single",
-    "stem": "**[Sample]** Output Evaluation and Quality Control, question 14. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D (correct)"
-      }
-    ],
-    "correct": [
-      "d"
-    ],
-    "explanation": "Sample explanation: the correct answer is D.",
-    "difficulty": 3,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "output-evaluation-sample-15",
-    "chapter": "output-evaluation",
-    "type": "multi",
-    "stem": "**[Sample]** Output Evaluation and Quality Control, question 15. Which **two** options are correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A (correct)"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C (correct)"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      },
-      {
-        "id": "e",
-        "text": "Option E"
-      }
-    ],
-    "correct": [
-      "a",
-      "c"
-    ],
-    "explanation": "Sample explanation: the correct answer is A and C.",
-    "difficulty": 1,
-    "tags": [
-      "sample"
+      "verification",
+      "citations"
     ]
   }
 ]

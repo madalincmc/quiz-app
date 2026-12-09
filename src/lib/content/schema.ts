@@ -12,6 +12,8 @@ export const ChapterSchema = z.object({
 export const OptionSchema = z.object({
   id: z.string().min(1),
   text: z.string().min(1),
+  /** Why this option is right or wrong. Shown next to the option after answering. */
+  explanation: z.string().min(1).optional(),
 });
 
 export const QuestionSchema = z
@@ -26,7 +28,7 @@ export const QuestionSchema = z
     correct: z.array(z.string()).min(1),
     /** Markdown, shown after answering / in review. */
     explanation: z.string().min(1),
-    reference: z.string().url().optional(),
+    references: z.array(z.string().url()).optional(),
     difficulty: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
     tags: z.array(z.string()).optional(),
   })

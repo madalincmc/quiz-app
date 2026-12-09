@@ -26,7 +26,9 @@ export type QuestionFeedback = {
   correct: boolean;
   correctOptionIds: string[];
   explanation: string;
-  reference?: string;
+  /** Option id -> why that option is right or wrong. */
+  optionExplanations: Record<string, string>;
+  references?: string[];
 };
 
 export type ChapterScore = {

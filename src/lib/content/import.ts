@@ -11,7 +11,8 @@ import { QuestionSchema, type Chapter, type Question } from "./schema";
  *   option_a … option_h   answer options; at least A and B, no gaps
  *   correct      letter(s) of the correct option(s): "B" or "A,C" (required)
  *   explanation  shown after answering (required)
- *   reference    optional URL
+ *   why_a … why_h   optional: why that option is right or wrong, shown next to it after answering
+ *   reference    optional URL(s), separated by | or new lines (header may also be "references")
  *   difficulty   optional: 1, 2 or 3
  *   tags         optional, separated by | or ;
  */
@@ -26,6 +27,7 @@ export const CSV_HEADER = [
   ...LETTERS.slice(0, 6).map((l) => `option_${l}`),
   "correct",
   "explanation",
+  ...LETTERS.slice(0, 6).map((l) => `why_${l}`),
   "reference",
   "difficulty",
   "tags",
@@ -43,6 +45,10 @@ const ALIASES: Record<string, string> = {
   domain: "chapter",
   "chapter id": "chapter",
   "question id": "id",
+  references: "reference",
+  "reference url": "reference",
+  "reference urls": "reference",
+  links: "reference",
 };
 
 function normaliseHeader(h: string): string {
@@ -51,6 +57,9 @@ function normaliseHeader(h: string): string {
   // "Option A", "option-a", "a" -> option_a
   const opt = key.match(/^(?:option[ _-]?)?([a-h])$/);
   if (opt) return `option_${opt[1]}`;
+  // "Why A", "why_a", "Explanation A", "option_a_explanation" -> why_a
+  const why = key.match(/^(?:why|explanation)[ _-]?([a-h])$/) ?? key.match(/^option[ _-]?([a-h])[ _-](?:why|explanation)$/);
+  if (why) return `why_${why[1]}`;
   return key.replace(/[ -]/g, "_");
 }
 
@@ -92,16 +101,18 @@ export function rowsToQuestions(
     const stem = get("question");
 
     // Options: contiguous from A
-    const options: { id: string; text: string }[] = [];
+    const options: { id: string; text: string; explanation?: string }[] = [];
     let gap = false;
     for (const l of LETTERS) {
       const text = get(`option_${l}`);
+      const why = get(`why_${l}`);
       if (!text) {
         gap = true;
+        if (why) problems.push(`why_${l} is filled in but option ${l.toUpperCase()} is empty`);
         continue;
       }
       if (gap) problems.push(`option ${l.toUpperCase()} is filled in but an earlier option is empty`);
-      options.push({ id: l, text });
+      options.push(why ? { id: l, text, explanation: why } : { id: l, text });
     }
 
     const correct = get("correct")
@@ -132,6 +143,11 @@ export function rowsToQuestions(
       .map((t) => t.trim())
       .filter(Boolean);
 
+    const references = get("reference")
+      .split(/[|\s]+/)
+      .map((r) => r.trim())
+      .filter(Boolean);
+
     const id = get("id") || `${chapter || "q"}-${shortHash(`${chapter}\n${stem}`)}`;
     if (seenIds.has(id)) problems.push(`duplicate id "${id}" (also on row ${seenIds.get(id)})`);
     seenIds.set(id, rowNo);
@@ -144,7 +160,7 @@ export function rowsToQuestions(
       options,
       correct,
       explanation: get("explanation"),
-      ...(get("reference") ? { reference: get("reference") } : {}),
+      ...(references.length ? { references } : {}),
       ...(difficulty !== undefined && [1, 2, 3].includes(difficulty) ? { difficulty } : {}),
       ...(tags.length ? { tags } : {}),
     };
@@ -178,10 +194,19 @@ function friendlyField(path: string): string {
 
 export function questionsToRows(questions: Question[]): string[][] {
   const maxOptions = Math.max(6, ...questions.map((q) => q.options.length));
+  const letters = LETTERS.slice(0, maxOptions);
   const header = [
-    ...CSV_HEADER.slice(0, 4),
-    ...LETTERS.slice(0, maxOptions).map((l) => `option_${l}`),
-    ...CSV_HEADER.slice(10),
+    "id",
+    "chapter",
+    "type",
+    "question",
+    ...letters.map((l) => `option_${l}`),
+    "correct",
+    "explanation",
+    ...letters.map((l) => `why_${l}`),
+    "reference",
+    "difficulty",
+    "tags",
   ];
   const rows = questions.map((q) => {
     // Export options by position so the letters in "correct" always match.
@@ -191,10 +216,11 @@ export function questionsToRows(questions: Question[]): string[][] {
       q.chapter,
       q.type,
       q.stem,
-      ...LETTERS.slice(0, maxOptions).map((_, i) => q.options[i]?.text ?? ""),
+      ...letters.map((_, i) => q.options[i]?.text ?? ""),
       q.correct.map((c) => letterOf.get(c)!.toUpperCase()).join(","),
       q.explanation,
-      q.reference ?? "",
+      ...letters.map((_, i) => q.options[i]?.explanation ?? ""),
+      (q.references ?? []).join(" | "),
       q.difficulty ? String(q.difficulty) : "",
       (q.tags ?? []).join("|"),
     ];

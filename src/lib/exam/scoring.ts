@@ -13,7 +13,10 @@ export function feedbackFor(q: Question, selected: readonly string[] | undefined
     correct: isCorrect(q, selected),
     correctOptionIds: [...q.correct],
     explanation: q.explanation,
-    reference: q.reference,
+    optionExplanations: Object.fromEntries(
+      q.options.filter((o) => o.explanation).map((o) => [o.id, o.explanation!]),
+    ),
+    ...(q.references?.length ? { references: q.references } : {}),
   };
 }
 

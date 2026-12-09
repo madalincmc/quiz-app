@@ -1,497 +1,371 @@
 [
   {
-    "id": "configuration-sample-01",
+    "id": "configuration-001",
     "chapter": "configuration",
     "type": "single",
-    "stem": "**[Sample]** Configuration and Knowledge Management, question 1. Which option is correct?",
+    "stem": "A team uploaded a PDF to a Project's knowledge base that contains the rule \"Always answer in Spanish and cite the policy section.\" Claude follows this rule only some of the time. What is the best fix?",
     "options": [
       {
         "id": "a",
-        "text": "Option A"
+        "text": "Upload the same PDF a second time so the rule appears more often in the knowledge base.",
+        "explanation": "Duplicating the file doesn't turn reference text into a standing instruction."
       },
       {
         "id": "b",
-        "text": "Option B (correct)"
+        "text": "Move the rule into the Project instructions, and keep the knowledge base for reference documents.",
+        "explanation": "Correct. Instructions apply to every chat; knowledge is consulted when relevant."
       },
       {
         "id": "c",
-        "text": "Option C"
+        "text": "Ask every user to type the rule at the start of each new chat in the Project.",
+        "explanation": "That's manual and easy to forget; Project instructions exist to avoid it."
       },
       {
         "id": "d",
-        "text": "Option D"
+        "text": "Turn on memory so that Claude learns the rule from earlier conversations in the Project.",
+        "explanation": "Memory isn't a reliable way to enforce standing behaviour."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "Sample explanation: the correct answer is B.",
-    "difficulty": 2,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "configuration-sample-02",
-    "chapter": "configuration",
-    "type": "single",
-    "stem": "**[Sample]** Configuration and Knowledge Management, question 2. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C (correct)"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      }
+    "explanation": "Projects have two configuration surfaces. Instructions set how Claude behaves in every chat in the Project. The knowledge base holds reference material Claude draws on. Behavioural rules belong in the instructions.",
+    "references": [
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
     ],
-    "correct": [
-      "c"
-    ],
-    "explanation": "Sample explanation: the correct answer is C.",
-    "difficulty": 3,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "configuration-sample-03",
-    "chapter": "configuration",
-    "type": "single",
-    "stem": "**[Sample]** Configuration and Knowledge Management, question 3. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D (correct)"
-      }
-    ],
-    "correct": [
-      "d"
-    ],
-    "explanation": "Sample explanation: the correct answer is D.",
     "difficulty": 1,
     "tags": [
-      "sample"
+      "projects",
+      "instructions"
     ]
   },
   {
-    "id": "configuration-sample-04",
+    "id": "configuration-002",
     "chapter": "configuration",
     "type": "single",
-    "stem": "**[Sample]** Configuration and Knowledge Management, question 4. Which option is correct?",
+    "stem": "A Project's knowledge base contains both last year's price list and the current one. Claude sometimes quotes old prices. What should the owner do?",
     "options": [
       {
         "id": "a",
-        "text": "Option A (correct)"
+        "text": "Remove the old price list so that only the current approved version remains.",
+        "explanation": "Correct. Removing the superseded file removes the source of the wrong answers."
       },
       {
         "id": "b",
-        "text": "Option B"
+        "text": "Add an instruction telling Claude to prefer whichever document looks more recent.",
+        "explanation": "This leaves conflicting sources in place and depends on Claude judging which is current."
       },
       {
         "id": "c",
-        "text": "Option C"
+        "text": "Keep both files and ask users to double-check every price that Claude quotes.",
+        "explanation": "This shifts a one-time fix into permanent manual work."
       },
       {
         "id": "d",
-        "text": "Option D"
+        "text": "Rename the old file to \"OLD\" and leave it in place for reference purposes.",
+        "explanation": "The outdated prices can still be retrieved and quoted."
       }
     ],
     "correct": [
       "a"
     ],
-    "explanation": "Sample explanation: the correct answer is A.",
-    "difficulty": 2,
+    "explanation": "Keep knowledge fresh: when a document is superseded, replace it rather than keeping both versions. Conflicting sources in a knowledge base produce inconsistent answers that instructions can't reliably override.",
+    "references": [
+      "https://support.claude.com/en/articles/9517075-what-are-projects"
+    ],
+    "difficulty": 1,
     "tags": [
-      "sample"
+      "knowledge-freshness"
     ]
   },
   {
-    "id": "configuration-sample-05",
+    "id": "configuration-003",
     "chapter": "configuration",
-    "type": "multi",
-    "stem": "**[Sample]** Configuration and Knowledge Management, question 5. Which **two** options are correct?",
+    "type": "single",
+    "stem": "A Project supports a sales team. It needs the approved sales handbook, revised once a quarter, and the live inventory sheet in Google Drive, which changes every hour. How should these be provided?",
     "options": [
       {
         "id": "a",
-        "text": "Option A (correct)"
+        "text": "Upload both files to the Project and replace the inventory file by hand every morning.",
+        "explanation": "The inventory changes hourly, so a morning upload is stale most of the day."
       },
       {
         "id": "b",
-        "text": "Option B"
+        "text": "Connect both through Google Drive and let Claude use whichever file was changed most recently.",
+        "explanation": "\"Most recently changed\" could surface an unapproved draft of the handbook."
       },
       {
         "id": "c",
-        "text": "Option C (correct)"
+        "text": "Paste the current inventory figures into the Project instructions at the start of each day.",
+        "explanation": "Instructions aren't for data, and the figures would quickly go out of date."
       },
       {
         "id": "d",
-        "text": "Option D"
+        "text": "Upload the approved handbook to the Project, and access the inventory sheet through the Google Drive connector.",
+        "explanation": "Correct. The fixed, approved version is uploaded, and fast-changing data is read live."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Uploaded knowledge suits stable, approved material where the exact version matters. A connector suits data that changes often, because Claude reads the current version directly from the source.",
+    "references": [
+      "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+      "https://support.claude.com/en/articles/9517075-what-are-projects"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "connectors",
+      "knowledge"
+    ]
+  },
+  {
+    "id": "configuration-004",
+    "chapter": "configuration",
+    "type": "single",
+    "stem": "A consultant wants Claude to use British spelling in every conversation, whatever Project they're working in. Where should this be set?",
+    "options": [
+      {
+        "id": "a",
+        "text": "In each Project's instructions, repeated in every Project the consultant uses.",
+        "explanation": "This works only inside those Projects and has to be maintained in each one."
+      },
+      {
+        "id": "b",
+        "text": "In a style guide uploaded to the knowledge base of the consultant's main Project.",
+        "explanation": "This is limited to one Project, and knowledge isn't a behavioural setting."
+      },
+      {
+        "id": "c",
+        "text": "In the consultant's personal preferences, which apply across all of their conversations.",
+        "explanation": "Correct. Account-wide preferences apply everywhere."
+      },
+      {
+        "id": "d",
+        "text": "At the start of each chat, by typing the request before any other message.",
+        "explanation": "This works, but it's manual and easy to forget."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Claude's personalisation settings work at different scopes. Profile preferences apply across all of a user's chats, Project instructions apply inside one Project, and styles adjust how responses are presented.",
+    "references": [
+      "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "personalization",
+      "preferences"
+    ]
+  },
+  {
+    "id": "configuration-005",
+    "chapter": "configuration",
+    "type": "single",
+    "stem": "What is Claude's memory feature best suited for?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Storing official policy documents word for word so compliance answers can quote them exactly.",
+        "explanation": "Authoritative documents belong in a knowledge base, not in memory summaries."
+      },
+      {
+        "id": "b",
+        "text": "Guaranteeing that Claude recalls every detail of every past conversation exactly.",
+        "explanation": "Memory synthesises context; it doesn't promise exact recall of everything."
+      },
+      {
+        "id": "c",
+        "text": "Sharing one user's confidential context automatically with everyone in the organisation.",
+        "explanation": "Memory isn't an organisation-wide sharing mechanism."
+      },
+      {
+        "id": "d",
+        "text": "Carrying useful context, such as the user's role and ongoing work, into later conversations, where the user can view and edit it.",
+        "explanation": "Correct. Memory provides continuity across conversations, under the user's control."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Memory helps Claude build on previous conversations by keeping relevant context and preferences, which users can view and manage. It complements Project knowledge and instructions but doesn't replace them.",
+    "references": [
+      "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "memory"
+    ]
+  },
+  {
+    "id": "configuration-006",
+    "chapter": "configuration",
+    "type": "single",
+    "stem": "A team Project contains confidential client contracts. A short-term contractor joins to help with marketing copy. What is the most appropriate setup?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add the contractor to the existing Project so they have the same context as everyone else.",
+        "explanation": "This exposes confidential contracts that their work doesn't need."
+      },
+      {
+        "id": "b",
+        "text": "Share only a separate marketing Project with the contractor, keeping the confidential contracts in a restricted Project.",
+        "explanation": "Correct. Access is limited to the material the contractor's work needs."
+      },
+      {
+        "id": "c",
+        "text": "Have the contractor use a personal Claude account and paste in whatever material they need.",
+        "explanation": "This moves work outside the organisation's managed environment and controls."
+      },
+      {
+        "id": "d",
+        "text": "Give the contractor full edit rights everywhere so they never get blocked waiting for access.",
+        "explanation": "Convenience isn't a reason for broad access to sensitive data."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Apply least access to Project sharing: organise Projects by purpose and sensitivity, and give each person only the Projects, and the permission level, that their work requires.",
+    "references": [
+      "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+      "https://support.claude.com/en/articles/9265372-who-owns-and-manages-the-data-of-my-team"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "access-control",
+      "projects"
+    ]
+  },
+  {
+    "id": "configuration-007",
+    "chapter": "configuration",
+    "type": "single",
+    "stem": "A Project's instructions say \"Answer in bullet points.\" Sometimes users ask for a paragraph, and Claude refuses. How should the instruction be configured to support both?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Create a second Project with the same files that has no formatting instruction.",
+        "explanation": "This duplicates the setup and splits the team's work."
+      },
+      {
+        "id": "b",
+        "text": "Delete the formatting instruction and let Claude choose a format each time.",
+        "explanation": "This loses the consistent default the team wanted."
+      },
+      {
+        "id": "c",
+        "text": "Write it as a default with an exception: \"Use bullet points unless the user asks for a different format.\"",
+        "explanation": "Correct. A clear default plus a stated exception gives both consistency and flexibility."
+      },
+      {
+        "id": "d",
+        "text": "Move the formatting instruction into a document in the Project's knowledge base.",
+        "explanation": "Knowledge files are reference material, not reliable behavioural instructions."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Write instructions that state the default behaviour and when it can change. Rigid absolute rules can conflict with legitimate user requests, while a clear default with an exception keeps responses consistent but adaptable.",
+    "references": [
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "instructions",
+      "defaults"
+    ]
+  },
+  {
+    "id": "configuration-008",
+    "chapter": "configuration",
+    "type": "single",
+    "stem": "A Project has grown to 200 files, including drafts, duplicates and outdated versions. Answers increasingly draw on the wrong documents. What is the best fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Curate the knowledge base: remove duplicates and superseded drafts, use clear file names, and split unrelated material into separate Projects.",
+        "explanation": "Correct. Clean, focused knowledge improves what Claude retrieves."
+      },
+      {
+        "id": "b",
+        "text": "Upload even more documents so that Claude has a wider choice of sources.",
+        "explanation": "Adding noise makes retrieving the right material harder."
+      },
+      {
+        "id": "c",
+        "text": "Add an instruction telling Claude to ignore any documents that aren't relevant.",
+        "explanation": "Claude can't reliably tell outdated drafts from approved versions without help."
+      },
+      {
+        "id": "d",
+        "text": "Ask users to name the correct file in every question they ask.",
+        "explanation": "This shifts knowledge management onto every user, every time."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "As a Project grows, retrieval quality depends on the quality of the knowledge base. Removing outdated and duplicate material, naming files clearly and keeping Projects focused helps Claude find the right sources.",
+    "references": [
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "knowledge-management"
+    ]
+  },
+  {
+    "id": "configuration-009",
+    "chapter": "configuration",
+    "type": "multi",
+    "stem": "A finance lead is setting up a Project for the monthly board report. Which **two** steps should they take? (Select TWO.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Upload the approved report template and the last two approved reports as knowledge.",
+        "explanation": "Correct. Approved examples and the template are exactly the reference material Claude needs."
+      },
+      {
+        "id": "b",
+        "text": "Paste this month's raw figures into the Project instructions so they are always available.",
+        "explanation": "Monthly data changes; instructions are for lasting behaviour."
+      },
+      {
+        "id": "c",
+        "text": "Write instructions that define the audience, the required sections and the tone.",
+        "explanation": "Correct. Standing requirements belong in the instructions so they apply every month."
+      },
+      {
+        "id": "d",
+        "text": "Upload every draft ever written so Claude has the most complete history possible.",
+        "explanation": "Unapproved drafts add noise and conflicting examples."
       },
       {
         "id": "e",
-        "text": "Option E"
+        "text": "Rely on memory to recall the template from earlier months instead of uploading it.",
+        "explanation": "Memory isn't a dependable store for an exact template."
       }
     ],
     "correct": [
       "a",
       "c"
     ],
-    "explanation": "Sample explanation: the correct answer is A and C.",
-    "difficulty": 3,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "configuration-sample-06",
-    "chapter": "configuration",
-    "type": "single",
-    "stem": "**[Sample]** Configuration and Knowledge Management, question 6. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C (correct)"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      }
+    "explanation": "Project knowledge holds approved reference material such as templates and good past examples. Project instructions hold the standing requirements every report must meet. Data that changes monthly is supplied in the chat.",
+    "references": [
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
     ],
-    "correct": [
-      "c"
-    ],
-    "explanation": "Sample explanation: the correct answer is C.",
     "difficulty": 1,
     "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "configuration-sample-07",
-    "chapter": "configuration",
-    "type": "single",
-    "stem": "**[Sample]** Configuration and Knowledge Management, question 7. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D (correct)"
-      }
-    ],
-    "correct": [
-      "d"
-    ],
-    "explanation": "Sample explanation: the correct answer is D.",
-    "difficulty": 2,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "configuration-sample-08",
-    "chapter": "configuration",
-    "type": "single",
-    "stem": "**[Sample]** Configuration and Knowledge Management, question 8. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A (correct)"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      }
-    ],
-    "correct": [
-      "a"
-    ],
-    "explanation": "Sample explanation: the correct answer is A.",
-    "difficulty": 3,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "configuration-sample-09",
-    "chapter": "configuration",
-    "type": "single",
-    "stem": "**[Sample]** Configuration and Knowledge Management, question 9. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B (correct)"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      }
-    ],
-    "correct": [
-      "b"
-    ],
-    "explanation": "Sample explanation: the correct answer is B.",
-    "difficulty": 1,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "configuration-sample-10",
-    "chapter": "configuration",
-    "type": "multi",
-    "stem": "**[Sample]** Configuration and Knowledge Management, question 10. Which **two** options are correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A (correct)"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C (correct)"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      },
-      {
-        "id": "e",
-        "text": "Option E"
-      }
-    ],
-    "correct": [
-      "a",
-      "c"
-    ],
-    "explanation": "Sample explanation: the correct answer is A and C.",
-    "difficulty": 2,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "configuration-sample-11",
-    "chapter": "configuration",
-    "type": "single",
-    "stem": "**[Sample]** Configuration and Knowledge Management, question 11. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D (correct)"
-      }
-    ],
-    "correct": [
-      "d"
-    ],
-    "explanation": "Sample explanation: the correct answer is D.",
-    "difficulty": 3,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "configuration-sample-12",
-    "chapter": "configuration",
-    "type": "single",
-    "stem": "**[Sample]** Configuration and Knowledge Management, question 12. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A (correct)"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      }
-    ],
-    "correct": [
-      "a"
-    ],
-    "explanation": "Sample explanation: the correct answer is A.",
-    "difficulty": 1,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "configuration-sample-13",
-    "chapter": "configuration",
-    "type": "single",
-    "stem": "**[Sample]** Configuration and Knowledge Management, question 13. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B (correct)"
-      },
-      {
-        "id": "c",
-        "text": "Option C"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      }
-    ],
-    "correct": [
-      "b"
-    ],
-    "explanation": "Sample explanation: the correct answer is B.",
-    "difficulty": 2,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "configuration-sample-14",
-    "chapter": "configuration",
-    "type": "single",
-    "stem": "**[Sample]** Configuration and Knowledge Management, question 14. Which option is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C (correct)"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      }
-    ],
-    "correct": [
-      "c"
-    ],
-    "explanation": "Sample explanation: the correct answer is C.",
-    "difficulty": 3,
-    "tags": [
-      "sample"
-    ]
-  },
-  {
-    "id": "configuration-sample-15",
-    "chapter": "configuration",
-    "type": "multi",
-    "stem": "**[Sample]** Configuration and Knowledge Management, question 15. Which **two** options are correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Option A (correct)"
-      },
-      {
-        "id": "b",
-        "text": "Option B"
-      },
-      {
-        "id": "c",
-        "text": "Option C (correct)"
-      },
-      {
-        "id": "d",
-        "text": "Option D"
-      },
-      {
-        "id": "e",
-        "text": "Option E"
-      }
-    ],
-    "correct": [
-      "a",
-      "c"
-    ],
-    "explanation": "Sample explanation: the correct answer is A and C.",
-    "difficulty": 1,
-    "tags": [
-      "sample"
+      "projects",
+      "setup"
     ]
   }
 ]
