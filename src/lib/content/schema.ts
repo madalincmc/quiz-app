@@ -7,6 +7,24 @@ export const ChapterSchema = z.object({
   order: z.number().int(),
   /** Relative share of a mock exam. Weights are normalised, so they need not sum to 1. */
   examWeight: z.number().positive(),
+  /** The skills the official exam guide lists for this domain. Shown on the overview page. */
+  skills: z.array(z.object({ title: z.string().min(1), description: z.string().min(1).optional() })).optional(),
+});
+
+/** Facts about the real exam, from the provider's official guide. Shown on the overview page. */
+export const OfficialExamSchema = z.object({
+  /** Who the certification is for, in a sentence or two. */
+  audience: z.string().min(1).optional(),
+  /** Label/value pairs such as "Time limit" / "120 minutes", shown in this order. */
+  facts: z.array(z.object({ label: z.string().min(1), value: z.string().min(1), detail: z.string().min(1).optional() })).min(1),
+  source: z
+    .object({
+      title: z.string().min(1),
+      url: z.string().url().optional(),
+      version: z.string().min(1).optional(),
+      effective: z.string().min(1).optional(),
+    })
+    .optional(),
 });
 
 export const OptionSchema = z.object({
@@ -76,6 +94,7 @@ export const CertSchema = z.object({
     /** Where the rules come from and how they differ from the real exam. */
     note: z.string().optional(),
   }),
+  officialExam: OfficialExamSchema.optional(),
   practiceSizes: z.array(z.number().int().positive()).min(1).default([10, 20, 40]),
   chapters: z.array(ChapterSchema).min(1),
 });

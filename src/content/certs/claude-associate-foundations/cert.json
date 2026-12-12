@@ -10,7 +10,76 @@
     "questionCount": 70,
     "durationMinutes": 120,
     "passingScore": 0.72,
-    "note": "Based on Exam Guide v1.1 (effective 7 December 2026) as reported by third-party study guides; not verified against the official guide. The real exam has 70 items (60 scored, 10 unscored) and reports a scaled score of 100–1,000 with 720 to pass, so 72% is an approximation. Every question counts in these mocks."
+    "note": "Based on the official Exam Guide v1.1 (effective 7 December 2026). The real exam has 70 scenario-based multiple-choice items (60 scored, 10 unscored and not identified) in 120 minutes, and reports a scaled score of 100–1,000 with 720 to pass, so 72% here is an approximation. Every question counts in these mocks."
+  },
+  "officialExam": {
+    "audience": "Professionals who use Claude as a core productivity tool in claude.ai: business analysts, project managers and operations leads; marketing, communications, HR and education professionals; consultants and team leads supporting AI adoption; and other knowledge workers.",
+    "facts": [
+      {
+        "label": "Exam code",
+        "value": "CCAO-F"
+      },
+      {
+        "label": "Questions",
+        "value": "70 items",
+        "detail": "60 scored and 10 unscored. Unscored items are not identified and do not affect your score."
+      },
+      {
+        "label": "Format",
+        "value": "Scenario-based multiple choice",
+        "detail": "Each item states how many responses to select."
+      },
+      {
+        "label": "Time limit",
+        "value": "120 minutes"
+      },
+      {
+        "label": "Passing score",
+        "value": "720 / 1,000",
+        "detail": "Scaled score on a range of 100–1,000. Criterion-referenced: you are measured against a fixed standard, not other candidates."
+      },
+      {
+        "label": "Exam fee",
+        "value": "$99 USD",
+        "detail": "Charged for each attempt. Partner discounts may apply."
+      },
+      {
+        "label": "Delivery",
+        "value": "Proctored",
+        "detail": "Online (Pearson OnVUE) or at a Pearson test center. Register through the Anthropic Partner Academy."
+      },
+      {
+        "label": "Prerequisites",
+        "value": "None",
+        "detail": "Regular, hands-on experience using Claude at work is recommended."
+      },
+      {
+        "label": "Results",
+        "value": "Pass/fail with scaled score",
+        "detail": "The score report also shows percent correct by domain; that breakdown does not decide pass or fail."
+      },
+      {
+        "label": "Validity",
+        "value": "12 months",
+        "detail": "Renew on time with a free, non-proctored assessment. If the credential lapses, you retake the full exam."
+      },
+      {
+        "label": "Retakes",
+        "value": "Up to 4 attempts in 12 months",
+        "detail": "Waiting periods: 14 days after the first fail, 30 days after the second, 90 days after the third."
+      },
+      {
+        "label": "Rescheduling",
+        "value": "Up to 1 hour before (online), 48 hours before (test center)",
+        "detail": "Later changes or a no-show forfeit the fee."
+      }
+    ],
+    "source": {
+      "title": "Claude Certified Associate – Foundations Exam Guide",
+      "version": "1.1",
+      "effective": "7 December 2026",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    }
   },
   "practiceSizes": [
     10,
@@ -21,44 +90,140 @@
     {
       "id": "prompting",
       "title": "Task Definition and Prompting",
-      "description": "Building prompts, breaking tasks into steps, and diagnosing and iterating on prompts.",
+      "description": "Prompt construction, task decomposition and sequencing, and prompt diagnosis and iteration.",
       "order": 1,
-      "examWeight": 15
+      "examWeight": 15,
+      "skills": [
+        {
+          "title": "Prompt Construction",
+          "description": "Structuring a prompt around the business objective, audience, constraints and source material: role, context, task, output format, and the context Claude does not have by default."
+        },
+        {
+          "title": "Task Decomposition and Sequencing",
+          "description": "Breaking deliverables that are too large for one request into staged prompts, follow-ups and Project workflows, with validation checkpoints between steps."
+        },
+        {
+          "title": "Prompt Diagnosis and Iteration",
+          "description": "Tracing a weak output to a specification gap (missing context, ambiguous instruction, absent constraint, wrong strategy) and deciding whether to iterate, restart or change approach."
+        }
+      ]
     },
     {
       "id": "output-evaluation",
       "title": "Output Evaluation and Quality Control",
-      "description": "Judging fitness for purpose, spotting hallucinations, deciding review depth and escalation, adapting output and format.",
+      "description": "Output evaluation and fitness for purpose, hallucination detection and verification, review depth and escalation, and output adaptation and format selection.",
       "order": 2,
-      "examWeight": 20
+      "examWeight": 20,
+      "skills": [
+        {
+          "title": "Output Evaluation and Fitness for Purpose",
+          "description": "Judging an output against its requirements, sources or professional standards and classifying it as ready to use, needing revision, or needing human correction."
+        },
+        {
+          "title": "Hallucination Detection and Verification",
+          "description": "Spotting fabricated citations, confident invented specifics, inconsistencies and bias, and verifying through source checks and independent confirmation."
+        },
+        {
+          "title": "Review Depth and Escalation",
+          "description": "Matching review to the consequence of error and the intended use (internal draft versus external delivery), and deciding what must be verified, corrected or escalated."
+        },
+        {
+          "title": "Output Adaptation and Format Selection",
+          "description": "Adapting output for its audience and channel: inline responses, artifacts, structured data, code-executed results for exact computation, and Skill-produced documents."
+        }
+      ]
     },
     {
       "id": "capability-selection",
       "title": "Capability, Model, and Context Selection",
-      "description": "Choosing the right capability, model and effort level, and managing context and memory.",
+      "description": "Capability selection, model and effort selection, and context and memory management.",
       "order": 3,
-      "examWeight": 15
+      "examWeight": 15,
+      "skills": [
+        {
+          "title": "Capability Selection",
+          "description": "Choosing the right combination of chat, Projects, Artifacts, research, code-executed analysis, Skills, connectors and memory for a task."
+        },
+        {
+          "title": "Model and Effort Selection",
+          "description": "Matching model tier and effort level to a task's quality, speed and cost needs, including when the faster, lower-cost option is right."
+        },
+        {
+          "title": "Context and Memory Management",
+          "description": "Handling long or multi-session work: when to restart, summarize, persist to a Project or rely on memory, and keeping memory clean through review, edits, deletions and incognito chats."
+        }
+      ]
     },
     {
       "id": "workflow-design",
       "title": "Workflow Design and Integration",
-      "description": "End-to-end deliverables, delegation and workflow redesign, and repeatable workflows.",
+      "description": "End-to-end deliverable workflows, delegation and workflow redesign, repeatable workflow design, and capability communication.",
       "order": 4,
-      "examWeight": 18
+      "examWeight": 18,
+      "skills": [
+        {
+          "title": "End-to-End Deliverable Workflows",
+          "description": "Using Claude across a research, analysis or planning deliverable: requirements, research with cited sources, data analysis through code execution, and synthesis into a plan."
+        },
+        {
+          "title": "Delegation and Workflow Redesign",
+          "description": "Assigning each workflow step as AI-executed, human-retained or human-reviewed based on reversibility, stakes, need for judgment or empathy, and accountability; recognizing over-delegation."
+        },
+        {
+          "title": "Repeatable Workflow Design",
+          "description": "Turning a recurring task into a repeatable workflow with Projects, Skills, connectors and code-executed steps that stays consistent across runs and users and can be handed off."
+        },
+        {
+          "title": "Capability Communication",
+          "description": "Explaining to stakeholders new to AI what Claude can and cannot reliably do for a use case, the oversight retained, and realistic outcomes, without overstating or understating."
+        }
+      ]
     },
     {
       "id": "configuration",
       "title": "Configuration and Knowledge Management",
-      "description": "Project configuration, connectors and knowledge sources, and persistent instructions.",
+      "description": "Project configuration, connector and knowledge management, persistent-instruction design, and configuration lifecycle and degradation.",
       "order": 5,
-      "examWeight": 15
+      "examWeight": 15,
+      "skills": [
+        {
+          "title": "Project Configuration",
+          "description": "Configuring a Project for a recurring use case with instructions, knowledge, Skills and scoped memory, choosing the right layer for each requirement and keeping work streams isolated."
+        },
+        {
+          "title": "Connector and Knowledge Management",
+          "description": "Connecting sources such as Google Drive and Gmail, weighing upload versus connector, curating uploads, and keeping knowledge current and free of noise."
+        },
+        {
+          "title": "Persistent-Instruction Design",
+          "description": "Writing Project and other persistent instructions for consistent behavior, and dividing work between persistent instructions and per-request prompts."
+        },
+        {
+          "title": "Configuration Lifecycle and Degradation",
+          "description": "Tracing a drop in output quality to the responsible layer (instructions, knowledge freshness, Skill versions or accumulated memory) and restoring performance."
+        }
+      ]
     },
     {
       "id": "responsible-use",
       "title": "Responsible Use, Data Protection, and Governance",
-      "description": "Appropriate use cases, data protection, policy, ethics and due diligence.",
+      "description": "Use-case appropriateness, data protection in practice, and policy, ethics and diligence.",
       "order": 6,
-      "examWeight": 17
+      "examWeight": 17,
+      "skills": [
+        {
+          "title": "Use-Case Appropriateness",
+          "description": "Classifying a proposed use as appropriate, appropriate with safeguards, or inappropriate, considering task suitability, delegation limits, trust in third-party Skills and connectors, and the Anthropic Usage Policy."
+        },
+        {
+          "title": "Data Protection in Practice",
+          "description": "Handling sensitive, confidential or regulated information: classification, redaction and anonymization, upload judgment for code-executed analysis, and memory and incognito controls."
+        },
+        {
+          "title": "Policy, Ethics, and Diligence",
+          "description": "Checking usage against AI policy for compliance gaps, bias and transparency failures and Diligence lapses, telling a policy gap from a training gap, and choosing the corrective action."
+        }
+      ]
     }
   ]
 }

@@ -65,7 +65,8 @@ The id becomes the URL (`/aws-cloud-practitioner`), so pick it once and don't ch
 | `exam.passingScore` | Fraction correct needed to pass, e.g. `0.72`. |
 | `exam.note` | Optional: where the rules come from and how mocks differ from the real exam. Shown on the overview page. |
 | `practiceSizes` | Question counts offered in practice. Default `[10, 20, 40]`. |
-| `chapters` | `id` (kebab-case), `title`, `description`, `order`, and `examWeight`. Weights are relative: a mock takes questions from each chapter in proportion to them. |
+| `officialExam` | Optional. Facts about the real exam, shown in "About the exam" on the overview page: `audience`, `facts` (a list of `{ label, value, detail? }`, shown in order: questions, time, fee, passing score…) and `source` (`title`, `url`, `version`, `effective`). |
+| `chapters` | `id` (kebab-case), `title`, `description`, `order`, `examWeight`, and optional `skills` (`{ title, description }`, the objectives the official guide lists for that domain). Weights are relative: a mock takes questions from each chapter in proportion to them, and the overview page shows them as percentages. |
 
 ## Adding questions (spreadsheet)
 
@@ -103,7 +104,7 @@ Tips: options are shuffled each attempt, so avoid "all of the above" and "both A
 
 ## Claude Certified Associate – Foundations
 
-`src/content/certs/claude-associate-foundations/cert.json`: 70 questions, 120 minutes, 72% to pass, following Exam Guide v1.1 (effective 7 Dec 2026): 70 items (60 scored), 120 minutes, 720/1000 scaled score to pass. These figures come from third-party study guides, so check them against Anthropic's official guide.
+`src/content/certs/claude-associate-foundations/cert.json`: 70 questions, 120 minutes, 72% to pass, following Exam Guide v1.1 (effective 7 Dec 2026): 70 items (60 scored), 120 minutes, 720/1000 scaled score to pass. These figures match the official Exam Guide v1.1 (CCAO-F).
 
 | Chapter id | Domain | Weight |
 |---|---|---|
