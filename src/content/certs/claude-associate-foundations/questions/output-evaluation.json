@@ -2,6 +2,7 @@
   {
     "id": "output-evaluation-001",
     "chapter": "output-evaluation",
+    "skill": "verification",
     "type": "single",
     "stem": "Claude summarises a city council meeting transcript. The summary includes a direct quote from a councillor that a reviewer cannot find anywhere in the transcript. Which change best prevents this in future summaries?",
     "options": [
@@ -43,6 +44,7 @@
   {
     "id": "output-evaluation-002",
     "chapter": "output-evaluation",
+    "skill": "adaptation-format",
     "type": "single",
     "stem": "Which pairing of request and output format is most appropriate?",
     "options": [
@@ -84,6 +86,7 @@
   {
     "id": "output-evaluation-003",
     "chapter": "output-evaluation",
+    "skill": "review-depth",
     "type": "single",
     "stem": "A small business uses Claude for several tasks. Which output needs the most rigorous independent verification before anyone relies on it?",
     "options": [
@@ -123,48 +126,9 @@
     ]
   },
   {
-    "id": "output-evaluation-004",
-    "chapter": "output-evaluation",
-    "type": "single",
-    "stem": "A property manager revised the prompt Claude uses to classify tenant maintenance requests into eight categories. How should they decide whether the new prompt is actually better?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Run both prompts on the same labelled set of representative requests, including edge cases, and compare.",
-        "explanation": "Correct. A fixed test set with known answers gives an objective, repeatable comparison."
-      },
-      {
-        "id": "b",
-        "text": "Try the new prompt on three recent requests and keep it if the results look right.",
-        "explanation": "Three hand-picked cases can't show performance across eight categories or edge cases."
-      },
-      {
-        "id": "c",
-        "text": "Ask Claude which of the two prompts it thinks will perform better on maintenance requests.",
-        "explanation": "An opinion about the prompts isn't a measurement of their results."
-      },
-      {
-        "id": "d",
-        "text": "Deploy the new prompt and switch back only if tenants start complaining.",
-        "explanation": "This tests on real tenants and detects problems late, if at all."
-      }
-    ],
-    "correct": [
-      "a"
-    ],
-    "explanation": "Anthropic recommends defining success criteria and building an evaluation set of representative inputs, including edge cases, with expected outputs. Running each prompt version against the same set shows whether a change really helps.",
-    "references": [
-      "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
-    ],
-    "difficulty": 2,
-    "tags": [
-      "evaluation",
-      "test-set"
-    ]
-  },
-  {
     "id": "output-evaluation-005",
     "chapter": "output-evaluation",
+    "skill": "verification",
     "type": "single",
     "stem": "An assistant answers customer questions using only a product manual. The manual says nothing about returns. A customer asks about the return policy. Which response is best?",
     "options": [
@@ -205,6 +169,7 @@
   {
     "id": "output-evaluation-006",
     "chapter": "output-evaluation",
+    "skill": "verification",
     "type": "single",
     "stem": "Claude drafts summaries of employee performance reviews from managers' notes. A reviewer notices that summaries about women more often use words like \"abrasive\" or \"emotional\" than summaries about men with similar notes. What should the team do?",
     "options": [
@@ -246,6 +211,7 @@
   {
     "id": "output-evaluation-007",
     "chapter": "output-evaluation",
+    "skill": "verification",
     "type": "single",
     "stem": "An analyst runs the same prompt five times, and Claude gives the same market-size figure every time. What can the analyst conclude?",
     "options": [
@@ -285,47 +251,9 @@
     ]
   },
   {
-    "id": "output-evaluation-008",
-    "chapter": "output-evaluation",
-    "type": "single",
-    "stem": "A developer sends documents to Claude through the API and wants every claim in the answer linked to the exact passage that supports it, so reviewers can check it quickly. Which capability fits best?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Extended thinking",
-        "explanation": "It improves reasoning on hard problems but doesn't attach source passages to claims."
-      },
-      {
-        "id": "b",
-        "text": "Prompt caching",
-        "explanation": "It cuts the cost and latency of repeated input; it has nothing to do with sources."
-      },
-      {
-        "id": "c",
-        "text": "Citations",
-        "explanation": "Correct. Citations ground the response in the provided documents and point to the passages used."
-      },
-      {
-        "id": "d",
-        "text": "Batch processing",
-        "explanation": "It runs many requests asynchronously; it doesn't change what each answer contains."
-      }
-    ],
-    "correct": [
-      "c"
-    ],
-    "explanation": "The citations feature lets Claude reference the specific parts of the supplied documents it relied on. This makes answers auditable, though reviewers should still confirm that each cited passage supports the claim.",
-    "references": [
-      "https://platform.claude.com/docs/en/build-with-claude/citations"
-    ],
-    "difficulty": 1,
-    "tags": [
-      "citations"
-    ]
-  },
-  {
     "id": "output-evaluation-009",
     "chapter": "output-evaluation",
+    "skill": "adaptation-format",
     "type": "single",
     "stem": "A support team asks Claude to rewrite a technical incident report for customers. The rewrite is accurate but still full of internal jargon. Which follow-up instruction will best improve it?",
     "options": [
@@ -366,6 +294,7 @@
   {
     "id": "output-evaluation-010",
     "chapter": "output-evaluation",
+    "skill": "verification",
     "type": "multi",
     "stem": "Before a Claude-drafted market summary goes into a board presentation, which **two** checks are most important? (Select TWO.)",
     "options": [
@@ -413,6 +342,7 @@
   {
     "id": "output-evaluation-011",
     "chapter": "output-evaluation",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": "A team wants to measure the quality of Claude's meeting summaries. Which success criterion is best written?",
     "options": [
@@ -452,6 +382,7 @@
   {
     "id": "output-evaluation-012",
     "chapter": "output-evaluation",
+    "skill": "review-depth",
     "type": "single",
     "stem": "Claude summarised a 60-page commercial lease. The reviewer has 15 minutes before a decision meeting. What is the most efficient review that is still reliable?",
     "options": [
@@ -491,88 +422,9 @@
     ]
   },
   {
-    "id": "output-evaluation-013",
-    "chapter": "output-evaluation",
-    "type": "single",
-    "stem": "Claude extracts invoice numbers from 5,000 supplier PDFs. Each has exactly one correct invoice number. What is the most efficient way to grade the results against a labelled test set?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Have a person read every extracted number and judge whether it looks like a plausible invoice number.",
-        "explanation": "Slow and unnecessary when the answer is an exact string."
-      },
-      {
-        "id": "b",
-        "text": "Ask a second Claude call to rate each answer on a scale from 1 to 5.",
-        "explanation": "A rating adds noise when an exact check is possible."
-      },
-      {
-        "id": "c",
-        "text": "Exact-match each number against the expected value in code.",
-        "explanation": "Correct. When there is one right answer, code-based grading is fast and reliable."
-      },
-      {
-        "id": "d",
-        "text": "Measure how similar each answer's wording is to the reference text.",
-        "explanation": "Near-misses on an invoice number are still wrong."
-      }
-    ],
-    "correct": [
-      "c"
-    ],
-    "explanation": "Choose the grading method to fit the task. Code-based checks such as exact match suit tasks with one correct answer. Model-based grading with a rubric suits open-ended outputs, and human grading suits the most nuanced judgements.",
-    "references": [
-      "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
-    ],
-    "difficulty": 2,
-    "tags": [
-      "grading",
-      "code-based"
-    ]
-  },
-  {
-    "id": "output-evaluation-014",
-    "chapter": "output-evaluation",
-    "type": "single",
-    "stem": "A team uses Claude as a grader to score 2,000 draft customer replies against a rubric. What best ensures that the grader's scores can be trusted?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Use the same model that wrote the replies, since it understands them best.",
-        "explanation": "Sharing a model doesn't make the grader more accurate."
-      },
-      {
-        "id": "b",
-        "text": "Ask the grader for a single number only, so the scores are easy to aggregate.",
-        "explanation": "Without reasoning, wrong scores are hard to spot."
-      },
-      {
-        "id": "c",
-        "text": "Trust the scores once the average looks reasonable.",
-        "explanation": "A plausible average can hide systematic grading errors."
-      },
-      {
-        "id": "d",
-        "text": "Give it a specific rubric, have it explain each score, and compare it with human-graded samples.",
-        "explanation": "Correct. A clear rubric, visible reasoning and human calibration make model grading dependable."
-      }
-    ],
-    "correct": [
-      "d"
-    ],
-    "explanation": "Model-based grading scales well, but it needs a clear rubric. Asking the grader to reason before scoring helps, and comparing it with human-graded samples shows whether it can be trusted.",
-    "references": [
-      "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
-    ],
-    "difficulty": 3,
-    "tags": [
-      "llm-as-judge",
-      "rubric"
-    ]
-  },
-  {
     "id": "output-evaluation-015",
     "chapter": "output-evaluation",
+    "skill": "verification",
     "type": "single",
     "stem": "Claude drafts a literature review with 15 academic references. What should the author do before submitting it?",
     "options": [
@@ -614,6 +466,7 @@
   {
     "id": "output-evaluation-016",
     "chapter": "output-evaluation",
+    "skill": "review-depth",
     "type": "single",
     "stem": "Claude drafts a reply to a customer complaint. The draft offers a 40% discount, but policy allows at most 15% without a manager's approval. What should the support agent do?",
     "options": [
@@ -653,48 +506,9 @@
     ]
   },
   {
-    "id": "output-evaluation-017",
-    "chapter": "output-evaluation",
-    "type": "single",
-    "stem": "A team is building a test set for a Claude assistant that answers HR policy questions. Which test set will reveal the most about its real-world performance?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Twenty clear questions taken from the FAQ page, each paired with the official answer from the FAQ.",
-        "explanation": "Only easy cases; it won't reveal where the assistant fails."
-      },
-      {
-        "id": "b",
-        "text": "Questions written by the person who wrote the prompt, phrased carefully to match its wording and structure.",
-        "explanation": "This tests the prompt against its author's assumptions."
-      },
-      {
-        "id": "c",
-        "text": "A realistic mix of real questions, including ambiguous, uncovered and badly phrased ones.",
-        "explanation": "Correct. Realistic and edge cases show how the assistant behaves in practice."
-      },
-      {
-        "id": "d",
-        "text": "One very long question that covers every policy at once.",
-        "explanation": "Unrealistic, and it can't show which areas fail."
-      }
-    ],
-    "correct": [
-      "c"
-    ],
-    "explanation": "Good evaluation sets mirror real usage, including edge cases: ambiguous inputs, questions outside the source material, and messy phrasing. Easy questions alone give a false sense of quality.",
-    "references": [
-      "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
-    ],
-    "difficulty": 2,
-    "tags": [
-      "test-set",
-      "edge-cases"
-    ]
-  },
-  {
     "id": "output-evaluation-018",
     "chapter": "output-evaluation",
+    "skill": "verification",
     "type": "single",
     "stem": "Claude correctly states that a regulation took effect in 2021. The user replies, *\"Are you sure? I think it was 2019,\"* and Claude changes its answer to 2019. What is the right lesson?",
     "options": [
@@ -736,6 +550,7 @@
   {
     "id": "output-evaluation-019",
     "chapter": "output-evaluation",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": "Claude produces an accurate 900-word analysis, but the user asked for content for a single presentation slide. How should this output be judged?",
     "options": [
@@ -775,6 +590,7 @@
   {
     "id": "output-evaluation-020",
     "chapter": "output-evaluation",
+    "skill": "adaptation-format",
     "type": "single",
     "stem": "A buyer asks Claude to compare five vendors on price, support hours, contract length, integrations, security certifications and reviews. Which output format is most useful?",
     "options": [
@@ -815,6 +631,7 @@
   {
     "id": "output-evaluation-021",
     "chapter": "output-evaluation",
+    "skill": "verification",
     "type": "multi",
     "stem": "Which **two** signs in a Claude-written report most strongly suggest that a claim needs checking? (Select TWO.)",
     "options": [
@@ -860,123 +677,673 @@
     ]
   },
   {
-    "id": "output-evaluation-022",
+    "id": "output-evaluation-025",
     "chapter": "output-evaluation",
+    "skill": "fitness-for-purpose",
     "type": "single",
-    "stem": "A team changed its classification prompt to fix three misclassified ticket types. What should it do before deploying the new prompt?",
+    "stem": "Claude drafts an explainer of a new expense policy for frontline store staff. Checked against the policy, it is accurate and complete, but it is written in dense, technical language full of finance terms. How should the draft be classified?",
     "options": [
       {
         "id": "a",
-        "text": "Test only the three ticket types that were failing, since the rest of the prompt is unchanged.",
-        "explanation": "This can miss new failures in categories that used to work."
+        "text": "Ready to use, because every statement in the explainer matches the policy document exactly.",
+        "explanation": "Accuracy is necessary but not sufficient. The intended readers would struggle to use it."
       },
       {
         "id": "b",
-        "text": "Deploy it, since the three failures are now fixed.",
-        "explanation": "There is no evidence the rest still works."
+        "text": "Requiring revision: ask for a plain-language rewrite for store staff, then check it.",
+        "explanation": "Correct. The content is right but the fit is wrong, and a targeted follow-up can fix that."
       },
       {
         "id": "c",
-        "text": "Re-run the full evaluation set and compare.",
-        "explanation": "Correct. A full re-run catches regressions as well as confirming the fixes."
+        "text": "Requiring human correction by a finance specialist before anyone in the stores can use it.",
+        "explanation": "Nothing is factually wrong, so specialist correction isn't needed. The problem is audience fit."
       },
       {
         "id": "d",
-        "text": "Ask colleagues whether the new prompt reads better.",
-        "explanation": "Readability isn't performance."
-      }
-    ],
-    "correct": [
-      "c"
-    ],
-    "explanation": "Prompt changes can fix one problem and create another. Re-run the full evaluation set after every change, so improvements and regressions are both visible before deployment.",
-    "references": [
-      "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
-    ],
-    "difficulty": 2,
-    "tags": [
-      "regression-testing"
-    ]
-  },
-  {
-    "id": "output-evaluation-023",
-    "chapter": "output-evaluation",
-    "type": "single",
-    "stem": "Claude labels the same support ticket \"Billing\" in one run and \"Account\" in another. Which change most improves consistency?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Ask Claude to be consistent.",
-        "explanation": "Doesn't say how to decide between the categories."
-      },
-      {
-        "id": "b",
-        "text": "Define each category clearly, add labelled borderline examples, and fix the output format.",
-        "explanation": "Correct. Clear criteria, examples and a fixed format reduce variation."
-      },
-      {
-        "id": "c",
-        "text": "Run each ticket five times and keep the most common label.",
-        "explanation": "Costly, and it masks the underlying ambiguity."
-      },
-      {
-        "id": "d",
-        "text": "Add more categories, so that every ticket has an exact fit and borderline cases disappear.",
-        "explanation": "More categories usually add more borderline cases."
+        "text": "Unusable: discard it and write the explainer from scratch without Claude.",
+        "explanation": "Discarding an accurate draft wastes work that a simple revision would fix."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "To increase consistency, define categories precisely, show examples, especially of borderline cases, and specify the output format. Structured outputs can enforce the format.",
+    "explanation": "Fitness for purpose covers more than accuracy: the output must also suit its audience and use. An accurate draft in the wrong register *requires revision*, which a focused follow-up can usually handle. Human correction is for problems Claude can't reliably fix itself.",
     "references": [
-      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency",
-      "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://anthropic.skilljar.com/ai-fluency-framework-foundations"
     ],
-    "difficulty": 2,
+    "difficulty": 1,
     "tags": [
-      "consistency",
-      "classification"
+      "classification",
+      "audience"
     ]
   },
   {
-    "id": "output-evaluation-024",
+    "id": "output-evaluation-026",
     "chapter": "output-evaluation",
+    "skill": "fitness-for-purpose",
     "type": "single",
-    "stem": "Claude writes a function for a payroll system. The code looks clean and well commented. What should happen before it is merged?",
+    "stem": "Claude drafts a letter to a long-standing client explaining their renewal options. The account manager notices that the letter misstates the client's notice period, and that the true terms come from a side agreement Claude was never given. How should the draft be classified?",
     "options": [
       {
         "id": "a",
-        "text": "Merge it, because clean code with comments is usually correct.",
-        "explanation": "Readable code can still be wrong."
+        "text": "Ready to use, since the client can raise any errors after they receive it.",
+        "explanation": "Sending known errors to a client shifts the cost of the mistake onto them and damages trust."
       },
       {
         "id": "b",
-        "text": "Ask Claude whether the code has bugs, and merge it if it says no.",
-        "explanation": "Self-assessment isn't testing."
+        "text": "Requiring revision: ask Claude to double-check the notice period carefully and correct its own draft.",
+        "explanation": "Claude has never seen the side agreement, so asking it again can't produce the right terms."
       },
       {
         "id": "c",
-        "text": "Merge it and fix any bugs that are reported later.",
-        "explanation": "Payroll errors affect people's pay and are costly to undo."
+        "text": "Requiring human correction: the account manager fixes the terms before it is sent.",
+        "explanation": "Correct. The fix depends on information and judgment only the account manager has."
       },
       {
         "id": "d",
-        "text": "Review it and run tests, including edge cases, before merging.",
-        "explanation": "Correct. Code is verified by review and by running it against tests."
+        "text": "Fine to send if a sentence is added saying the letter was drafted with AI help.",
+        "explanation": "Disclosure doesn't correct a factual error in a client commitment."
       }
     ],
     "correct": [
-      "d"
+      "c"
     ],
-    "explanation": "AI-generated code needs the same, or more, verification as any code: review, tests covering edge cases, and checks scaled to the stakes of the system.",
+    "explanation": "Some errors can be fixed by iterating with Claude. Others need a person with the missing information or expertise. When the correct content lives outside what Claude was given, classify the output as *requiring human correction* and fix it before use.",
     "references": [
+      "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "https://anthropic.skilljar.com/ai-fluency-framework-foundations"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "classification",
+      "human-correction"
+    ]
+  },
+  {
+    "id": "output-evaluation-027",
+    "chapter": "output-evaluation",
+    "skill": "fitness-for-purpose",
+    "type": "single",
+    "stem": "A brief asked Claude for three supplier options, each with a cost estimate and a risk, followed by a recommendation. The output is well formatted and gives three options with costs and risks, but it ends without recommending one. What is the best assessment?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It is fit for purpose, because the formatting and the detail are of high quality.",
+        "explanation": "Presentation quality doesn't make up for a missing required element."
+      },
+      {
+        "id": "b",
+        "text": "Not yet fit for purpose: a required element is missing, so ask for it and check it.",
+        "explanation": "Correct. Evaluating against the brief's requirements shows the gap straight away."
+      },
+      {
+        "id": "c",
+        "text": "It is not fit for purpose, so the whole output should be regenerated with a stronger model.",
+        "explanation": "Most of the output meets the brief. A targeted follow-up is more efficient than starting again."
+      },
+      {
+        "id": "d",
+        "text": "Fit for purpose, because the decision maker can easily compare the three options and choose one alone.",
+        "explanation": "The brief asked for a recommendation, so leaving it out changes what the reader receives."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Evaluate an output against its requirements before judging its style. A checklist drawn from the brief (three options, costs, risks, a recommendation) shows clearly what is complete and what is missing.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "requirements",
+      "completeness"
+    ]
+  },
+  {
+    "id": "output-evaluation-028",
+    "chapter": "output-evaluation",
+    "skill": "fitness-for-purpose",
+    "type": "single",
+    "stem": "A product manager asked Claude for a two-page competitor analysis to support a pricing decision. The output is accurate, but almost half of it covers each competitor's founding history and early funding rounds. What is the main problem?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Accuracy: company history is usually where models make the most mistakes.",
+        "explanation": "Nothing suggests the history is wrong. The problem is what it contributes."
+      },
+      {
+        "id": "b",
+        "text": "Relevance: much of the content doesn't help the pricing decision.",
+        "explanation": "Correct. Accurate content that doesn't serve the purpose lowers fitness for purpose."
+      },
+      {
+        "id": "c",
+        "text": "Format: a competitor analysis should always be presented as a table, not as prose.",
+        "explanation": "Format may help, but it isn't the main problem with this output."
+      },
+      {
+        "id": "d",
+        "text": "Length: two pages is too short for a competitor analysis to be useful.",
+        "explanation": "The length was specified. The space is being used on the wrong content."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Accuracy, completeness and relevance are separate tests. An output can be fully accurate and still not fit for purpose if much of it doesn't serve the decision or task it was written for.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "relevance"
+    ]
+  },
+  {
+    "id": "output-evaluation-029",
+    "chapter": "output-evaluation",
+    "skill": "fitness-for-purpose",
+    "type": "multi",
+    "stem": "A team lead is reviewing a Claude-drafted onboarding checklist for new project coordinators. Which **two** questions best test whether it is fit for purpose? (Select TWO.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Does it cover every requirement in the onboarding brief and the current process?",
+        "explanation": "Correct. Completeness against the requirements is a core test."
+      },
+      {
+        "id": "b",
+        "text": "Could a new coordinator follow it on their first day without needing extra help?",
+        "explanation": "Correct. Usability for the intended reader is what makes a checklist fit for purpose."
+      },
+      {
+        "id": "c",
+        "text": "Does Claude say, when asked, that the checklist is complete and accurate?",
+        "explanation": "Claude's self-assessment isn't independent evidence."
+      },
+      {
+        "id": "d",
+        "text": "Is it longer than the checklist the team used last year?",
+        "explanation": "Length says nothing about whether it works."
+      },
+      {
+        "id": "e",
+        "text": "Does it use confident, authoritative wording throughout?",
+        "explanation": "Confident wording can hide errors. It doesn't test fitness."
+      }
+    ],
+    "correct": [
+      "a",
+      "b"
+    ],
+    "explanation": "Fitness for purpose asks whether the output meets its requirements and works for its intended user. Self-assessment, length and confident tone are poor proxies for either.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://anthropic.skilljar.com/ai-fluency-framework-foundations"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "evaluation-criteria"
+    ]
+  },
+  {
+    "id": "output-evaluation-030",
+    "chapter": "output-evaluation",
+    "skill": "fitness-for-purpose",
+    "type": "single",
+    "stem": "Claude produced a quarterly sales summary from an uploaded spreadsheet. The opening paragraph says revenue grew 12% year on year, but the table further down shows 9%. What should the reviewer do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Use the table's figure, because numbers in tables are generally more reliable than numbers in prose.",
+        "explanation": "Either figure could be wrong. Choosing one without checking is guesswork."
+      },
+      {
+        "id": "b",
+        "text": "Treat it as not ready: check the figure against the spreadsheet and correct it.",
+        "explanation": "Correct. An internal inconsistency is a clear signal to verify against the source before using anything."
+      },
+      {
+        "id": "c",
+        "text": "Average the two figures and report 10.5% as a reasonable estimate.",
+        "explanation": "Averaging two possibly wrong numbers creates a third number that may also be wrong."
+      },
+      {
+        "id": "d",
+        "text": "Ask Claude which figure is correct and use whichever one it confirms.",
+        "explanation": "Claude's answer isn't independent confirmation. The spreadsheet is."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Inconsistencies within an output show that at least one claim is wrong. Evaluate the output against its source material, here the spreadsheet, and resolve the discrepancy before the output is used.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
       "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
     ],
     "difficulty": 1,
     "tags": [
-      "code-review",
-      "verification"
+      "consistency",
+      "source-check"
+    ]
+  },
+  {
+    "id": "output-evaluation-031",
+    "chapter": "output-evaluation",
+    "skill": "review-depth",
+    "type": "single",
+    "stem": "A consultant uses Claude for two outputs today: a summary of the team's internal brainstorming notes, and a proposal that will go to a client with pricing and delivery commitments. How should the review effort differ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Review both outputs with exactly the same depth, because any Claude output may contain errors.",
+        "explanation": "Equal depth wastes effort on low-stakes work or under-reviews high-stakes work."
+      },
+      {
+        "id": "b",
+        "text": "Review the internal summary lightly; verify the proposal's figures and commitments in full.",
+        "explanation": "Correct. Review depth should match the consequence of error and the audience."
+      },
+      {
+        "id": "c",
+        "text": "Review the brainstorm summary more carefully, because notes tend to be messier than proposals.",
+        "explanation": "Messiness doesn't drive risk. External commitments do."
+      },
+      {
+        "id": "d",
+        "text": "Skip reviewing the proposal if the pricing came from figures the consultant gave Claude.",
+        "explanation": "Claude can still transcribe, calculate or phrase commitments incorrectly."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Match review depth to the risk. Internal drafts with easily reversible consequences need lighter checks. External deliverables that create commitments, such as prices, dates and obligations, need independent verification before delivery.",
+    "references": [
+      "https://anthropic.skilljar.com/ai-fluency-framework-foundations",
+      "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "internal-vs-external",
+      "stakes"
+    ]
+  },
+  {
+    "id": "output-evaluation-032",
+    "chapter": "output-evaluation",
+    "skill": "review-depth",
+    "type": "single",
+    "stem": "An HR advisor asks Claude to summarise an employee grievance and suggest next steps. Claude's summary is accurate and recommends starting a disciplinary process against the manager named in the grievance. What should happen next?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Start the disciplinary process, since the summary has already been checked and found to be accurate.",
+        "explanation": "An accurate summary doesn't make a consequential decision about a person appropriate to delegate."
+      },
+      {
+        "id": "b",
+        "text": "Treat it as input only, and escalate the decision to those accountable under HR policy.",
+        "explanation": "Correct. Decisions with serious consequences for people need human judgment and the proper process."
+      },
+      {
+        "id": "c",
+        "text": "Ask Claude to reconsider its recommendation, using a more cautious and neutral tone.",
+        "explanation": "The issue is who makes the decision, not how Claude words its suggestion."
+      },
+      {
+        "id": "d",
+        "text": "Remove the recommendation and send the summary straight to the accused manager.",
+        "explanation": "Sharing a grievance with the person named in it bypasses process and confidentiality."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "When an AI-assisted output informs a decision with serious consequences for people, such as disciplinary action, the decision must be escalated to the accountable humans and handled through the proper process. Claude's suggestion is input, not a decision.",
+    "references": [
+      "https://anthropic.skilljar.com/ai-fluency-framework-foundations",
+      "https://www.anthropic.com/legal/aup"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "escalation",
+      "human-judgment"
+    ]
+  },
+  {
+    "id": "output-evaluation-033",
+    "chapter": "output-evaluation",
+    "skill": "review-depth",
+    "type": "multi",
+    "stem": "Before a Claude-drafted investor update is sent, which **two** elements most need independent verification? (Select TWO.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "The financial figures and the growth percentages.",
+        "explanation": "Correct. Errors in figures sent to investors are high-consequence and hard to retract."
+      },
+      {
+        "id": "b",
+        "text": "The statements about signed contracts and expected launch dates.",
+        "explanation": "Correct. Factual and forward-looking claims create commitments and must be accurate."
+      },
+      {
+        "id": "c",
+        "text": "Whether the section headings follow the house style.",
+        "explanation": "Worth a glance, but low consequence."
+      },
+      {
+        "id": "d",
+        "text": "The greeting and the closing sign-off.",
+        "explanation": "Routine wording needs little verification."
+      },
+      {
+        "id": "e",
+        "text": "Whether the update is written in British or American spelling.",
+        "explanation": "A style choice, not a risk that needs verifying."
+      }
+    ],
+    "correct": [
+      "a",
+      "b"
+    ],
+    "explanation": "Focus independent verification on the claims that carry consequences if wrong: figures, facts and commitments. Style and routine wording can be reviewed quickly.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "verification-scope"
+    ]
+  },
+  {
+    "id": "output-evaluation-034",
+    "chapter": "output-evaluation",
+    "skill": "review-depth",
+    "type": "single",
+    "stem": "A support agent uses Claude to draft replies to customer emails. One customer writes that they intend to take legal action and mention that they are in severe financial hardship. Claude produces a calm, well-written draft. What should the agent do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Send the draft, since it is polite and accurately addresses the customer's points.",
+        "explanation": "Polite isn't enough. Legal threats and hardship cases usually need specialist handling."
+      },
+      {
+        "id": "b",
+        "text": "Follow the escalation policy and route the case to the right specialist team.",
+        "explanation": "Correct. Situations involving legal risk or vulnerability should be escalated to a person with the right authority."
+      },
+      {
+        "id": "c",
+        "text": "Ask Claude to add a goodwill discount to the draft and then send it to the customer.",
+        "explanation": "Offering compensation in a legal dispute is a decision for someone with the authority to make it."
+      },
+      {
+        "id": "d",
+        "text": "Ask Claude to rewrite the draft more firmly so it discourages the customer from taking legal action.",
+        "explanation": "This escalates the risk and could harm a vulnerable customer."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Part of reviewing AI-assisted work is recognising when a case is beyond routine handling. Legal threats, vulnerability and other high-stakes signals call for escalation to the appropriate human specialist, however good the draft looks.",
+    "references": [
+      "https://anthropic.skilljar.com/ai-fluency-framework-foundations"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "escalation",
+      "vulnerability"
+    ]
+  },
+  {
+    "id": "output-evaluation-035",
+    "chapter": "output-evaluation",
+    "skill": "review-depth",
+    "type": "single",
+    "stem": "A department head asks whether staff need to review every Claude output with the same thoroughness. What is the best guidance?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes: review every output in full, because AI output can never be trusted without a check.",
+        "explanation": "Uniform, maximum review makes routine use impractical and leads to reviewer fatigue."
+      },
+      {
+        "id": "b",
+        "text": "No: scale the review to the consequence of an error, the audience and reversibility.",
+        "explanation": "Correct. A risk-based review puts effort where errors would matter most."
+      },
+      {
+        "id": "c",
+        "text": "No: review only external outputs, because internal work never carries any meaningful risk.",
+        "explanation": "Some internal work, such as payroll inputs or HR decisions, is high-stakes."
+      },
+      {
+        "id": "d",
+        "text": "No: spot-check a random 10% of all outputs whatever they are used for.",
+        "explanation": "Random sampling ignores stakes and can miss the outputs that matter most."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Review depth should be risk-based: consider the consequence of error, whether the output goes to an internal or external audience, and whether a mistake can be undone. This keeps oversight meaningful without making everyday use impractical.",
+    "references": [
+      "https://anthropic.skilljar.com/ai-fluency-framework-foundations"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "risk-based-review"
+    ]
+  },
+  {
+    "id": "output-evaluation-036",
+    "chapter": "output-evaluation",
+    "skill": "adaptation-format",
+    "type": "single",
+    "stem": "A finance assistant uploads a 400-row expense export and asks Claude for the total spend by cost centre for a budget reconciliation. Which way of producing the result is most appropriate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An inline answer in which Claude adds up all the figures in its reply, working through them row by row.",
+        "explanation": "Long manual arithmetic in a reply is error-prone when the result must be exact."
+      },
+      {
+        "id": "b",
+        "text": "Code-executed analysis that calculates the totals and returns a checkable table.",
+        "explanation": "Correct. Computation that must be exact should be done in code, with output that can be checked."
+      },
+      {
+        "id": "c",
+        "text": "A narrative summary describing which cost centres look highest and lowest.",
+        "explanation": "A reconciliation needs exact figures, not impressions."
+      },
+      {
+        "id": "d",
+        "text": "An artifact showing a chart of the spend, without the underlying numbers.",
+        "explanation": "A chart without exact totals doesn't support a reconciliation."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "When results must be exact, such as totals, reconciliations or calculations over many rows, use code-executed analysis so the computation is done reliably and the output can be checked.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "code-execution",
+      "exact-computation"
+    ]
+  },
+  {
+    "id": "output-evaluation-037",
+    "chapter": "output-evaluation",
+    "skill": "adaptation-format",
+    "type": "single",
+    "stem": "A project manager wants a one-page status view of their programme that colleagues can open, and that they will update with Claude every week. Which output format fits best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An inline chat reply that the project manager copies into an email to colleagues each week.",
+        "explanation": "Copying inline text works once, but it is awkward to maintain and share week after week."
+      },
+      {
+        "id": "b",
+        "text": "An artifact that colleagues can open and that can be updated in later chats.",
+        "explanation": "Correct. Artifacts suit substantial, standalone content that will be reused and revised."
+      },
+      {
+        "id": "c",
+        "text": "A JSON file, so the status data can be stored in a structured way.",
+        "explanation": "Structured data suits systems, not a page people read."
+      },
+      {
+        "id": "d",
+        "text": "A long narrative report covering every workstream in full detail.",
+        "explanation": "A one-page status view needs to be concise and scannable."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Artifacts suit standalone, substantial content that people will view, reuse or revise, such as documents, dashboards and small tools. Inline replies suit quick answers and short text.",
+    "references": [
+      "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "artifacts"
+    ]
+  },
+  {
+    "id": "output-evaluation-038",
+    "chapter": "output-evaluation",
+    "skill": "adaptation-format",
+    "type": "single",
+    "stem": "An operations coordinator asks Claude to extract supplier names, contract end dates and annual values from 30 contract summaries. The results will be pasted into the team's tracking spreadsheet. Which output request is best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A paragraph per supplier that describes the key terms of each contract.",
+        "explanation": "Prose has to be re-keyed by hand before it can go into a spreadsheet."
+      },
+      {
+        "id": "b",
+        "text": "A table with fixed columns for supplier, end date and annual value.",
+        "explanation": "Correct. Structured output that matches the destination's columns can be pasted straight in and checked."
+      },
+      {
+        "id": "c",
+        "text": "A bulleted list grouped by how urgent each renewal appears to be.",
+        "explanation": "Grouping and bullets don't map cleanly onto spreadsheet columns."
+      },
+      {
+        "id": "d",
+        "text": "A short summary of the most important contracts only.",
+        "explanation": "The tracker needs every contract, not a selection."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Choose the output format for where the result will go. Data headed for a spreadsheet or another system should come as a consistent table, or CSV, with fixed columns.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "structured-data",
+      "tables"
+    ]
+  },
+  {
+    "id": "output-evaluation-039",
+    "chapter": "output-evaluation",
+    "skill": "adaptation-format",
+    "type": "single",
+    "stem": "Claude produced an accurate, detailed analysis of warehouse delays for the operations team. The COO now needs it for a five-minute slot in an executive meeting. Which adaptation is most effective?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Send the full analysis unchanged so the COO has every detail available.",
+        "explanation": "Too much detail for the audience and the time slot."
+      },
+      {
+        "id": "b",
+        "text": "Lead with the conclusion and decision, give three key points, and move detail to an appendix.",
+        "explanation": "Correct. Executives need the decision and the impact up front, with supporting detail available if asked."
+      },
+      {
+        "id": "c",
+        "text": "Shorten every section of the analysis equally until the whole document fits on a single page.",
+        "explanation": "Cutting evenly keeps low-value detail and may drop the key message."
+      },
+      {
+        "id": "d",
+        "text": "Rewrite it in more formal language without changing its structure.",
+        "explanation": "Formality doesn't solve the structure and length problem."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Adapting an output for a new audience means restructuring, not just trimming. Lead with what this reader needs (here, the conclusion and the decision), then supporting points, with detail available separately.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "audience",
+      "executive-summary"
+    ]
+  },
+  {
+    "id": "output-evaluation-040",
+    "chapter": "output-evaluation",
+    "skill": "adaptation-format",
+    "type": "single",
+    "stem": "Every week, an analyst copies Claude's monthly-report text into a word processor and spends an hour fixing fonts, headings and the company template. The organisation provides an approved Skill that produces reports in the company template. What should the analyst do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Keep formatting by hand, because manual formatting gives the most control over the result.",
+        "explanation": "The approved Skill exists precisely to remove this repeated manual work."
+      },
+      {
+        "id": "b",
+        "text": "Use the approved Skill to produce the document, then review the content.",
+        "explanation": "Correct. A Skill applies the template consistently, and the analyst still checks the content."
+      },
+      {
+        "id": "c",
+        "text": "Ask Claude to describe the company template in detail at the start of every report request.",
+        "explanation": "Describing the template each time is slower and less consistent than the approved Skill."
+      },
+      {
+        "id": "d",
+        "text": "Stop using templates and share Claude's raw chat output as it is.",
+        "explanation": "This ignores the organisation's presentation standards."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Skills package instructions and resources so Claude can produce outputs, such as documents in a house template, consistently. Using an approved Skill for repeated formatting work saves time and keeps output uniform. The content still needs review.",
+    "references": [
+      "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "skills",
+      "documents"
     ]
   }
 ]

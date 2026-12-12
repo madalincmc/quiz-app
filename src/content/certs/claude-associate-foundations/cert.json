@@ -95,14 +95,17 @@
       "examWeight": 15,
       "skills": [
         {
+          "id": "prompt-construction",
           "title": "Prompt Construction",
           "description": "Structuring a prompt around the business objective, audience, constraints and source material: role, context, task, output format, and the context Claude does not have by default."
         },
         {
+          "id": "decomposition",
           "title": "Task Decomposition and Sequencing",
           "description": "Breaking deliverables that are too large for one request into staged prompts, follow-ups and Project workflows, with validation checkpoints between steps."
         },
         {
+          "id": "diagnosis",
           "title": "Prompt Diagnosis and Iteration",
           "description": "Tracing a weak output to a specification gap (missing context, ambiguous instruction, absent constraint, wrong strategy) and deciding whether to iterate, restart or change approach."
         }
@@ -116,18 +119,22 @@
       "examWeight": 20,
       "skills": [
         {
+          "id": "fitness-for-purpose",
           "title": "Output Evaluation and Fitness for Purpose",
           "description": "Judging an output against its requirements, sources or professional standards and classifying it as ready to use, needing revision, or needing human correction."
         },
         {
+          "id": "verification",
           "title": "Hallucination Detection and Verification",
           "description": "Spotting fabricated citations, confident invented specifics, inconsistencies and bias, and verifying through source checks and independent confirmation."
         },
         {
+          "id": "review-depth",
           "title": "Review Depth and Escalation",
           "description": "Matching review to the consequence of error and the intended use (internal draft versus external delivery), and deciding what must be verified, corrected or escalated."
         },
         {
+          "id": "adaptation-format",
           "title": "Output Adaptation and Format Selection",
           "description": "Adapting output for its audience and channel: inline responses, artifacts, structured data, code-executed results for exact computation, and Skill-produced documents."
         }
@@ -141,14 +148,17 @@
       "examWeight": 15,
       "skills": [
         {
+          "id": "capability-choice",
           "title": "Capability Selection",
           "description": "Choosing the right combination of chat, Projects, Artifacts, research, code-executed analysis, Skills, connectors and memory for a task."
         },
         {
+          "id": "model-effort",
           "title": "Model and Effort Selection",
           "description": "Matching model tier and effort level to a task's quality, speed and cost needs, including when the faster, lower-cost option is right."
         },
         {
+          "id": "context-memory",
           "title": "Context and Memory Management",
           "description": "Handling long or multi-session work: when to restart, summarize, persist to a Project or rely on memory, and keeping memory clean through review, edits, deletions and incognito chats."
         }
@@ -162,18 +172,22 @@
       "examWeight": 18,
       "skills": [
         {
+          "id": "end-to-end",
           "title": "End-to-End Deliverable Workflows",
           "description": "Using Claude across a research, analysis or planning deliverable: requirements, research with cited sources, data analysis through code execution, and synthesis into a plan."
         },
         {
+          "id": "delegation",
           "title": "Delegation and Workflow Redesign",
           "description": "Assigning each workflow step as AI-executed, human-retained or human-reviewed based on reversibility, stakes, need for judgment or empathy, and accountability; recognizing over-delegation."
         },
         {
+          "id": "repeatable",
           "title": "Repeatable Workflow Design",
           "description": "Turning a recurring task into a repeatable workflow with Projects, Skills, connectors and code-executed steps that stays consistent across runs and users and can be handed off."
         },
         {
+          "id": "communication",
           "title": "Capability Communication",
           "description": "Explaining to stakeholders new to AI what Claude can and cannot reliably do for a use case, the oversight retained, and realistic outcomes, without overstating or understating."
         }
@@ -187,18 +201,22 @@
       "examWeight": 15,
       "skills": [
         {
+          "id": "project-config",
           "title": "Project Configuration",
           "description": "Configuring a Project for a recurring use case with instructions, knowledge, Skills and scoped memory, choosing the right layer for each requirement and keeping work streams isolated."
         },
         {
+          "id": "connectors-knowledge",
           "title": "Connector and Knowledge Management",
           "description": "Connecting sources such as Google Drive and Gmail, weighing upload versus connector, curating uploads, and keeping knowledge current and free of noise."
         },
         {
+          "id": "persistent-instructions",
           "title": "Persistent-Instruction Design",
           "description": "Writing Project and other persistent instructions for consistent behavior, and dividing work between persistent instructions and per-request prompts."
         },
         {
+          "id": "degradation",
           "title": "Configuration Lifecycle and Degradation",
           "description": "Tracing a drop in output quality to the responsible layer (instructions, knowledge freshness, Skill versions or accumulated memory) and restoring performance."
         }
@@ -212,14 +230,17 @@
       "examWeight": 17,
       "skills": [
         {
+          "id": "appropriateness",
           "title": "Use-Case Appropriateness",
           "description": "Classifying a proposed use as appropriate, appropriate with safeguards, or inappropriate, considering task suitability, delegation limits, trust in third-party Skills and connectors, and the Anthropic Usage Policy."
         },
         {
+          "id": "data-protection",
           "title": "Data Protection in Practice",
           "description": "Handling sensitive, confidential or regulated information: classification, redaction and anonymization, upload judgment for code-executed analysis, and memory and incognito controls."
         },
         {
+          "id": "policy-diligence",
           "title": "Policy, Ethics, and Diligence",
           "description": "Checking usage against AI policy for compliance gaps, bias and transparency failures and Diligence lapses, telling a policy gap from a training gap, and choosing the corrective action."
         }

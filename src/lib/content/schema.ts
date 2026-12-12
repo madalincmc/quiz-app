@@ -8,7 +8,16 @@ export const ChapterSchema = z.object({
   /** Relative share of a mock exam. Weights are normalised, so they need not sum to 1. */
   examWeight: z.number().positive(),
   /** The skills the official exam guide lists for this domain. Shown on the overview page. */
-  skills: z.array(z.object({ title: z.string().min(1), description: z.string().min(1).optional() })).optional(),
+  skills: z
+    .array(
+      z.object({
+        /** Kebab-case. Questions refer to it in their `skill` field. */
+        id: z.string().regex(/^[a-z0-9-]+$/, "skill id must be kebab-case"),
+        title: z.string().min(1),
+        description: z.string().min(1).optional(),
+      }),
+    )
+    .optional(),
 });
 
 /** Facts about the real exam, from the provider's official guide. Shown on the overview page. */
@@ -39,6 +48,8 @@ export const QuestionSchema = z
     /** Stable id. Never reuse an id for a different question. */
     id: z.string().regex(/^[a-z0-9-]+$/, "question id must be kebab-case"),
     chapter: z.string(),
+    /** Optional: one of the chapter's skill ids. */
+    skill: z.string().regex(/^[a-z0-9-]+$/, "skill must be kebab-case").optional(),
     type: z.enum(["single", "multi"]),
     /** Markdown. */
     stem: z.string().min(1),
@@ -141,11 +152,19 @@ export function validateBank(chapters: unknown, questions: unknown[]): { chapter
   if (parsedChapters.data && chapterIds.size !== parsedChapters.data.length) {
     errors.push("chapters: duplicate chapter ids");
   }
+  const skillsByChapter = new Map((parsedChapters.data ?? []).map((c) => [c.id, c.skills?.map((s) => s.id)]));
+  for (const [chapter, skills] of skillsByChapter) {
+    if (skills && new Set(skills).size !== skills.length) errors.push(`chapters: ${chapter} has duplicate skill ids`);
+  }
   const seen = new Set<string>();
   for (const q of parsedQuestions) {
     if (seen.has(q.id)) errors.push(`${q.id}: duplicate question id`);
     seen.add(q.id);
     if (!chapterIds.has(q.chapter)) errors.push(`${q.id}: unknown chapter "${q.chapter}"`);
+    const skills = skillsByChapter.get(q.chapter);
+    if (q.skill && skills && !skills.includes(q.skill)) {
+      errors.push(`${q.id}: skill "${q.skill}" is not a skill of chapter "${q.chapter}" (valid: ${skills.join(", ")})`);
+    }
   }
 
   if (errors.length) {

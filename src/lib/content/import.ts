@@ -5,7 +5,8 @@ import { QuestionSchema, type Chapter, type Question } from "./schema";
  *
  * Columns (header names are case-insensitive; order does not matter):
  *   id           optional, stable id. Blank = generated from chapter + question text.
- *   chapter      chapter id from chapters.json (required)
+ *   chapter      chapter id from cert.json (required)
+ *   skill        optional: one of the chapter's skill ids from cert.json
  *   type         optional: single | multi. Blank = inferred from the number of correct answers.
  *   question     the question text, Markdown allowed (required)
  *   option_a … option_h   answer options; at least A and B, no gaps
@@ -22,6 +23,7 @@ export const LETTERS = ["a", "b", "c", "d", "e", "f", "g", "h"] as const;
 export const CSV_HEADER = [
   "id",
   "chapter",
+  "skill",
   "type",
   "question",
   ...LETTERS.slice(0, 6).map((l) => `option_${l}`),
@@ -75,7 +77,7 @@ export function shortHash(text: string): string {
 
 export function rowsToQuestions(
   rows: string[][],
-  chapters: Pick<Chapter, "id">[],
+  chapters: Pick<Chapter, "id" | "skills">[],
 ): { questions: Question[]; issues: ImportIssue[] } {
   const issues: ImportIssue[] = [];
   const questions: Question[] = [];
@@ -131,6 +133,12 @@ export function rowsToQuestions(
       problems.push(`unknown chapter "${chapter}" (valid: ${[...chapterIds].join(", ")})`);
     }
 
+    const skill = get("skill");
+    const chapterSkills = chapters.find((c) => c.id === chapter)?.skills?.map((s) => s.id);
+    if (skill && chapterIds.has(chapter) && chapterSkills && !chapterSkills.includes(skill)) {
+      problems.push(`skill "${skill}" is not a skill of chapter "${chapter}" (valid: ${chapterSkills.join(", ")})`);
+    }
+
     const difficultyCell = get("difficulty");
     let difficulty: number | undefined;
     if (difficultyCell) {
@@ -155,6 +163,7 @@ export function rowsToQuestions(
     const candidate = {
       id,
       chapter,
+      ...(skill ? { skill } : {}),
       type,
       stem,
       options,
@@ -198,6 +207,7 @@ export function questionsToRows(questions: Question[]): string[][] {
   const header = [
     "id",
     "chapter",
+    "skill",
     "type",
     "question",
     ...letters.map((l) => `option_${l}`),
@@ -214,6 +224,7 @@ export function questionsToRows(questions: Question[]): string[][] {
     return [
       q.id,
       q.chapter,
+      q.skill ?? "",
       q.type,
       q.stem,
       ...letters.map((_, i) => q.options[i]?.text ?? ""),

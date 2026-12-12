@@ -88,6 +88,7 @@ npm test                                    # then commit and push; Vercel redep
 |---|---|---|
 | `id` | no | Leave blank to generate one from the chapter + question text. Once a question is live, keep its id: saved history refers to it. Generated ids change if you edit the question text. Ids only need to be unique within one certification. |
 | `chapter` | yes | A chapter id from that certification's `cert.json`. |
+| `skill` | no | One of that chapter's skill ids from `cert.json` (for example `diagnosis`). `questions:check` lists how many questions each skill has and flags skills with fewer than 6. |
 | `type` | no | `single` or `multi`. Blank = worked out from `correct`. |
 | `question` | yes | Markdown allowed (`**bold**`, `` `code` ``, lists, line breaks). |
 | `option_a` … `option_f` | A and B | Fill them in order without gaps. Up to `option_h` is accepted. |

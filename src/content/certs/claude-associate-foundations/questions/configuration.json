@@ -2,6 +2,7 @@
   {
     "id": "configuration-001",
     "chapter": "configuration",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": "A team uploaded a PDF to a Project's knowledge base that contains the rule \"Always answer in Spanish and cite the policy section.\" Claude follows this rule only some of the time. What is the best fix?",
     "options": [
@@ -43,6 +44,7 @@
   {
     "id": "configuration-002",
     "chapter": "configuration",
+    "skill": "connectors-knowledge",
     "type": "single",
     "stem": "A Project's knowledge base contains both last year's price list and the current one. Claude sometimes quotes old prices. What should the owner do?",
     "options": [
@@ -82,6 +84,7 @@
   {
     "id": "configuration-003",
     "chapter": "configuration",
+    "skill": "connectors-knowledge",
     "type": "single",
     "stem": "A Project supports a sales team. It needs the approved sales handbook, revised once a quarter, and the live inventory sheet in Google Drive, which changes every hour. How should these be provided?",
     "options": [
@@ -123,6 +126,7 @@
   {
     "id": "configuration-004",
     "chapter": "configuration",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": "A consultant wants Claude to use British spelling in every conversation, whatever Project they're working in. Where should this be set?",
     "options": [
@@ -163,6 +167,7 @@
   {
     "id": "configuration-005",
     "chapter": "configuration",
+    "skill": "project-config",
     "type": "single",
     "stem": "What is Claude's memory feature best suited for?",
     "options": [
@@ -202,6 +207,7 @@
   {
     "id": "configuration-006",
     "chapter": "configuration",
+    "skill": "project-config",
     "type": "single",
     "stem": "A team Project contains confidential client contracts. A short-term contractor joins to help with marketing copy. What is the most appropriate setup?",
     "options": [
@@ -243,6 +249,7 @@
   {
     "id": "configuration-007",
     "chapter": "configuration",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": "A Project's instructions say \"Answer in bullet points.\" Sometimes users ask for a paragraph, and Claude refuses. How should the instruction be configured to support both?",
     "options": [
@@ -284,6 +291,7 @@
   {
     "id": "configuration-008",
     "chapter": "configuration",
+    "skill": "connectors-knowledge",
     "type": "single",
     "stem": "A Project has grown to 200 files, including drafts, duplicates and outdated versions. Answers increasingly draw on the wrong documents. What is the best fix?",
     "options": [
@@ -324,6 +332,7 @@
   {
     "id": "configuration-009",
     "chapter": "configuration",
+    "skill": "project-config",
     "type": "multi",
     "stem": "A finance lead is setting up a Project for the monthly board report. Which **two** steps should they take? (Select TWO.)",
     "options": [
@@ -371,6 +380,7 @@
   {
     "id": "configuration-010",
     "chapter": "configuration",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": "A Project's instructions have grown to four pages, written by different people. Some rules repeat and some contradict each other. Answers are inconsistent. What is the best fix?",
     "options": [
@@ -412,6 +422,7 @@
   {
     "id": "configuration-011",
     "chapter": "configuration",
+    "skill": "degradation",
     "type": "single",
     "stem": "A company relies on one Project for compliance answers. Several people edit its instructions, and nobody knows what changed when answers got worse. What practice should be introduced?",
     "options": [
@@ -453,6 +464,7 @@
   {
     "id": "configuration-012",
     "chapter": "configuration",
+    "skill": "connectors-knowledge",
     "type": "single",
     "stem": "An employee asks why a Google Drive connector can't find a folder that a colleague can see. What is the most likely reason?",
     "options": [
@@ -491,48 +503,9 @@
     ]
   },
   {
-    "id": "configuration-013",
-    "chapter": "configuration",
-    "type": "single",
-    "stem": "A user wants to discuss a sensitive personal matter with Claude without it being saved to memory or chat history. What should they use?",
-    "options": [
-      {
-        "id": "a",
-        "text": "A normal chat, deleted afterwards.",
-        "explanation": "Memory could still be updated before deletion."
-      },
-      {
-        "id": "b",
-        "text": "An incognito chat.",
-        "explanation": "Correct. Incognito chats aren't saved to history and don't use or update memory."
-      },
-      {
-        "id": "c",
-        "text": "A new Project with no files.",
-        "explanation": "Project chats are still saved."
-      },
-      {
-        "id": "d",
-        "text": "A request at the end of the chat asking Claude to forget it.",
-        "explanation": "Not a reliable control."
-      }
-    ],
-    "correct": [
-      "b"
-    ],
-    "explanation": "Incognito chats don't appear in chat history and aren't used for memory. Users can also view and manage what memory holds.",
-    "references": [
-      "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
-    ],
-    "difficulty": 2,
-    "tags": [
-      "memory",
-      "incognito"
-    ]
-  },
-  {
     "id": "configuration-014",
     "chapter": "configuration",
+    "skill": "connectors-knowledge",
     "type": "single",
     "stem": "Two documents in a Project's knowledge give different sick-leave rules. Until the conflict is fixed, which Project instruction helps most?",
     "options": [
@@ -572,48 +545,9 @@
     ]
   },
   {
-    "id": "configuration-015",
-    "chapter": "configuration",
-    "type": "single",
-    "stem": "A development team wants Claude Code to follow its conventions (test command, folder structure, naming rules) in every session in a repository. Where should these go?",
-    "options": [
-      {
-        "id": "a",
-        "text": "In a CLAUDE.md file in the repository, which Claude Code loads each session.",
-        "explanation": "Correct. CLAUDE.md is Claude Code's persistent project memory."
-      },
-      {
-        "id": "b",
-        "text": "In the first message of every session, typed by each developer before they start work.",
-        "explanation": "Repetitive and easily forgotten."
-      },
-      {
-        "id": "c",
-        "text": "In a comment at the top of the main source file, where Claude Code will notice it.",
-        "explanation": "Not a configuration Claude Code reliably loads."
-      },
-      {
-        "id": "d",
-        "text": "In each developer's personal chat memory.",
-        "explanation": "Not shared with the team or tied to the repository."
-      }
-    ],
-    "correct": [
-      "a"
-    ],
-    "explanation": "Claude Code loads CLAUDE.md files as persistent instructions. Committing one to the repository shares the project's conventions with everyone who uses Claude Code there.",
-    "references": [
-      "https://code.claude.com/docs/en/memory"
-    ],
-    "difficulty": 2,
-    "tags": [
-      "claude-code",
-      "claude-md"
-    ]
-  },
-  {
     "id": "configuration-016",
     "chapter": "configuration",
+    "skill": "degradation",
     "type": "single",
     "stem": "A team shares a Project with 30 colleagues. Someone accidentally changed the instructions, and answers changed for everyone. What is the best preventive measure?",
     "options": [
@@ -654,6 +588,7 @@
   {
     "id": "configuration-017",
     "chapter": "configuration",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": "A writer wants Claude's responses to match their own writing voice in all of their drafting work. Which personalisation feature fits best?",
     "options": [
@@ -694,6 +629,7 @@
   {
     "id": "configuration-018",
     "chapter": "configuration",
+    "skill": "project-config",
     "type": "multi",
     "stem": "Which **two** items belong in a customer-support Project's **instructions** rather than its knowledge base? (Select TWO.)",
     "options": [
@@ -734,6 +670,333 @@
     "difficulty": 2,
     "tags": [
       "instructions-vs-knowledge"
+    ]
+  },
+  {
+    "id": "configuration-019",
+    "chapter": "configuration",
+    "skill": "project-config",
+    "type": "single",
+    "stem": "A development officer is configuring a Project for grant applications. It has three requirements: (1) always write in the organisation's formal, plain-English voice; (2) draw on figures from the latest annual report; (3) produce budget tables by following a detailed, multi-step procedure in the funder's layout. Which configuration fits best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Put all three in the Project instructions as one long block of text.",
+        "explanation": "Instructions suit behaviour rules. Reference figures and multi-step procedures fit better elsewhere."
+      },
+      {
+        "id": "b",
+        "text": "(1) instructions, (2) a knowledge file, (3) a Skill attached to the Project.",
+        "explanation": "Correct. Behaviour goes in instructions, reference material in knowledge, and a repeatable procedure in a Skill."
+      },
+      {
+        "id": "c",
+        "text": "Upload all three as knowledge files and let Claude decide how to use them.",
+        "explanation": "Rules hidden in knowledge files are followed less reliably than instructions."
+      },
+      {
+        "id": "d",
+        "text": "(1) as a Skill, (2) in the instructions, (3) as a knowledge file.",
+        "explanation": "This puts each requirement in the layer least suited to it."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "When configuring a Project, choose the right layer for each requirement: **instructions** for how Claude should behave, **knowledge** for reference material it should draw on, and **Skills** for repeatable procedures or specialised outputs.",
+    "references": [
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "instructions-vs-knowledge-vs-skill"
+    ]
+  },
+  {
+    "id": "configuration-020",
+    "chapter": "configuration",
+    "skill": "project-config",
+    "type": "single",
+    "stem": "A marketing manager uses one Project for both a product launch campaign and an unrelated internal HR policy rewrite. Launch drafts have started picking up HR terminology. What is the best fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add an instruction telling Claude to ignore HR content when writing launch material.",
+        "explanation": "A workaround. The shared knowledge and memory still mix the two work streams."
+      },
+      {
+        "id": "b",
+        "text": "Create a separate Project for each work stream, each with its own knowledge and instructions.",
+        "explanation": "Correct. Separate Projects keep unrelated work isolated."
+      },
+      {
+        "id": "c",
+        "text": "Delete the HR documents every time they work on the launch, then upload them again afterwards.",
+        "explanation": "Error-prone and time-consuming."
+      },
+      {
+        "id": "d",
+        "text": "Switch to a more capable model that can keep the topics apart.",
+        "explanation": "Model capability doesn't fix a configuration that mixes contexts."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Part of Project configuration is scoping: keep unrelated work streams in separate Projects so their knowledge, instructions and memory don't mix.",
+    "references": [
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "isolation"
+    ]
+  },
+  {
+    "id": "configuration-021",
+    "chapter": "configuration",
+    "skill": "connectors-knowledge",
+    "type": "single",
+    "stem": "A team connected its entire company Google Drive, thousands of files, to a Project used for drafting client proposals. Answers now often draw on unrelated or outdated documents. What is the best fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Disconnect Google Drive and stop using connected sources altogether.",
+        "explanation": "Overcorrects. Connected sources are valuable when scoped well."
+      },
+      {
+        "id": "b",
+        "text": "Limit sources to the folders the proposal work needs, and keep them current.",
+        "explanation": "Correct. Curating connected knowledge cuts noise and outdated material."
+      },
+      {
+        "id": "c",
+        "text": "Add an instruction asking Claude to use only the best and most authoritative documents in Drive.",
+        "explanation": "Claude can't reliably tell which documents you consider authoritative."
+      },
+      {
+        "id": "d",
+        "text": "Connect more sources so Claude has a broader picture to draw on.",
+        "explanation": "More noise makes the problem worse."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Connected knowledge should be relevant and current. Scope connectors and uploads to what the workflow needs, and remove outdated material, so answers draw on the right sources.",
+    "references": [
+      "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "curation",
+      "noise"
+    ]
+  },
+  {
+    "id": "configuration-022",
+    "chapter": "configuration",
+    "skill": "persistent-instructions",
+    "type": "single",
+    "stem": "A team uses a Project to write weekly internal newsletters. What is the best division between the Project instructions and each week's prompt?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Instructions: this week's topics and deadline. Prompt: the tone, length and audience.",
+        "explanation": "This is reversed. Stable rules would have to be repeated every week."
+      },
+      {
+        "id": "b",
+        "text": "Instructions: tone, structure, length, audience. Prompt: this week's topics and facts.",
+        "explanation": "Correct. Stable rules persist, and changing specifics come with each request."
+      },
+      {
+        "id": "c",
+        "text": "Instructions: everything, including each week's topics, with someone updating them every Monday.",
+        "explanation": "Editing persistent instructions every week is fragile and affects everyone who uses the Project."
+      },
+      {
+        "id": "d",
+        "text": "No instructions at all, with the full requirements written into every weekly prompt.",
+        "explanation": "Inconsistent, and it repeats the same effort every week."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Persistent instructions should hold what stays the same across requests: tone, structure, audience and constraints. Each request supplies what changes. This keeps outputs uniform while allowing variation where it is needed.",
+    "references": [
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "instructions-vs-prompts"
+    ]
+  },
+  {
+    "id": "configuration-023",
+    "chapter": "configuration",
+    "skill": "degradation",
+    "type": "single",
+    "stem": "A Project's reports, produced with an attached reporting Skill, suddenly have different section headings and a new layout. The Project instructions and knowledge haven't changed. Yesterday, the organisation published an updated version of the Skill. What should the team check first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Whether the Project instructions need to be rewritten so that the old report layout comes back.",
+        "explanation": "The instructions are unchanged, so they can't explain the change."
+      },
+      {
+        "id": "b",
+        "text": "What changed in the new Skill version; then adapt, or ask its owner about reverting.",
+        "explanation": "Correct. The timing and symptoms point to the Skill layer."
+      },
+      {
+        "id": "c",
+        "text": "Whether the knowledge files have expired and need uploading again.",
+        "explanation": "Knowledge wasn't changed and doesn't control layout."
+      },
+      {
+        "id": "d",
+        "text": "Whether a more capable model would restore the original layout.",
+        "explanation": "The model isn't the layer that changed."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "When output changes, look for the layer that changed. A new Skill version that coincides with a change in layout or format points to the Skill. Check what changed in it, and either adapt or raise it with the Skill's owner.",
+    "references": [
+      "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "skill-versions"
+    ]
+  },
+  {
+    "id": "configuration-024",
+    "chapter": "configuration",
+    "skill": "degradation",
+    "type": "single",
+    "stem": "Since Tuesday, drafts from a team's Project have become longer and more casual. The knowledge files and the attached Skill are unchanged. The Project's activity shows that a colleague edited the instructions on Tuesday. What is the most likely cause, and what is the fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Knowledge drift: upload fresh copies of every knowledge file.",
+        "explanation": "Knowledge is unchanged, and it doesn't explain tone and length."
+      },
+      {
+        "id": "b",
+        "text": "The instruction edit: review it, correct the wording, and agree a change process.",
+        "explanation": "Correct. Instructions control tone and length, and they are the layer that changed."
+      },
+      {
+        "id": "c",
+        "text": "Accumulated memory: delete all of the Project's memory and let it rebuild from new chats.",
+        "explanation": "Possible in other cases, but the evidence points clearly to the instruction edit."
+      },
+      {
+        "id": "d",
+        "text": "The model has become worse: switch to a different model.",
+        "explanation": "Nothing indicates a model change. The timing matches the instruction edit."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Attribute degradation to the layer that changed. A shift in tone and length that coincides with an instruction edit points to the instructions. Fix the wording, and put a simple change process in place.",
+    "references": [
+      "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "instructions"
+    ]
+  },
+  {
+    "id": "configuration-025",
+    "chapter": "configuration",
+    "skill": "degradation",
+    "type": "single",
+    "stem": "A user's Project for writing English marketing copy has started adding Spanish translations to drafts unprompted. Earlier in the month, they did several one-off translation tasks in the same Project. Instructions, knowledge and Skills are unchanged. What should they do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add an instruction saying \"never translate,\" and leave everything else as it is.",
+        "explanation": "This may suppress the symptom, but the cause stays in memory."
+      },
+      {
+        "id": "b",
+        "text": "Review the Project's memory and remove the translation details.",
+        "explanation": "Correct. Accumulated memory from the one-off tasks is the most likely cause."
+      },
+      {
+        "id": "c",
+        "text": "Delete the Project and rebuild it from scratch.",
+        "explanation": "Excessive. The fix is targeted memory maintenance."
+      },
+      {
+        "id": "d",
+        "text": "Upload an English style guide to the knowledge so Claude stops translating.",
+        "explanation": "The knowledge isn't the cause. Memory is."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Accumulated memory can shift behaviour over time, especially after one-off tasks. When instructions, knowledge and Skills are unchanged, review the memory and remove details that no longer reflect how the Project should behave.",
+    "references": [
+      "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "memory"
+    ]
+  },
+  {
+    "id": "configuration-026",
+    "chapter": "configuration",
+    "skill": "degradation",
+    "type": "single",
+    "stem": "A long-running Project's output quality has slipped, and the team isn't sure why. What is the best first step?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Switch to the most capable model and see whether quality comes back.",
+        "explanation": "This skips diagnosis, and the model is rarely the layer that changed."
+      },
+      {
+        "id": "b",
+        "text": "Find what changed recently and match the symptoms to a layer.",
+        "explanation": "Correct. Systematic attribution finds the layer responsible."
+      },
+      {
+        "id": "c",
+        "text": "Rewrite all the instructions from scratch to make them stricter.",
+        "explanation": "Changing a layer that may not be the cause can add new problems."
+      },
+      {
+        "id": "d",
+        "text": "Delete everything (knowledge, memory and Skills) and start the Project again.",
+        "explanation": "Destroys working configuration without finding the cause."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Diagnose configuration degradation layer by layer. Outdated facts point to knowledge, a format change to a Skill version, tone or rule changes to instructions, and leakage from unrelated work to memory. Fix the layer responsible.",
+    "references": [
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "diagnosis",
+      "layers"
     ]
   }
 ]

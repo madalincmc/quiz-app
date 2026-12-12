@@ -130,3 +130,29 @@ describe("rowsToQuestions", () => {
     expect(again.questions).toEqual(questions);
   });
 });
+
+describe("skill column", () => {
+  const withSkills = [{ id: "prompting", skills: [{ id: "diagnosis", title: "Diagnosis" }] }, { id: "governance" }];
+  const header = ["Chapter", "Skill", "Question", "Option A", "Option B", "Correct", "Explanation"];
+
+  it("keeps a skill that belongs to the chapter and round-trips it", () => {
+    const { questions, issues } = rowsToQuestions([header, ["prompting", "diagnosis", "Why?", "x", "y", "A", "Because."]], withSkills);
+    expect(issues).toEqual([]);
+    expect(questions[0].skill).toBe("diagnosis");
+    const again = rowsToQuestions(questionsToRows(questions), withSkills);
+    expect(again.questions[0].skill).toBe("diagnosis");
+  });
+
+  it("rejects a skill from another chapter or an unknown skill", () => {
+    const { issues } = rowsToQuestions([header, ["prompting", "made-up", "Why?", "x", "y", "A", "Because."]], withSkills);
+    expect(issues[0].message).toMatch(/skill "made-up" is not a skill of chapter "prompting"/);
+  });
+
+  it("allows any skill when the chapter defines none, and no skill at all", () => {
+    const { issues } = rowsToQuestions(
+      [header, ["governance", "", "Why?", "x", "y", "A", "Because."], ["prompting", "", "Why?", "x", "y", "B", "Because."]],
+      withSkills,
+    );
+    expect(issues).toEqual([]);
+  });
+});

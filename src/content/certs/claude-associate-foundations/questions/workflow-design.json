@@ -2,6 +2,7 @@
   {
     "id": "workflow-design-001",
     "chapter": "workflow-design",
+    "skill": "delegation",
     "type": "single",
     "stem": "A clinic's front desk has three tasks: (1) sorting incoming faxes by document type, (2) drafting replies to routine scheduling emails, and (3) talking with a patient about difficult test results. Which mapping of how Claude is involved is most appropriate?",
     "options": [
@@ -42,6 +43,7 @@
   {
     "id": "workflow-design-002",
     "chapter": "workflow-design",
+    "skill": "delegation",
     "type": "single",
     "stem": "A grants office handles 300 applications per round: intake, an eligibility check against published criteria, reviewer scoring, then an award decision by a committee. Staff spend most of their time on eligibility checks. Where should Claude be introduced first?",
     "options": [
@@ -83,6 +85,7 @@
   {
     "id": "workflow-design-003",
     "chapter": "workflow-design",
+    "skill": "delegation",
     "type": "single",
     "stem": "Claude is set up to prepare purchase orders by reading requests, checking stock and drafting the order. Where should the main human approval step go?",
     "options": [
@@ -122,48 +125,9 @@
     ]
   },
   {
-    "id": "workflow-design-004",
-    "chapter": "workflow-design",
-    "type": "single",
-    "stem": "A sales manager wants to automate a weekly summary of one internal email thread. A colleague proposes a multi-agent system with a planner, a researcher and a writer. What is the best advice?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Build the multi-agent system, because more agents produce more thorough summaries.",
-        "explanation": "More agents add cost, latency and failure points without a demonstrated need."
-      },
-      {
-        "id": "b",
-        "text": "Avoid using Claude for this, because the summary is too simple to justify AI at all.",
-        "explanation": "A simple task can still be a good fit for a single, simple call."
-      },
-      {
-        "id": "c",
-        "text": "Have Claude choose the architecture on its own at run time for each weekly summary.",
-        "explanation": "This adds unpredictability to a task with a known, fixed shape."
-      },
-      {
-        "id": "d",
-        "text": "Start with one well-written prompt, and add complexity only if evaluations show a need.",
-        "explanation": "Correct. Start simple, measure, and add complexity only when it pays off."
-      }
-    ],
-    "correct": [
-      "d"
-    ],
-    "explanation": "Anthropic's guidance on building agents recommends finding the simplest solution that works, often a single well-prompted call, and adding workflows or agents only when they clearly improve results.",
-    "references": [
-      "https://www.anthropic.com/engineering/building-effective-agents"
-    ],
-    "difficulty": 2,
-    "tags": [
-      "simplicity",
-      "agents"
-    ]
-  },
-  {
     "id": "workflow-design-005",
     "chapter": "workflow-design",
+    "skill": "repeatable",
     "type": "single",
     "stem": "Which situation is the best fit for a Claude **Skill**, rather than Project instructions or an ordinary prompt?",
     "options": [
@@ -203,6 +167,7 @@
   {
     "id": "workflow-design-006",
     "chapter": "workflow-design",
+    "skill": "repeatable",
     "type": "single",
     "stem": "An operations lead is enabling connectors so that Claude can draft weekly reports from the team's email and shared drive. Which practice is most appropriate?",
     "options": [
@@ -242,89 +207,9 @@
     ]
   },
   {
-    "id": "workflow-design-007",
-    "chapter": "workflow-design",
-    "type": "single",
-    "stem": "Which set of subtasks can be run in parallel rather than as a chain?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Drafting a press release, then reviewing that same draft against a checklist",
-        "explanation": "The review needs the finished draft; it must come after."
-      },
-      {
-        "id": "b",
-        "text": "Extracting figures from a report, then analysing the trends in those figures",
-        "explanation": "The analysis depends on the extracted figures."
-      },
-      {
-        "id": "c",
-        "text": "Writing an outline, then writing each section from that outline",
-        "explanation": "The sections depend on the outline."
-      },
-      {
-        "id": "d",
-        "text": "Translating an approved announcement into four languages",
-        "explanation": "Correct. The translations are independent of each other and can run at the same time."
-      }
-    ],
-    "correct": [
-      "d"
-    ],
-    "explanation": "Parallelisation suits independent subtasks that don't need each other's output. Chaining suits steps where each depends on the previous result. Choosing correctly reduces latency without sacrificing quality.",
-    "references": [
-      "https://www.anthropic.com/engineering/building-effective-agents"
-    ],
-    "difficulty": 2,
-    "tags": [
-      "parallelization",
-      "chaining"
-    ]
-  },
-  {
-    "id": "workflow-design-008",
-    "chapter": "workflow-design",
-    "type": "single",
-    "stem": "A communications team wants higher-quality press releases from Claude without adding much staff time. Which workflow is most effective?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Generate twenty versions and publish the longest one, since it is likely to be the most complete.",
-        "explanation": "Length isn't quality, and nothing checks the facts."
-      },
-      {
-        "id": "b",
-        "text": "Generate one draft and publish it right away, because Claude's drafts are usually good enough.",
-        "explanation": "This skips verification and approval for public content."
-      },
-      {
-        "id": "c",
-        "text": "Draft, have Claude check it against a checklist, revise, then send it for human approval.",
-        "explanation": "Correct. An evaluate-and-revise loop against explicit criteria, followed by human sign-off."
-      },
-      {
-        "id": "d",
-        "text": "Ask Claude to make the release \"perfect\" and keep asking until the wording looks right.",
-        "explanation": "\"Perfect\" isn't a criterion, so the iterations have no target."
-      }
-    ],
-    "correct": [
-      "c"
-    ],
-    "explanation": "In an evaluator-optimiser loop, one step drafts and another evaluates against clear criteria, and the draft is refined from that feedback. It works well when good output can be defined. Public content still needs human approval.",
-    "references": [
-      "https://www.anthropic.com/engineering/building-effective-agents",
-      "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
-    ],
-    "difficulty": 2,
-    "tags": [
-      "evaluator-optimizer",
-      "workflow"
-    ]
-  },
-  {
     "id": "workflow-design-009",
     "chapter": "workflow-design",
+    "skill": "delegation",
     "type": "single",
     "stem": "A team added Claude to its invoice-dispute triage three months ago. How should it judge whether the change actually helped?",
     "options": [
@@ -363,47 +248,9 @@
     ]
   },
   {
-    "id": "workflow-design-010",
-    "chapter": "workflow-design",
-    "type": "single",
-    "stem": "In Anthropic's AI Fluency Framework, which competency is about clearly communicating goals, context, constraints and the desired output to the AI?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Delegation",
-        "explanation": "Delegation is deciding which work goes to the AI and which stays with people."
-      },
-      {
-        "id": "b",
-        "text": "Discernment",
-        "explanation": "Discernment is evaluating the AI's output and process critically."
-      },
-      {
-        "id": "c",
-        "text": "Description",
-        "explanation": "Correct. Description covers communicating the task, the desired product and the process clearly."
-      },
-      {
-        "id": "d",
-        "text": "Diligence",
-        "explanation": "Diligence is about responsible, transparent and accountable use of AI."
-      }
-    ],
-    "correct": [
-      "c"
-    ],
-    "explanation": "The framework names four competencies: Delegation (deciding what to give the AI), Description (communicating clearly), Discernment (evaluating outputs) and Diligence (responsibility and transparency).",
-    "references": [
-      "https://anthropic.skilljar.com/ai-fluency-framework-foundations"
-    ],
-    "difficulty": 1,
-    "tags": [
-      "ai-fluency"
-    ]
-  },
-  {
     "id": "workflow-design-011",
     "chapter": "workflow-design",
+    "skill": "delegation",
     "type": "multi",
     "stem": "When does **redesigning** a workflow around Claude make more sense than simply adding Claude to the existing steps? (Select TWO.)",
     "options": [
@@ -449,254 +296,9 @@
     ]
   },
   {
-    "id": "workflow-design-012",
-    "chapter": "workflow-design",
-    "type": "single",
-    "stem": "A help desk receives billing questions, technical problems and refund requests. Each type needs different instructions and knowledge. Which workflow pattern fits best?",
-    "options": [
-      {
-        "id": "a",
-        "text": "One very long prompt that covers all three types of request, so that nothing is ever left out.",
-        "explanation": "Instructions for one type can interfere with the others."
-      },
-      {
-        "id": "b",
-        "text": "Routing: classify each request, then use a specialised prompt.",
-        "explanation": "Correct. Each type gets focused handling."
-      },
-      {
-        "id": "c",
-        "text": "Run all three prompts on every request and send the longest answer.",
-        "explanation": "Wasteful, and length isn't quality."
-      },
-      {
-        "id": "d",
-        "text": "Handle every request by hand until the volume drops.",
-        "explanation": "Gives up on a well-suited automation pattern."
-      }
-    ],
-    "correct": [
-      "b"
-    ],
-    "explanation": "Routing classifies an input and directs it to a specialised follow-up step. It works well when there are distinct categories that are better handled separately.",
-    "references": [
-      "https://www.anthropic.com/engineering/building-effective-agents"
-    ],
-    "difficulty": 2,
-    "tags": [
-      "routing"
-    ]
-  },
-  {
-    "id": "workflow-design-013",
-    "chapter": "workflow-design",
-    "type": "single",
-    "stem": "A due-diligence task requires investigating a company across an unknown number of sources. Which sources are needed only becomes clear as the work progresses. Which pattern fits best?",
-    "options": [
-      {
-        "id": "a",
-        "text": "A fixed chain of five steps defined in advance.",
-        "explanation": "Can't adapt when the needed subtasks aren't known ahead of time."
-      },
-      {
-        "id": "b",
-        "text": "A single detailed prompt that asks for the complete investigation, across all sources, at once.",
-        "explanation": "Too much for one pass, with no way to adapt."
-      },
-      {
-        "id": "c",
-        "text": "Parallel calls to a fixed list of three predefined sources, merged into one report at the end.",
-        "explanation": "A fixed list may miss what the investigation turns up."
-      },
-      {
-        "id": "d",
-        "text": "Orchestrator-workers: a lead model splits the task as it goes and combines the workers' results.",
-        "explanation": "Correct. Built for tasks whose subtasks can't be predicted in advance."
-      }
-    ],
-    "correct": [
-      "d"
-    ],
-    "explanation": "In the orchestrator-workers pattern, a central model dynamically breaks down a task, delegates subtasks and synthesises the results. It fits when the required subtasks depend on what is discovered.",
-    "references": [
-      "https://www.anthropic.com/engineering/building-effective-agents"
-    ],
-    "difficulty": 3,
-    "tags": [
-      "orchestrator-workers"
-    ]
-  },
-  {
-    "id": "workflow-design-014",
-    "chapter": "workflow-design",
-    "type": "single",
-    "stem": "When is an autonomous agent a better fit than a predefined workflow?",
-    "options": [
-      {
-        "id": "a",
-        "text": "When the task is open-ended, the steps can't be predicted, and its actions can be checked.",
-        "explanation": "Correct. Agents suit flexible, model-driven work in trusted environments."
-      },
-      {
-        "id": "b",
-        "text": "When the steps are known and fixed, and must run in exactly the same order every single time.",
-        "explanation": "A predefined workflow is more predictable for this."
-      },
-      {
-        "id": "c",
-        "text": "Whenever the goal is to reduce cost as much as possible, since agents choose the cheapest path.",
-        "explanation": "Agents usually cost more because of their many steps."
-      },
-      {
-        "id": "d",
-        "text": "When a task needs one short answer.",
-        "explanation": "A single call is enough."
-      }
-    ],
-    "correct": [
-      "a"
-    ],
-    "explanation": "Workflows follow predefined paths and give predictability. Agents decide their own steps and suit open-ended problems, at the cost of more expense and risk of compounding errors. Guardrails and testing matter.",
-    "references": [
-      "https://www.anthropic.com/engineering/building-effective-agents"
-    ],
-    "difficulty": 2,
-    "tags": [
-      "agents-vs-workflows"
-    ]
-  },
-  {
-    "id": "workflow-design-015",
-    "chapter": "workflow-design",
-    "type": "multi",
-    "stem": "Claude agents in a company's process can send emails and update customer records. Which **two** guardrails are most important? (Select TWO.)",
-    "options": [
-      {
-        "id": "a",
-        "text": "Limits on how many steps or how much spend an agent run may use.",
-        "explanation": "Correct. Stopping conditions prevent runaway loops and costs."
-      },
-      {
-        "id": "b",
-        "text": "Letting the agent grant itself extra permissions when it gets stuck.",
-        "explanation": "That removes a key control."
-      },
-      {
-        "id": "c",
-        "text": "Human approval before irreversible or external actions, such as sending emails.",
-        "explanation": "Correct. Consequential actions get a human check."
-      },
-      {
-        "id": "d",
-        "text": "Turning off logging so that the agent runs faster.",
-        "explanation": "Logs are needed for oversight and investigation."
-      },
-      {
-        "id": "e",
-        "text": "Giving the agent access to all company systems in case it needs them.",
-        "explanation": "Violates least privilege."
-      }
-    ],
-    "correct": [
-      "a",
-      "c"
-    ],
-    "explanation": "Agents need guardrails: stopping conditions such as step or budget limits, minimal permissions, logging, and human checkpoints before consequential actions.",
-    "references": [
-      "https://www.anthropic.com/engineering/building-effective-agents",
-      "https://www.anthropic.com/news/our-framework-for-developing-safe-and-trustworthy-agents"
-    ],
-    "difficulty": 2,
-    "tags": [
-      "guardrails",
-      "agents"
-    ]
-  },
-  {
-    "id": "workflow-design-016",
-    "chapter": "workflow-design",
-    "type": "single",
-    "stem": "A company wants Claude to work with data in its internal ticketing system, which has no ready-made connector. What is the standard way to connect them?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Export the tickets to a spreadsheet every day and upload it.",
-        "explanation": "Manual and always out of date."
-      },
-      {
-        "id": "b",
-        "text": "Give Claude an employee's username and password, so it can log in to the system like a person.",
-        "explanation": "Sharing credentials bypasses access controls and accountability."
-      },
-      {
-        "id": "c",
-        "text": "Build an MCP server that exposes the ticketing system's data and actions to Claude.",
-        "explanation": "Correct. The Model Context Protocol is the open standard for connecting Claude to tools and data."
-      },
-      {
-        "id": "d",
-        "text": "Ask Claude to guess the ticket contents from their titles.",
-        "explanation": "That invents information."
-      }
-    ],
-    "correct": [
-      "c"
-    ],
-    "explanation": "The Model Context Protocol (MCP) is an open standard for connecting AI applications to external systems. Connectors in Claude are built on it, and organisations can build MCP servers for their own tools.",
-    "references": [
-      "https://modelcontextprotocol.io/introduction",
-      "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
-    ],
-    "difficulty": 2,
-    "tags": [
-      "mcp",
-      "integration"
-    ]
-  },
-  {
-    "id": "workflow-design-017",
-    "chapter": "workflow-design",
-    "type": "single",
-    "stem": "Claude's output in one step is read automatically by an accounting system in the next step. What matters most at this handoff?",
-    "options": [
-      {
-        "id": "a",
-        "text": "The output reads naturally as prose.",
-        "explanation": "The next step is a program, not a person."
-      },
-      {
-        "id": "b",
-        "text": "The output is as detailed as possible, so the accounting system never lacks any information.",
-        "explanation": "Extra content can break parsing."
-      },
-      {
-        "id": "c",
-        "text": "The output varies a little each time, to avoid repetition.",
-        "explanation": "Variation breaks automated processing."
-      },
-      {
-        "id": "d",
-        "text": "It follows an agreed, validated format with exactly the expected fields.",
-        "explanation": "Correct. A clear contract between steps makes the handoff reliable."
-      }
-    ],
-    "correct": [
-      "d"
-    ],
-    "explanation": "When one step feeds another system, define the output format as a contract, for example with structured outputs, and validate it before passing it on.",
-    "references": [
-      "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
-      "https://www.anthropic.com/engineering/building-effective-agents"
-    ],
-    "difficulty": 2,
-    "tags": [
-      "handoffs",
-      "integration"
-    ]
-  },
-  {
     "id": "workflow-design-018",
     "chapter": "workflow-design",
+    "skill": "delegation",
     "type": "single",
     "stem": "A manager is deciding which tasks to hand to Claude first. Which task is the best starting candidate?",
     "options": [
@@ -736,6 +338,7 @@
   {
     "id": "workflow-design-019",
     "chapter": "workflow-design",
+    "skill": "repeatable",
     "type": "single",
     "stem": "Several departments want to use Claude for the same monthly reporting process. What is the best way to roll it out?",
     "options": [
@@ -774,48 +377,9 @@
     ]
   },
   {
-    "id": "workflow-design-020",
-    "chapter": "workflow-design",
-    "type": "single",
-    "stem": "An agent's call to a supplier API fails partway through a workflow. How should the workflow be designed to handle this?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Retry the call indefinitely until it succeeds, because the supplier API will eventually recover.",
-        "explanation": "Can loop endlessly and pile up costs."
-      },
-      {
-        "id": "b",
-        "text": "Skip the failed step silently and continue.",
-        "explanation": "The final output becomes wrong without anyone knowing."
-      },
-      {
-        "id": "c",
-        "text": "Have Claude invent a plausible response so the workflow can finish.",
-        "explanation": "Fabricated data is worse than a failure."
-      },
-      {
-        "id": "d",
-        "text": "Retry a few times, then stop and escalate to a person.",
-        "explanation": "Correct. Bounded retries plus a clear escalation path."
-      }
-    ],
-    "correct": [
-      "d"
-    ],
-    "explanation": "Robust workflows plan for failure: bounded retries, clear stopping conditions, and escalation to a person when automation can't recover.",
-    "references": [
-      "https://www.anthropic.com/engineering/building-effective-agents",
-      "https://www.anthropic.com/news/our-framework-for-developing-safe-and-trustworthy-agents"
-    ],
-    "difficulty": 2,
-    "tags": [
-      "error-handling"
-    ]
-  },
-  {
     "id": "workflow-design-021",
     "chapter": "workflow-design",
+    "skill": "communication",
     "type": "single",
     "stem": "A team adopted Claude, but people use it inconsistently and some don't trust the results. What is most likely to help?",
     "options": [
@@ -856,6 +420,7 @@
   {
     "id": "workflow-design-022",
     "chapter": "workflow-design",
+    "skill": "end-to-end",
     "type": "single",
     "stem": "A marketing team needs a campaign pack: research summary, positioning, three email drafts and a results tracker. How should Claude be involved to produce it end to end?",
     "options": [
@@ -892,6 +457,759 @@
     "tags": [
       "deliverables",
       "checkpoints"
+    ]
+  },
+  {
+    "id": "workflow-design-023",
+    "chapter": "workflow-design",
+    "skill": "end-to-end",
+    "type": "single",
+    "stem": "A consultant is asked to produce a plan for reducing customer churn, using Claude throughout. Which sequence makes the best use of Claude across the deliverable?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ask Claude for a churn-reduction plan straight away, then look for evidence to support it.",
+        "explanation": "Starting from conclusions invites confirmation bias and generic advice."
+      },
+      {
+        "id": "b",
+        "text": "Clarify requirements, research with sources, analyse the data in code, then build the plan.",
+        "explanation": "Correct. Each stage feeds the next, from a clear brief to evidence, analysis and a plan."
+      },
+      {
+        "id": "c",
+        "text": "Analyse the churn data first, then decide what question the analysis should answer.",
+        "explanation": "Without clear requirements, the analysis may answer the wrong question."
+      },
+      {
+        "id": "d",
+        "text": "Research best practices online, then write the plan without looking at any of the company's own data.",
+        "explanation": "Generic research misses what is actually driving this company's churn."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "A research, analysis or planning deliverable moves through clear stages: understand the requirements, gather evidence with sources, analyse the data (using code execution where figures must be exact), and synthesise into an actionable plan. Each stage is a natural checkpoint.",
+    "references": [
+      "https://support.claude.com/en/articles/11088861-use-research-on-claude",
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "lifecycle"
+    ]
+  },
+  {
+    "id": "workflow-design-024",
+    "chapter": "workflow-design",
+    "skill": "end-to-end",
+    "type": "single",
+    "stem": "A manager gives an analyst a one-line request: *\"Find out whether we should open a second office.\"* Before starting any research with Claude, what should the analyst do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Start a research request right away so there is something concrete to discuss.",
+        "explanation": "Research without clear requirements can be thorough and still miss the point."
+      },
+      {
+        "id": "b",
+        "text": "Use Claude to draft the questions, criteria and constraints, and confirm them with the manager.",
+        "explanation": "Correct. Requirements analysis comes first, and Claude can help structure it."
+      },
+      {
+        "id": "c",
+        "text": "Ask Claude to recommend yes or no based on general knowledge about offices.",
+        "explanation": "A recommendation without the company's criteria and data isn't useful."
+      },
+      {
+        "id": "d",
+        "text": "Collect every document about the company's current office and upload all of them to Claude at once.",
+        "explanation": "Gathering material before knowing the question leads to noise, not insight."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "End-to-end deliverables start with requirements: what decision is being made, by whom, against what criteria and within what constraints. Claude can help draft these, and confirming them with the stakeholder prevents wasted research.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://anthropic.skilljar.com/ai-fluency-framework-foundations"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "requirements"
+    ]
+  },
+  {
+    "id": "workflow-design-025",
+    "chapter": "workflow-design",
+    "skill": "end-to-end",
+    "type": "single",
+    "stem": "In the research stage of a market assessment, Claude's research report includes 25 cited sources. What should the analyst do before moving on to analysis?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Accept the report as it stands, since every claim in it already has a citation attached to it.",
+        "explanation": "Citations can be misattributed or say something different from the claim."
+      },
+      {
+        "id": "b",
+        "text": "Check that key claims match their sources, and that the sources are credible and current.",
+        "explanation": "Correct. Verifying the claims that matter most before building on them keeps the analysis sound."
+      },
+      {
+        "id": "c",
+        "text": "Remove any claim that has more than one citation, to keep the report simple.",
+        "explanation": "Multiple sources usually make a claim stronger, not weaker."
+      },
+      {
+        "id": "d",
+        "text": "Ask Claude to run the research again and keep only the claims that appear both times.",
+        "explanation": "Repeating the research isn't independent verification of the sources."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Research with cited sources speeds up gathering evidence, but the analyst remains responsible for it. Before analysis builds on the findings, check that key claims match their sources and that those sources are credible and up to date.",
+    "references": [
+      "https://support.claude.com/en/articles/11088861-use-research-on-claude",
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "research",
+      "citations"
+    ]
+  },
+  {
+    "id": "workflow-design-026",
+    "chapter": "workflow-design",
+    "skill": "end-to-end",
+    "type": "single",
+    "stem": "An HR analyst has a CSV of 2,000 engagement-survey responses and needs scores by department, plus a comparison with last year. How should Claude be used for this step?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ask Claude to read through the responses and estimate each department's average score.",
+        "explanation": "Estimating over 2,000 rows is unreliable when exact figures are needed."
+      },
+      {
+        "id": "b",
+        "text": "Use code-executed analysis to calculate the scores and comparisons.",
+        "explanation": "Correct. Code execution handles exact calculations over data reliably and transparently."
+      },
+      {
+        "id": "c",
+        "text": "Ask Claude to summarise the general mood of the comments instead of calculating scores.",
+        "explanation": "Qualitative themes can be useful, but they don't replace the requested figures."
+      },
+      {
+        "id": "d",
+        "text": "Paste ten sample rows and have Claude extrapolate the results to the rest.",
+        "explanation": "A small sample can't produce exact department scores."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "For data analysis within a deliverable, use code-executed analysis so calculations are exact and can be checked. Claude can then interpret the results, and the figures stay traceable to the data.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "code-execution",
+      "data-analysis"
+    ]
+  },
+  {
+    "id": "workflow-design-027",
+    "chapter": "workflow-design",
+    "skill": "end-to-end",
+    "type": "single",
+    "stem": "Claude's synthesis at the end of a process-improvement study lists eight recommendations, such as \"improve communication\" and \"streamline approvals.\" The sponsor says it isn't actionable. What is the best follow-up?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ask Claude to add more recommendations to the list so that the plan looks more comprehensive.",
+        "explanation": "More generic items make the plan less actionable, not more."
+      },
+      {
+        "id": "b",
+        "text": "Ask Claude to tie each recommendation to the findings and add an owner, timeline and measure.",
+        "explanation": "Correct. Linking actions to evidence and assigning ownership turns a list into a plan."
+      },
+      {
+        "id": "c",
+        "text": "Ask Claude to rewrite the recommendations in more formal business language.",
+        "explanation": "Rewording doesn't make vague actions concrete."
+      },
+      {
+        "id": "d",
+        "text": "Remove the recommendations and give the sponsor the raw research findings.",
+        "explanation": "The sponsor asked for a plan. Raw findings shift the synthesis work onto them."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "The final stage of a deliverable is synthesis into an actionable plan: each action linked to the evidence behind it, with an owner, a timeframe and a way to measure success.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "synthesis",
+      "action-plan"
+    ]
+  },
+  {
+    "id": "workflow-design-028",
+    "chapter": "workflow-design",
+    "skill": "end-to-end",
+    "type": "multi",
+    "stem": "Which **two** human checkpoints add the most value in an end-to-end research deliverable produced with Claude? (Select TWO.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Confirming the requirements with the stakeholder before any research starts.",
+        "explanation": "Correct. This prevents thorough work on the wrong question."
+      },
+      {
+        "id": "b",
+        "text": "Verifying the key sources and figures before the synthesis builds on them.",
+        "explanation": "Correct. This stops errors from spreading into the conclusions."
+      },
+      {
+        "id": "c",
+        "text": "Approving every individual Claude message before the next prompt is sent.",
+        "explanation": "Too fine-grained. It adds effort without focusing on the points where risk is concentrated."
+      },
+      {
+        "id": "d",
+        "text": "Checking the word count of each section against a target.",
+        "explanation": "A minor formatting check, not a key quality gate."
+      },
+      {
+        "id": "e",
+        "text": "Re-reading the document after changing its fonts and colours.",
+        "explanation": "Presentation changes don't affect the substance of the work."
+      }
+    ],
+    "correct": [
+      "a",
+      "b"
+    ],
+    "explanation": "Put human checkpoints where errors would be most costly: at the start (are we answering the right question?) and before synthesis (is the evidence sound?). Checkpoints at every message add effort without matching the risk.",
+    "references": [
+      "https://anthropic.skilljar.com/ai-fluency-framework-foundations"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "checkpoints"
+    ]
+  },
+  {
+    "id": "workflow-design-029",
+    "chapter": "workflow-design",
+    "skill": "delegation",
+    "type": "single",
+    "stem": "A recruitment team has set Claude up to send rejection emails to unsuccessful applicants automatically, based on its own reading of their CVs, with no one reviewing the decisions. What is the main problem?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The emails might not be written in the company's preferred tone of voice.",
+        "explanation": "Tone is a minor concern next to the delegation problem."
+      },
+      {
+        "id": "b",
+        "text": "Over-delegation: a consequential decision about people gets no human review.",
+        "explanation": "Correct. Hiring decisions involve stakes and accountability that require human judgment."
+      },
+      {
+        "id": "c",
+        "text": "Claude may take too long to read each CV when there are many applicants.",
+        "explanation": "Speed isn't the issue. Accountability for the decision is."
+      },
+      {
+        "id": "d",
+        "text": "The team should send the rejections by text message instead of email.",
+        "explanation": "The channel doesn't change the fact that the decision isn't reviewed."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Delegation decisions weigh reversibility, stakes, the need for human judgment and accountability. Automatically rejecting applicants without review delegates a consequential decision about people. That is over-delegation, so the step should at least be human-reviewed.",
+    "references": [
+      "https://anthropic.skilljar.com/ai-fluency-framework-foundations",
+      "https://www.anthropic.com/legal/aup"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "over-delegation",
+      "hiring"
+    ]
+  },
+  {
+    "id": "workflow-design-030",
+    "chapter": "workflow-design",
+    "skill": "delegation",
+    "type": "single",
+    "stem": "An operations team is redesigning its workflow. Which step is the best candidate to be AI-executed, without someone reviewing each item?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tagging incoming internal documents by topic for filing.",
+        "explanation": "Correct. It is low-stakes, easy to reverse, and mistakes are quickly noticed and fixed."
+      },
+      {
+        "id": "b",
+        "text": "Sending price-change notices to all existing customers by email.",
+        "explanation": "External, hard to reverse and commercially sensitive, so it needs review."
+      },
+      {
+        "id": "c",
+        "text": "Approving supplier invoices for payment.",
+        "explanation": "Financial commitments need human review and accountability."
+      },
+      {
+        "id": "d",
+        "text": "Deciding which roles to cut in a restructuring.",
+        "explanation": "Decisions with serious consequences for people must be made by humans."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Steps that are low-stakes, easily reversed and quickly corrected are good candidates for AI execution. Steps involving external commitments, money or serious consequences for people should be human-reviewed or human-retained.",
+    "references": [
+      "https://anthropic.skilljar.com/ai-fluency-framework-foundations"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "reversibility",
+      "ai-executed"
+    ]
+  },
+  {
+    "id": "workflow-design-031",
+    "chapter": "workflow-design",
+    "skill": "repeatable",
+    "type": "single",
+    "stem": "Five account managers each write a weekly client update with Claude, using their own ad-hoc prompts. The updates vary widely in structure and quality. What is the best way to make the task repeatable?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ask everyone to save their favourite prompt and share it in the team chat for others to reuse.",
+        "explanation": "Several different prompts keep the inconsistency."
+      },
+      {
+        "id": "b",
+        "text": "Set up a shared Project with standard instructions, a template and connected sources.",
+        "explanation": "Correct. A shared configuration gives consistent results across runs and users."
+      },
+      {
+        "id": "c",
+        "text": "Have one person write all the updates so the style is the same.",
+        "explanation": "This creates a bottleneck instead of a repeatable workflow."
+      },
+      {
+        "id": "d",
+        "text": "Tell the team to write longer, more detailed prompts each week.",
+        "explanation": "Longer ad-hoc prompts are still ad hoc, and the outputs will still vary."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Turn recurring tasks done with unstructured prompting into a configured workflow: a shared Project (or Skill) with standard instructions, a template and the right sources, so outputs are consistent whoever runs it.",
+    "references": [
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "projects",
+      "consistency"
+    ]
+  },
+  {
+    "id": "workflow-design-032",
+    "chapter": "workflow-design",
+    "skill": "repeatable",
+    "type": "single",
+    "stem": "The person who built a team's Claude-supported monthly reporting workflow is moving to another role, and a colleague will own it from now on. What is the most important part of the handoff?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sharing a link to the chat in which the workflow was originally developed, so they can read it.",
+        "explanation": "A chat history isn't documentation, and it doesn't explain how to run or maintain the workflow."
+      },
+      {
+        "id": "b",
+        "text": "Document the setup, sources, Skill, review steps and limits, and walk them through a run.",
+        "explanation": "Correct. The new owner needs to understand how it works and how to maintain it."
+      },
+      {
+        "id": "c",
+        "text": "Locking the Project instructions so the new owner can't change anything.",
+        "explanation": "The owner must be able to maintain it as needs change."
+      },
+      {
+        "id": "d",
+        "text": "Asking Claude to remember the workflow so it can explain it to the new owner.",
+        "explanation": "Memory isn't a reliable way to transfer ownership or responsibility."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "A repeatable workflow must survive a handoff. Document its configuration (instructions, knowledge, Skills and connectors), the human review steps and known limitations, and walk the new owner through a live run.",
+    "references": [
+      "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "handoff",
+      "documentation"
+    ]
+  },
+  {
+    "id": "workflow-design-033",
+    "chapter": "workflow-design",
+    "skill": "repeatable",
+    "type": "single",
+    "stem": "A team's monthly operations summary, produced in a Project, has a different structure every month, which makes month-to-month comparison hard. Which change most improves consistency?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ask for the summary at the same time of day each month.",
+        "explanation": "Timing has no effect on output structure."
+      },
+      {
+        "id": "b",
+        "text": "Define a fixed output template in the Project instructions, with an example.",
+        "explanation": "Correct. An explicit template and an example produce consistent structure across runs."
+      },
+      {
+        "id": "c",
+        "text": "Switch to a more capable model so it remembers last month's structure.",
+        "explanation": "Model capability doesn't create a structure that was never specified."
+      },
+      {
+        "id": "d",
+        "text": "Shorten the Project instructions so Claude has more freedom in the summary.",
+        "explanation": "More freedom means more variation, the opposite of the goal."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Consistency across runs comes from specifying the output: a fixed template of sections, order and format, ideally with an example, in the persistent instructions or a Skill that every run uses.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://support.claude.com/en/articles/9517075-what-are-projects"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "templates",
+      "consistency"
+    ]
+  },
+  {
+    "id": "workflow-design-034",
+    "chapter": "workflow-design",
+    "skill": "repeatable",
+    "type": "single",
+    "stem": "Each week, a team pastes a KPI export into a chat and asks Claude to calculate conversion rates. The figures are sometimes calculated slightly differently from week to week. What is the best fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ask Claude to double-check its arithmetic at the end of each reply.",
+        "explanation": "Self-checking doesn't standardise the calculation method."
+      },
+      {
+        "id": "b",
+        "text": "Make the calculation a code-executed step with formulas defined in the instructions.",
+        "explanation": "Correct. Code execution with defined formulas gives the same method every week."
+      },
+      {
+        "id": "c",
+        "text": "Calculate the rates by hand each week, and use Claude only to write the commentary around them.",
+        "explanation": "This removes the inconsistency by giving up the efficiency."
+      },
+      {
+        "id": "d",
+        "text": "Ask for the figures as rounded estimates so small differences don't matter.",
+        "explanation": "Hiding the variation doesn't fix the method."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "When a recurring workflow includes calculations, make them code-executed steps with explicitly defined formulas. The method is then consistent across runs and users, and the results can be checked.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "code-execution",
+      "consistency"
+    ]
+  },
+  {
+    "id": "workflow-design-035",
+    "chapter": "workflow-design",
+    "skill": "communication",
+    "type": "single",
+    "stem": "A head of customer service with little AI experience asks: *\"Can Claude just handle all our customer complaints automatically?\"* Which response best communicates Claude's capability?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes: Claude can resolve complaints end to end, faster and more accurately than your staff can.",
+        "explanation": "This overstates both accuracy and the appropriate level of autonomy."
+      },
+      {
+        "id": "b",
+        "text": "No: AI isn't reliable enough to be used anywhere near customer complaints.",
+        "explanation": "This understates real, useful capability."
+      },
+      {
+        "id": "c",
+        "text": "It can sort complaints and draft replies; agents review them and handle sensitive cases.",
+        "explanation": "Correct. It states clearly what Claude can do, what it can't, and the oversight that stays in place."
+      },
+      {
+        "id": "d",
+        "text": "It depends on which model you choose; the newest models can handle almost anything.",
+        "explanation": "Vague, and it implies that model choice removes the need for oversight."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Good capability communication is balanced: what Claude can reliably do for this use case, where it falls short, the human oversight that stays in place, and realistic expected outcomes, without overstating or understating.",
+    "references": [
+      "https://anthropic.skilljar.com/ai-fluency-framework-foundations"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "stakeholders",
+      "balanced"
+    ]
+  },
+  {
+    "id": "workflow-design-036",
+    "chapter": "workflow-design",
+    "skill": "communication",
+    "type": "single",
+    "stem": "A team lead's proposal says: *\"With Claude, our monthly reports will be error-free.\"* What is the best correction?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Keep the claim, because it will persuade leadership to approve the project.",
+        "explanation": "Overstated claims damage trust when errors inevitably appear."
+      },
+      {
+        "id": "b",
+        "text": "Claude can cut drafting time, but it can make errors, so the review step stays.",
+        "explanation": "Correct. A realistic claim that keeps oversight in place."
+      },
+      {
+        "id": "c",
+        "text": "Remove any mention of AI so that expectations aren't raised at all.",
+        "explanation": "Hiding the approach undermines transparency and informed decisions."
+      },
+      {
+        "id": "d",
+        "text": "Say the reports will be error-free as soon as the team switches to the most capable model.",
+        "explanation": "No model guarantees error-free output."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Never overstate capability. Claude can make work faster, but it can still make mistakes, so communicate realistic benefits alongside the review that remains in place.",
+    "references": [
+      "https://anthropic.skilljar.com/ai-fluency-framework-foundations",
+      "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "overstating"
+    ]
+  },
+  {
+    "id": "workflow-design-037",
+    "chapter": "workflow-design",
+    "skill": "communication",
+    "type": "single",
+    "stem": "A sceptical finance director says: *\"AI just makes things up. It's useless for us.\"* Which reply is most constructive?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Agree, and drop the proposal to avoid a conflict with the director.",
+        "explanation": "This understates real capability and misses legitimate uses."
+      },
+      {
+        "id": "b",
+        "text": "Acknowledge the risk, name tasks where checks make it reliable, and propose a small pilot.",
+        "explanation": "Correct. It takes the concern seriously and gives a realistic, evidence-based path."
+      },
+      {
+        "id": "c",
+        "text": "Insist that the newest models no longer make mistakes.",
+        "explanation": "False, and it would damage credibility."
+      },
+      {
+        "id": "d",
+        "text": "Point out that competitors are already using AI, so the company has no choice but to follow.",
+        "explanation": "Peer pressure doesn't address the concern about accuracy."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Capability communication avoids understating as well as overstating. Acknowledge the real limitations, identify tasks where Claude is reliable with verification in place, and propose a way to measure results.",
+    "references": [
+      "https://anthropic.skilljar.com/ai-fluency-framework-foundations"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "understating",
+      "pilot"
+    ]
+  },
+  {
+    "id": "workflow-design-038",
+    "chapter": "workflow-design",
+    "skill": "communication",
+    "type": "single",
+    "stem": "An analyst is proposing Claude to help write monthly variance commentary. Which statement of expected outcomes is most realistic?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Commentary will be produced fully automatically, with no further analyst time needed at all.",
+        "explanation": "This overstates the result and removes the review."
+      },
+      {
+        "id": "b",
+        "text": "Drafts in minutes, checked by analysts, with time saved measured over a six-week pilot.",
+        "explanation": "Correct. Specific, realistic, with oversight and measurement."
+      },
+      {
+        "id": "c",
+        "text": "Claude may help a little, but it's hard to say whether it will be worth it.",
+        "explanation": "Too vague to support a decision. It understates the potential."
+      },
+      {
+        "id": "d",
+        "text": "Claude will produce better analysis than the analysts within a month.",
+        "explanation": "An unsupported claim that also misplaces accountability."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Realistic expected outcomes are specific about what Claude will do, what people will still do, and how success will be measured.",
+    "references": [
+      "https://anthropic.skilljar.com/ai-fluency-framework-foundations"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "expected-outcomes"
+    ]
+  },
+  {
+    "id": "workflow-design-039",
+    "chapter": "workflow-design",
+    "skill": "communication",
+    "type": "multi",
+    "stem": "When explaining a proposed Claude use case to stakeholders with limited AI familiarity, which **two** points are most important to include? (Select TWO.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "What human oversight stays in place, and who is accountable for the output.",
+        "explanation": "Correct. Stakeholders need to know how quality and accountability are kept."
+      },
+      {
+        "id": "b",
+        "text": "What Claude can't reliably do for this use case.",
+        "explanation": "Correct. Clear limitations prevent misplaced trust."
+      },
+      {
+        "id": "c",
+        "text": "A technical explanation of how large language models are trained.",
+        "explanation": "Usually unnecessary detail for this audience."
+      },
+      {
+        "id": "d",
+        "text": "A guarantee that the outputs will always be accurate.",
+        "explanation": "No such guarantee can honestly be given."
+      },
+      {
+        "id": "e",
+        "text": "The exact per-token pricing of each Claude model.",
+        "explanation": "Rarely relevant to a non-technical stakeholder's decision."
+      }
+    ],
+    "correct": [
+      "a",
+      "b"
+    ],
+    "explanation": "For stakeholders who are new to AI, focus on what matters to their decision: what Claude will and won't do reliably, and the oversight and accountability that stay in place.",
+    "references": [
+      "https://anthropic.skilljar.com/ai-fluency-framework-foundations"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "stakeholders",
+      "oversight"
+    ]
+  },
+  {
+    "id": "workflow-design-040",
+    "chapter": "workflow-design",
+    "skill": "communication",
+    "type": "single",
+    "stem": "A legal team reviewing a proposal to use Claude for drafting supplier letters asks: *\"Who checks these before they go out?\"* What is the best answer?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Claude checks its own drafts, so no separate review is needed.",
+        "explanation": "Self-review isn't independent oversight."
+      },
+      {
+        "id": "b",
+        "text": "The procurement officer approves each letter, and anything non-standard goes to legal.",
+        "explanation": "Correct. It names the review step, the accountable person and the escalation path."
+      },
+      {
+        "id": "c",
+        "text": "Spot checks will happen from time to time, whenever someone on the team has time to do them.",
+        "explanation": "This is vague and doesn't make anyone accountable."
+      },
+      {
+        "id": "d",
+        "text": "Letters are low-risk, so checking isn't really necessary.",
+        "explanation": "Supplier letters can create obligations, and this answer dismisses the concern."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "When describing oversight, be concrete: who reviews, what they check, who is accountable, and when an issue is escalated. Vague assurances don't build justified trust.",
+    "references": [
+      "https://anthropic.skilljar.com/ai-fluency-framework-foundations"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "oversight",
+      "accountability"
     ]
   }
 ]

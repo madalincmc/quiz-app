@@ -1,127 +1,8 @@
 [
   {
-    "id": "capability-selection-001",
-    "chapter": "capability-selection",
-    "type": "single",
-    "stem": "A company runs every Claude task on Sonnet. Costs are rising, and most of the volume is short, routine work routing FAQ messages to one of six queues. What should they do first?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Move every task to Opus so that quality is as high as possible everywhere.",
-        "explanation": "This raises cost on the simplest work without evidence it's needed."
-      },
-      {
-        "id": "b",
-        "text": "Test Haiku on the routing task and switch only if it hits the target.",
-        "explanation": "Correct. Matching the model to the task, and confirming it with data, controls cost without risking quality."
-      },
-      {
-        "id": "c",
-        "text": "Keep Sonnet for every task and shorten the prompts instead, since prompt length is the main driver of token cost.",
-        "explanation": "Shorter prompts help a little but leave the main lever, model choice, unused."
-      },
-      {
-        "id": "d",
-        "text": "Switch every task to Haiku immediately, because it is the cheapest model.",
-        "explanation": "Some tasks may need Sonnet; switching without testing risks quality."
-      }
-    ],
-    "correct": [
-      "b"
-    ],
-    "explanation": "Haiku is the fastest and most economical tier and suits high-volume, straightforward tasks such as classification and routing. Sonnet balances capability, speed and cost, and Opus is for the most demanding work. Choose by testing against your own criteria.",
-    "references": [
-      "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
-    ],
-    "difficulty": 2,
-    "tags": [
-      "model-selection",
-      "haiku"
-    ]
-  },
-  {
-    "id": "capability-selection-002",
-    "chapter": "capability-selection",
-    "type": "single",
-    "stem": "A support chatbot includes the same 40-page policy handbook at the start of every request. Responses are slow and costly, but the handbook rarely changes. Which capability addresses this most directly?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Prompt caching",
-        "explanation": "Correct. It reuses the processed, unchanging prefix across requests, cutting cost and latency."
-      },
-      {
-        "id": "b",
-        "text": "Extended thinking",
-        "explanation": "It adds reasoning effort, which makes requests slower and more expensive."
-      },
-      {
-        "id": "c",
-        "text": "Context compaction",
-        "explanation": "It summarises growing conversation history; it isn't for a fixed document repeated in every request."
-      },
-      {
-        "id": "d",
-        "text": "Batch processing",
-        "explanation": "It is asynchronous and unsuited to a live chatbot that must reply immediately."
-      }
-    ],
-    "correct": [
-      "a"
-    ],
-    "explanation": "Prompt caching stores a repeated prompt prefix, such as a long handbook or system prompt, so later requests that start with it cost less and respond faster. Cached tokens still count toward the context window.",
-    "references": [
-      "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
-    ],
-    "difficulty": 2,
-    "tags": [
-      "prompt-caching",
-      "cost"
-    ]
-  },
-  {
-    "id": "capability-selection-003",
-    "chapter": "capability-selection",
-    "type": "single",
-    "stem": "A team must summarise 20,000 archived support tickets for an analysis due next week. Nobody needs results in real time, and keeping cost low is the priority. Which approach fits best?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Stream each summary live so the team can watch the results as they come in.",
-        "explanation": "Streaming improves perceived speed, which this job doesn't need, and doesn't lower cost."
-      },
-      {
-        "id": "b",
-        "text": "Use Opus with extended thinking for each ticket to get the highest-quality summaries.",
-        "explanation": "This maximises cost for a routine, high-volume task."
-      },
-      {
-        "id": "c",
-        "text": "Submit the tickets through the Message Batches API, which processes them asynchronously at lower cost.",
-        "explanation": "Correct. Batch processing suits large, non-urgent workloads and costs less than standard requests."
-      },
-      {
-        "id": "d",
-        "text": "Paste all 20,000 tickets into one prompt and ask for every summary at once.",
-        "explanation": "This far exceeds what one context window and response can hold."
-      }
-    ],
-    "correct": [
-      "c"
-    ],
-    "explanation": "The Message Batches API processes large volumes of requests asynchronously at a reduced cost. It suits workloads where results aren't needed immediately.",
-    "references": [
-      "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
-    ],
-    "difficulty": 2,
-    "tags": [
-      "batch-processing",
-      "cost"
-    ]
-  },
-  {
     "id": "capability-selection-004",
     "chapter": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": "An operations planner gives Claude a scheduling problem: 14 staff, shift rules, leave requests and minimum coverage for each role. Answers sometimes break a constraint. Which capability is most likely to help?",
     "options": [
@@ -161,6 +42,7 @@
   {
     "id": "capability-selection-005",
     "chapter": "capability-selection",
+    "skill": "capability-choice",
     "type": "single",
     "stem": "A compliance officer needs a summary of regulatory changes announced this month, with sources. Which approach is most appropriate?",
     "options": [
@@ -200,88 +82,9 @@
     ]
   },
   {
-    "id": "capability-selection-006",
-    "chapter": "capability-selection",
-    "type": "single",
-    "stem": "Which statement about Claude's context window is accurate?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Only the user's most recent message counts toward the context window.",
-        "explanation": "The whole request counts, including history and documents."
-      },
-      {
-        "id": "b",
-        "text": "Tokens read from the prompt cache don't count toward the context window, which is why caching frees up space.",
-        "explanation": "Caching lowers cost and latency, but cached tokens still occupy the window."
-      },
-      {
-        "id": "c",
-        "text": "The system prompt, history, documents, tool results and Claude's own output all count toward it.",
-        "explanation": "Correct. Everything in the request and the response draws on the same budget."
-      },
-      {
-        "id": "d",
-        "text": "The context window is a permanent memory that carries over into every future conversation you have.",
-        "explanation": "It is working memory for one request, not storage between conversations."
-      }
-    ],
-    "correct": [
-      "c"
-    ],
-    "explanation": "The context window is Claude's working memory for a request. Everything included uses it up, and more context isn't automatically better: irrelevant material can reduce focus and recall.",
-    "references": [
-      "https://platform.claude.com/docs/en/build-with-claude/context-windows",
-      "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
-    ],
-    "difficulty": 2,
-    "tags": [
-      "context-window"
-    ]
-  },
-  {
-    "id": "capability-selection-007",
-    "chapter": "capability-selection",
-    "type": "single",
-    "stem": "A developer wants Claude to make a change across many files in a code repository, run the test suite and fix any failures. Which product fits best?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Claude Code",
-        "explanation": "Correct. It is built to work directly in a codebase: reading and editing files and running commands such as tests."
-      },
-      {
-        "id": "b",
-        "text": "Projects",
-        "explanation": "Projects organise chats and knowledge, but they can't edit a repository or run tests."
-      },
-      {
-        "id": "c",
-        "text": "Artifacts",
-        "explanation": "Artifacts hold standalone content in a chat, not changes across a real codebase."
-      },
-      {
-        "id": "d",
-        "text": "Research",
-        "explanation": "Research investigates information across sources; it doesn't modify code."
-      }
-    ],
-    "correct": [
-      "a"
-    ],
-    "explanation": "Claude Code is Anthropic's agentic coding tool. It can explore a codebase, edit files and run commands such as tests, all under the developer's oversight.",
-    "references": [
-      "https://code.claude.com/docs/en/overview"
-    ],
-    "difficulty": 1,
-    "tags": [
-      "claude-code",
-      "products"
-    ]
-  },
-  {
     "id": "capability-selection-008",
     "chapter": "capability-selection",
+    "skill": "capability-choice",
     "type": "single",
     "stem": "A building inspector has 40 photos of handwritten inspection forms and needs the values typed into a table. How should Claude be used?",
     "options": [
@@ -321,56 +124,9 @@
     ]
   },
   {
-    "id": "capability-selection-009",
-    "chapter": "capability-selection",
-    "type": "multi",
-    "stem": "A long-running research agent builds up large tool outputs and many turns. Older material crowds the context, but key decisions must survive across sessions. Which **two** techniques best manage this? (Select TWO.)",
-    "options": [
-      {
-        "id": "a",
-        "text": "Compaction, to summarise older conversation history once it grows past a threshold.",
-        "explanation": "Correct. It shrinks accumulated history while keeping what's needed to continue."
-      },
-      {
-        "id": "b",
-        "text": "Prompt caching, to stop earlier turns from taking up space in the context window.",
-        "explanation": "Cached tokens still count toward the window; caching only saves cost and latency."
-      },
-      {
-        "id": "c",
-        "text": "A memory tool or persistent store, so that durable decisions are saved and retrieved only when needed.",
-        "explanation": "Correct. Durable facts live outside the window and come back on demand."
-      },
-      {
-        "id": "d",
-        "text": "Keeping every tool output in context permanently so that nothing is ever lost.",
-        "explanation": "This is exactly what causes the context bloat."
-      },
-      {
-        "id": "e",
-        "text": "Starting a new session each time and pasting the full history back in.",
-        "explanation": "This rebuilds the same oversized context in a new place."
-      }
-    ],
-    "correct": [
-      "a",
-      "c"
-    ],
-    "explanation": "Long-running work needs active context management. Compaction (and context editing) keeps the active window focused, while persistent memory holds the decisions that must last across sessions.",
-    "references": [
-      "https://platform.claude.com/docs/en/build-with-claude/compaction",
-      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
-      "https://platform.claude.com/docs/en/build-with-claude/context-windows"
-    ],
-    "difficulty": 3,
-    "tags": [
-      "compaction",
-      "memory"
-    ]
-  },
-  {
     "id": "capability-selection-010",
     "chapter": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": "A research team runs about 20 requests a week, each a complex multi-step analysis where the quality of the reasoning matters far more than speed or cost. Which model choice fits best?",
     "options": [
@@ -409,171 +165,9 @@
     ]
   },
   {
-    "id": "capability-selection-011",
-    "chapter": "capability-selection",
-    "type": "single",
-    "stem": "Claude's output is passed straight into a program that crashes whenever a field is missing or the JSON is malformed. Which capability addresses this most directly?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Structured outputs, which constrain the response to a supplied JSON schema.",
-        "explanation": "Correct. The response is guaranteed to match the schema the program expects."
-      },
-      {
-        "id": "b",
-        "text": "Asking for JSON in the prompt, with an example, and assuming the format will always hold.",
-        "explanation": "Usually works, but nothing guarantees it."
-      },
-      {
-        "id": "c",
-        "text": "Extended thinking, so that Claude plans the JSON carefully.",
-        "explanation": "Better reasoning doesn't guarantee valid output."
-      },
-      {
-        "id": "d",
-        "text": "A longer context window.",
-        "explanation": "Context size doesn't affect output format."
-      }
-    ],
-    "correct": [
-      "a"
-    ],
-    "explanation": "Structured outputs make Claude's response conform to a provided JSON schema, which is important when another system parses the result. The content still needs checking for accuracy.",
-    "references": [
-      "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
-    ],
-    "difficulty": 2,
-    "tags": [
-      "structured-outputs",
-      "json"
-    ]
-  },
-  {
-    "id": "capability-selection-012",
-    "chapter": "capability-selection",
-    "type": "single",
-    "stem": "A company wants Claude to answer questions using 3,000 internal documents, far more than fit in one context window. Which approach fits best?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Paste as many documents as fit into each prompt and hope the right ones are included.",
-        "explanation": "Arbitrary selection misses relevant documents."
-      },
-      {
-        "id": "b",
-        "text": "Retrieve the passages relevant to each question, for example via Project knowledge, and give those to Claude.",
-        "explanation": "Correct. Retrieval brings in only what each question needs."
-      },
-      {
-        "id": "c",
-        "text": "Ask Claude to memorise the documents over several conversations.",
-        "explanation": "Claude doesn't learn documents across conversations."
-      },
-      {
-        "id": "d",
-        "text": "Summarise all 3,000 documents into one page and use that for every question.",
-        "explanation": "Far too much detail is lost."
-      }
-    ],
-    "correct": [
-      "b"
-    ],
-    "explanation": "When knowledge exceeds the context window, retrieval-augmented generation finds the most relevant passages for each question and supplies them to Claude. Projects in Claude apps use retrieval when knowledge grows large.",
-    "references": [
-      "https://support.claude.com/en/articles/9517075-what-are-projects",
-      "https://platform.claude.com/docs/en/build-with-claude/context-windows"
-    ],
-    "difficulty": 2,
-    "tags": [
-      "rag",
-      "retrieval"
-    ]
-  },
-  {
-    "id": "capability-selection-013",
-    "chapter": "capability-selection",
-    "type": "single",
-    "stem": "A live chat assistant answers simple questions about store opening hours. Users complain about slow replies. Extended thinking is enabled for every message. What should the team do?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Keep extended thinking on for every message, because more reasoning always produces better answers.",
-        "explanation": "It adds latency without improving simple answers."
-      },
-      {
-        "id": "b",
-        "text": "Switch to the most capable model, which will compensate for the delay with better answers.",
-        "explanation": "A larger model is typically slower, not faster."
-      },
-      {
-        "id": "c",
-        "text": "Turn extended thinking off or down for these questions, and confirm answer quality holds.",
-        "explanation": "Correct. Reasoning effort should match the task's difficulty."
-      },
-      {
-        "id": "d",
-        "text": "Ask users to wait longer, since accuracy matters.",
-        "explanation": "Simple factual answers don't need extra reasoning."
-      }
-    ],
-    "correct": [
-      "c"
-    ],
-    "explanation": "Extended thinking helps on complex problems but adds latency and cost. For simple, latency-sensitive tasks, turn it off or reduce it, and confirm with evaluation that quality is unaffected.",
-    "references": [
-      "https://platform.claude.com/docs/en/build-with-claude/extended-thinking",
-      "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
-    ],
-    "difficulty": 2,
-    "tags": [
-      "extended-thinking",
-      "latency"
-    ]
-  },
-  {
-    "id": "capability-selection-014",
-    "chapter": "capability-selection",
-    "type": "single",
-    "stem": "A customer service assistant must tell customers the current status of their orders, which changes many times a day in the order system. How should Claude get this information?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Upload a fresh export of the order table to the assistant's knowledge base every morning.",
-        "explanation": "Out of date within hours."
-      },
-      {
-        "id": "b",
-        "text": "Train Claude on the order history.",
-        "explanation": "Training isn't how current data reaches Claude, and it would be out of date anyway."
-      },
-      {
-        "id": "c",
-        "text": "Ask customers to paste the latest status email they received into the chat so Claude can read it.",
-        "explanation": "Customers come to find out their status; they don't have it."
-      },
-      {
-        "id": "d",
-        "text": "Give Claude a tool, such as an API or connector, that looks up the status on demand.",
-        "explanation": "Correct. Tool use gives Claude live data at the moment it is needed."
-      }
-    ],
-    "correct": [
-      "d"
-    ],
-    "explanation": "Tool use lets Claude call external functions or APIs, such as an order lookup, and use the result in its answer. It is the right fit for live, frequently changing data.",
-    "references": [
-      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
-      "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
-    ],
-    "difficulty": 2,
-    "tags": [
-      "tool-use",
-      "live-data"
-    ]
-  },
-  {
     "id": "capability-selection-015",
     "chapter": "capability-selection",
+    "skill": "capability-choice",
     "type": "single",
     "stem": "A trainer wants Claude to build a small interactive loan calculator that colleagues can open and use. Which feature fits best?",
     "options": [
@@ -613,6 +207,7 @@
   {
     "id": "capability-selection-016",
     "chapter": "capability-selection",
+    "skill": "capability-choice",
     "type": "single",
     "stem": "An analyst needs a thorough report comparing regulations across five countries, drawing on many current web sources with citations. Which capability fits best?",
     "options": [
@@ -652,6 +247,7 @@
   {
     "id": "capability-selection-017",
     "chapter": "capability-selection",
+    "skill": "context-memory",
     "type": "single",
     "stem": "In a very long chat, Claude has started to lose track of decisions made at the beginning. What is the most practical fix for a user of the Claude app?",
     "options": [
@@ -692,6 +288,7 @@
   {
     "id": "capability-selection-018",
     "chapter": "capability-selection",
+    "skill": "model-effort",
     "type": "multi",
     "stem": "Which **two** factors should mainly drive the choice of Claude model for a task? (Select TWO.)",
     "options": [
@@ -732,6 +329,684 @@
     "difficulty": 2,
     "tags": [
       "model-selection"
+    ]
+  },
+  {
+    "id": "capability-selection-019",
+    "chapter": "capability-selection",
+    "skill": "capability-choice",
+    "type": "single",
+    "stem": "A procurement analyst needs to compare the current published pricing of four software vendors and then calculate the three-year cost of each option for 250 users. Which combination of capabilities fits best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Chat alone, relying on what Claude already knows about each vendor's pricing.",
+        "explanation": "Pricing changes, and Claude's built-in knowledge may be out of date."
+      },
+      {
+        "id": "b",
+        "text": "Web search or research for current prices, then code-executed analysis for the costs.",
+        "explanation": "Correct. Current information needs a live source, and an exact multi-year calculation belongs in code."
+      },
+      {
+        "id": "c",
+        "text": "Memory, so Claude remembers the vendors' prices from earlier conversations.",
+        "explanation": "Memory holds what you discussed before, not today's published prices."
+      },
+      {
+        "id": "d",
+        "text": "An artifact, so the analyst can type each vendor's prices in by hand and see the results as a chart.",
+        "explanation": "That skips the research step and moves the work back onto the analyst."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Match each part of the task to a capability: current, cited information calls for web search or research, and exact computation calls for code-executed analysis. Many tasks need a combination.",
+    "references": [
+      "https://support.claude.com/en/articles/11088861-use-research-on-claude",
+      "https://support.claude.com/en/articles/10684626-enable-and-use-web-search"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "research",
+      "code-execution",
+      "combination"
+    ]
+  },
+  {
+    "id": "capability-selection-020",
+    "chapter": "capability-selection",
+    "skill": "capability-choice",
+    "type": "single",
+    "stem": "A customer success manager wants Claude to prepare quarterly account reviews based on recent email threads with each client and the meeting notes kept in Google Drive. The organisation has approved the relevant connectors. Which capability is most useful here?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Research, so Claude can search the public web for news about each client.",
+        "explanation": "Public news doesn't include the manager's private emails and notes."
+      },
+      {
+        "id": "b",
+        "text": "Connectors to Gmail and Google Drive, to find the relevant threads and notes.",
+        "explanation": "Correct. Connectors give Claude access to the workplace sources that this task depends on."
+      },
+      {
+        "id": "c",
+        "text": "Memory, so Claude can recall what the manager has said about clients in past chats.",
+        "explanation": "Memory isn't a reliable or complete record of client communications."
+      },
+      {
+        "id": "d",
+        "text": "Incognito chats, so the client information isn't saved anywhere.",
+        "explanation": "Incognito controls retention. It doesn't give Claude access to the source material."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Connectors let Claude work with information in tools such as Gmail and Google Drive, within the user's existing permissions. They are the right choice when the task depends on workplace content that would otherwise have to be pasted in by hand.",
+    "references": [
+      "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "connectors"
+    ]
+  },
+  {
+    "id": "capability-selection-021",
+    "chapter": "capability-selection",
+    "skill": "capability-choice",
+    "type": "single",
+    "stem": "A manager wants a single paragraph of an email rewritten so it sounds less abrupt. It's a one-off task. Which approach fits best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A plain chat: paste the paragraph and ask for a softer version.",
+        "explanation": "Correct. A simple, one-off task needs nothing more than an ordinary chat."
+      },
+      {
+        "id": "b",
+        "text": "A new Project with tone guidelines uploaded as knowledge.",
+        "explanation": "Setting up a Project is worthwhile for recurring work, not for a single paragraph."
+      },
+      {
+        "id": "c",
+        "text": "Research mode, to find best practices for writing polite emails.",
+        "explanation": "Research adds time and sources that a simple rewrite doesn't need."
+      },
+      {
+        "id": "d",
+        "text": "A custom Skill built to rewrite text in a friendly tone.",
+        "explanation": "Building a Skill is far more effort than this one-off task justifies."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Choose the simplest capability that does the job. Projects, Skills and research suit recurring or complex work. For a quick one-off edit, a plain chat is the efficient choice.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "chat",
+      "simplicity"
+    ]
+  },
+  {
+    "id": "capability-selection-022",
+    "chapter": "capability-selection",
+    "skill": "capability-choice",
+    "type": "multi",
+    "stem": "A trainer wants to turn an uploaded spreadsheet of product facts into an interactive practice quiz that colleagues can open and use. Which **two** capabilities fit best? (Select TWO.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Code-executed analysis, to read and process the spreadsheet's contents.",
+        "explanation": "Correct. Working with structured data from an uploaded file is a strength of code-executed analysis."
+      },
+      {
+        "id": "b",
+        "text": "An artifact, so the quiz is an interactive piece that colleagues can open.",
+        "explanation": "Correct. Artifacts suit small interactive tools that other people use."
+      },
+      {
+        "id": "c",
+        "text": "Research, to find quiz questions about the products on the public web.",
+        "explanation": "The facts are already in the spreadsheet, and web content might not match them."
+      },
+      {
+        "id": "d",
+        "text": "Memory, so Claude remembers each colleague's quiz score.",
+        "explanation": "Memory personalises Claude's chats. It isn't a quiz scoring system."
+      },
+      {
+        "id": "e",
+        "text": "The Gmail connector, to email the quiz questions to each colleague.",
+        "explanation": "Distribution isn't the core of the task, and emailing questions isn't an interactive quiz."
+      }
+    ],
+    "correct": [
+      "a",
+      "b"
+    ],
+    "explanation": "Many tasks combine capabilities: code-executed analysis to work with uploaded data, and an artifact to present the result as something interactive that other people can use.",
+    "references": [
+      "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "artifacts",
+      "code-execution",
+      "combination"
+    ]
+  },
+  {
+    "id": "capability-selection-023",
+    "chapter": "capability-selection",
+    "skill": "model-effort",
+    "type": "single",
+    "stem": "A marketing assistant needs to rewrite 40 short product descriptions to match a clear, detailed style guide. The task is routine and well specified, and the team wants it done quickly and cheaply. Which choice is most defensible?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The most capable model at its highest effort level, to guarantee the best quality.",
+        "explanation": "That spends extra time and cost on a task that doesn't need deep reasoning."
+      },
+      {
+        "id": "b",
+        "text": "A faster, lower-cost model, checking a sample of the outputs against the style guide.",
+        "explanation": "Correct. Well-specified, routine work is where a faster, cheaper model is often the right choice."
+      },
+      {
+        "id": "c",
+        "text": "The most capable model, but only for the first description, then copying its style by hand.",
+        "explanation": "This mixes approaches without a clear benefit and adds manual work."
+      },
+      {
+        "id": "d",
+        "text": "Whichever model the assistant used last, so the results stay consistent with earlier work.",
+        "explanation": "Habit isn't a selection criterion. Match the model to the task."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Match the model tier to the task's complexity and stakes. For routine, well-specified work, a faster, lower-cost model often gives fit-for-purpose results. Save the most capable models for complex reasoning or high-stakes work.",
+    "references": [
+      "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "model-selection",
+      "cost"
+    ]
+  },
+  {
+    "id": "capability-selection-024",
+    "chapter": "capability-selection",
+    "skill": "model-effort",
+    "type": "single",
+    "stem": "A strategy lead asks Claude to weigh conflicting market studies, internal financial data and regulatory risks, and to recommend which of three markets the company should enter. The output goes to the board. Which choice fits best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A fast, low-cost model, because the board only needs a short recommendation.",
+        "explanation": "A short output can still need deep reasoning. The stakes and complexity are high."
+      },
+      {
+        "id": "b",
+        "text": "The most capable model at higher effort, then careful human review.",
+        "explanation": "Correct. Complex, high-stakes reasoning justifies the more capable tier and more thinking."
+      },
+      {
+        "id": "c",
+        "text": "Any model, since the quality of the recommendation depends only on the prompt.",
+        "explanation": "The prompt matters, but model capability also affects complex reasoning."
+      },
+      {
+        "id": "d",
+        "text": "The fastest model run several times, choosing the answer that appears most often.",
+        "explanation": "Repeating a weaker model doesn't add the reasoning depth that the task requires."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "High-stakes tasks that require weighing conflicting evidence justify a more capable model and higher effort. The choice doesn't replace human review: a board recommendation still needs it.",
+    "references": [
+      "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+      "https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "model-selection",
+      "effort",
+      "stakes"
+    ]
+  },
+  {
+    "id": "capability-selection-025",
+    "chapter": "capability-selection",
+    "skill": "model-effort",
+    "type": "single",
+    "stem": "An office manager uses Claude for quick lookups, such as rewording a sentence or checking a date format, with extended thinking set to a high effort level. Responses feel slow. What should they change?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing: a high effort level always produces better answers, so the wait is worth it.",
+        "explanation": "Extra thinking adds little to simple tasks but still costs time."
+      },
+      {
+        "id": "b",
+        "text": "Lower the effort level, or turn extended thinking off, for simple tasks.",
+        "explanation": "Correct. Effort should match the task, so quick tasks get quick settings."
+      },
+      {
+        "id": "c",
+        "text": "Switch to the most capable model, which will respond faster at the same effort level.",
+        "explanation": "More capable models are not generally faster. That doesn't address the problem."
+      },
+      {
+        "id": "d",
+        "text": "Write longer prompts so Claude has more to work with and finishes sooner.",
+        "explanation": "Prompt length doesn't fix the speed cost of high effort on trivial tasks."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Effort level and extended thinking trade speed for deeper reasoning. Simple tasks rarely benefit from more thinking, so lower effort keeps them fast. Use higher effort for complex, multi-step problems.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "effort",
+      "latency"
+    ]
+  },
+  {
+    "id": "capability-selection-026",
+    "chapter": "capability-selection",
+    "skill": "model-effort",
+    "type": "single",
+    "stem": "A colleague says: *\"To be safe, we should always use the most capable model at maximum effort for everything.\"* What is the best response?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Agree: a more capable model is always the safer choice, whatever it costs.",
+        "explanation": "This ignores speed and cost, and many tasks don't benefit."
+      },
+      {
+        "id": "b",
+        "text": "Disagree: match tier and effort to each task's complexity and stakes.",
+        "explanation": "Correct. This is a defensible selection that balances quality, speed and cost."
+      },
+      {
+        "id": "c",
+        "text": "Disagree: always use the cheapest model, and only upgrade when someone complains.",
+        "explanation": "The opposite extreme. It under-serves complex and high-stakes work."
+      },
+      {
+        "id": "d",
+        "text": "Agree, but only for internal work, since anything external is reviewed by people before it is sent anyway.",
+        "explanation": "Review is needed for high-stakes work whatever the model. This mixes up two separate decisions."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Model and effort choices should be defensible against the alternatives: higher tiers and more effort for complex or high-stakes reasoning, faster and cheaper options for routine tasks where they give fit-for-purpose results.",
+    "references": [
+      "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "model-selection",
+      "justification"
+    ]
+  },
+  {
+    "id": "capability-selection-027",
+    "chapter": "capability-selection",
+    "skill": "model-effort",
+    "type": "single",
+    "stem": "A team switched its Project to a more capable model, but its drafts still quote a travel policy that was replaced two months ago. What does this suggest?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The new model needs more time to adapt to the Project before the quality of its drafts improves.",
+        "explanation": "Models don't adapt over time inside a Project in this way."
+      },
+      {
+        "id": "b",
+        "text": "The model isn't the cause; the outdated policy in the knowledge needs replacing.",
+        "explanation": "Correct. A model can't know the policy changed if its source material still contains the old version."
+      },
+      {
+        "id": "c",
+        "text": "The team should move to an even more capable model and raise the effort level.",
+        "explanation": "No model can correct a source it is told to rely on. The knowledge is the problem."
+      },
+      {
+        "id": "d",
+        "text": "The policy text is too long for the model, so it should be summarised.",
+        "explanation": "Length doesn't explain why an outdated version is being quoted."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Model upgrades improve reasoning, not grounding. If outputs rely on outdated or wrong source material, fix the knowledge. Recognising when the model is *not* the remedy is part of good model selection.",
+    "references": [
+      "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+      "https://support.claude.com/en/articles/9517075-what-are-projects"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "model-selection",
+      "knowledge"
+    ]
+  },
+  {
+    "id": "capability-selection-028",
+    "chapter": "capability-selection",
+    "skill": "context-memory",
+    "type": "single",
+    "stem": "A policy officer has spent three weeks drafting a new procedure with Claude across many chats, uploading the same five reference documents and re-explaining the background each time. What should they do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Keep everything in one ever-growing chat, so that the background never has to be explained again.",
+        "explanation": "Very long chats degrade, and a single thread is fragile for multi-week work."
+      },
+      {
+        "id": "b",
+        "text": "Create a Project with the documents as knowledge and the background in its instructions.",
+        "explanation": "Correct. A Project keeps the shared context, so each new chat starts with it."
+      },
+      {
+        "id": "c",
+        "text": "Rely on memory to recall the five documents in every new chat.",
+        "explanation": "Memory captures context and preferences, not the full content of reference documents."
+      },
+      {
+        "id": "d",
+        "text": "Paste shorter summaries of the documents into each new chat to save time.",
+        "explanation": "Summaries lose detail, and the repetition remains."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "For long or multi-session work that reuses the same sources and background, persist them in a Project. Every chat in the Project starts with that context, so nothing has to be re-uploaded or re-explained.",
+    "references": [
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "projects",
+      "multi-session"
+    ]
+  },
+  {
+    "id": "capability-selection-029",
+    "chapter": "capability-selection",
+    "skill": "context-memory",
+    "type": "single",
+    "stem": "Six months ago, a user told Claude they manage the Berlin sales team. They now lead global marketing, but Claude keeps framing suggestions around Berlin sales. What should they do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Correct Claude in each chat whenever the old role comes up again.",
+        "explanation": "This treats the symptom, and the outdated memory stays in place."
+      },
+      {
+        "id": "b",
+        "text": "Review Claude's memory and edit or delete the outdated role details.",
+        "explanation": "Correct. Keeping memory accurate is part of managing it."
+      },
+      {
+        "id": "c",
+        "text": "Turn on incognito mode for all future chats so memory is never used again.",
+        "explanation": "This throws away useful memory instead of fixing the outdated detail."
+      },
+      {
+        "id": "d",
+        "text": "Start using a different Claude account for their new role.",
+        "explanation": "Unnecessary. Memory can be reviewed and edited directly."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Memory quality depends on maintenance. Users can review what Claude remembers and edit or delete details that are outdated or wrong, so future chats reflect their current situation.",
+    "references": [
+      "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "memory",
+      "maintenance"
+    ]
+  },
+  {
+    "id": "capability-selection-030",
+    "chapter": "capability-selection",
+    "skill": "context-memory",
+    "type": "single",
+    "stem": "A freelance copywriter works for two competing clients and does all the work in ordinary chats with memory turned on. Recently, a draft for one client used a product name belonging to the other. What is the best setup going forward?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Keep using ordinary chats, but name the right client at the top of every prompt.",
+        "explanation": "Shared memory can still carry details across, and the risk stays."
+      },
+      {
+        "id": "b",
+        "text": "Use a separate Project for each client, and remove the memories that crossed over.",
+        "explanation": "Correct. Separate Projects keep each client's work streams isolated."
+      },
+      {
+        "id": "c",
+        "text": "Turn off memory completely and paste each client's full brief into every chat from now on.",
+        "explanation": "This works, but it gives up useful persistent context. Scoping is the better fix."
+      },
+      {
+        "id": "d",
+        "text": "Alternate days between the two clients so their work never overlaps.",
+        "explanation": "Scheduling doesn't stop details carrying over through memory."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "When work streams must stay apart, give each its own Project. Projects keep separate knowledge and their own memory, which stops details from one client appearing in another client's work. Remove any memories that have already crossed over.",
+    "references": [
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "projects",
+      "memory",
+      "isolation"
+    ]
+  },
+  {
+    "id": "capability-selection-031",
+    "chapter": "capability-selection",
+    "skill": "context-memory",
+    "type": "single",
+    "stem": "An employee who normally uses Claude with memory turned on wants to ask a one-off question about a sensitive personal matter, and doesn't want it to shape future conversations or appear in their history. What should they use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A normal chat, then ask Claude at the end to forget the conversation.",
+        "explanation": "That isn't a reliable control over memory or history."
+      },
+      {
+        "id": "b",
+        "text": "An incognito chat.",
+        "explanation": "Correct. Incognito chats aren't saved to history and don't use or update memory."
+      },
+      {
+        "id": "c",
+        "text": "A new Project created just for this question.",
+        "explanation": "Project chats are still saved."
+      },
+      {
+        "id": "d",
+        "text": "A normal chat that they delete straight after it ends.",
+        "explanation": "Memory may already have been updated before the chat was deleted."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Incognito chats are the control for one-off conversations that shouldn't appear in history or influence memory. They don't change what is disclosed in the conversation itself, so data rules still apply.",
+    "references": [
+      "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "incognito"
+    ]
+  },
+  {
+    "id": "capability-selection-032",
+    "chapter": "capability-selection",
+    "skill": "context-memory",
+    "type": "single",
+    "stem": "Which of these is the best fit for Claude's memory, rather than a Project's knowledge?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The client's signed contract, which the team refers to often.",
+        "explanation": "Documents that work depends on belong in Project knowledge, where they're used in full."
+      },
+      {
+        "id": "b",
+        "text": "A standing preference, such as \"keep answers short.\"",
+        "explanation": "Correct. Personal context and preferences that apply across chats suit memory."
+      },
+      {
+        "id": "c",
+        "text": "The brand guidelines PDF used for every marketing draft.",
+        "explanation": "A reference document for a specific use belongs in Project knowledge."
+      },
+      {
+        "id": "d",
+        "text": "A dataset of last quarter's sales figures to analyse.",
+        "explanation": "Data for analysis should be uploaded where it is needed, not left to memory."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Memory suits context and preferences that carry across conversations. Reference documents and data that specific work depends on belong in a Project's knowledge, where they're available in full and can be curated.",
+    "references": [
+      "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "https://support.claude.com/en/articles/9517075-what-are-projects"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "memory",
+      "projects"
+    ]
+  },
+  {
+    "id": "capability-selection-033",
+    "chapter": "capability-selection",
+    "skill": "context-memory",
+    "type": "multi",
+    "stem": "In which **two** situations is starting a fresh chat, carrying over a short summary of the key decisions, most likely to improve results? (Select TWO.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "After many rounds of contradictory revisions that have left the drafts getting worse.",
+        "explanation": "Correct. A clean start with a clear summary removes accumulated confusion."
+      },
+      {
+        "id": "b",
+        "text": "When moving on to an unrelated task after a long working session.",
+        "explanation": "Correct. Unrelated earlier context only adds noise to the new task."
+      },
+      {
+        "id": "c",
+        "text": "Whenever Claude gives a shorter answer than you expected.",
+        "explanation": "A follow-up asking for more detail is the simpler fix."
+      },
+      {
+        "id": "d",
+        "text": "Every five messages, as a routine way to keep chats short.",
+        "explanation": "An arbitrary reset throws away useful context."
+      },
+      {
+        "id": "e",
+        "text": "When you want the same content presented as a table instead of prose.",
+        "explanation": "A format change is a simple follow-up in the same chat."
+      }
+    ],
+    "correct": [
+      "a",
+      "b"
+    ],
+    "explanation": "Restart when the existing context hurts more than it helps: after a long run of contradictory changes, or when switching to unrelated work. Carry over a short summary of the decisions that still apply.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+    ],
+    "difficulty": 1,
+    "tags": [
+      "restart",
+      "summarize"
+    ]
+  },
+  {
+    "id": "configuration-013",
+    "chapter": "capability-selection",
+    "skill": "context-memory",
+    "type": "single",
+    "stem": "A user wants to discuss a sensitive personal matter with Claude without it being saved to memory or chat history. What should they use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A normal chat, deleted afterwards.",
+        "explanation": "Memory could still be updated before deletion."
+      },
+      {
+        "id": "b",
+        "text": "An incognito chat.",
+        "explanation": "Correct. Incognito chats aren't saved to history and don't use or update memory."
+      },
+      {
+        "id": "c",
+        "text": "A new Project with no files.",
+        "explanation": "Project chats are still saved."
+      },
+      {
+        "id": "d",
+        "text": "A request at the end of the chat asking Claude to forget it.",
+        "explanation": "Not a reliable control."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Incognito chats don't appear in chat history and aren't used for memory. Users can also view and manage what memory holds.",
+    "references": [
+      "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+    ],
+    "difficulty": 2,
+    "tags": [
+      "memory",
+      "incognito"
     ]
   }
 ]

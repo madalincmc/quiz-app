@@ -23,6 +23,9 @@ const CONTENT = join(ROOT, "src", "content");
 const CERTS = join(CONTENT, "certs");
 const SHEETS = join(ROOT, "content", "certs");
 
+/** The coverage report flags a skill with fewer questions than this. */
+const MIN_PER_SKILL = 6;
+
 const certDir = (id: string) => join(CERTS, id);
 const questionsDir = (id: string) => join(certDir(id), "questions");
 const defaultCsv = (id: string) => join(SHEETS, id, "questions.csv");
@@ -105,8 +108,17 @@ function importCert(id: string, check: boolean): boolean {
 
   console.log(`✓ ${questions.length} questions are valid.\n`);
   for (const c of cfg.chapters) {
-    const n = questions.filter((q) => q.chapter === c.id).length;
+    const inChapter = questions.filter((q) => q.chapter === c.id);
+    const n = inChapter.length;
     console.log(`  ${String(n).padStart(4)}  ${c.title}${n === 0 ? "   ← no questions yet" : ""}`);
+    if (c.skills?.length) {
+      for (const s of c.skills) {
+        const k = inChapter.filter((q) => q.skill === s.id).length;
+        console.log(`        ${String(k).padStart(4)}  ${s.id}${k < MIN_PER_SKILL ? `   ← fewer than ${MIN_PER_SKILL}` : ""}`);
+      }
+      const untagged = inChapter.filter((q) => !q.skill).length;
+      if (untagged) console.log(`        ${String(untagged).padStart(4)}  (no skill)`);
+    }
   }
   const multi = questions.filter((q) => q.type === "multi").length;
   console.log(`\n  ${multi} multiple-answer, ${questions.length - multi} single-answer.`);
