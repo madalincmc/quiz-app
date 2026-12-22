@@ -4,7 +4,7 @@
     "chapter": "tool-design-mcp",
     "skill": "tool-interfaces",
     "type": "single",
-    "stem": "*Scenario: You are building a customer support agent with the Claude Agent SDK. Its MCP tools include `get_customer`, `lookup_order`, `process_refund` and `escalate_to_human`.*\n\nYou add a `get_shipment_status` tool. Its description and `lookup_order`'s description are detailed and clearly separated. Still, for \"where is the parcel for my order?\" the agent nearly always calls `lookup_order`. The system prompt includes: \"Whenever an order is mentioned, use `lookup_order`.\" What should you change first?",
+    "stem": "**Scenario: Customer Support Resolution Agent**\n\nYou are building a customer support agent with the Claude Agent SDK. It handles returns, billing disputes and account issues through MCP tools: `get_customer`, `lookup_order`, `process_refund` and `escalate_to_human`. The goal is to resolve most cases at first contact and to escalate when needed.\n\nYou add a `get_shipment_status` tool. Its description and `lookup_order`'s description are detailed and clearly separated. Still, for \"where is the parcel for my order?\" the agent nearly always calls `lookup_order`. The system prompt includes: \"Whenever an order is mentioned, use `lookup_order`.\" What should you change first?",
     "options": [
       {
         "id": "a",
@@ -40,7 +40,7 @@
     "chapter": "tool-design-mcp",
     "skill": "structured-errors",
     "type": "single",
-    "stem": "*Scenario: You are building a customer support agent with the Claude Agent SDK. Its MCP tools include `get_customer`, `lookup_order`, `process_refund` and `escalate_to_human`.*\n\n`process_refund` returns \"Operation failed\" for both network timeouts and policy rejections. The agent retries policy rejections several times and sometimes gives up on timeouts. What is the best change to the tool?",
+    "stem": "**Scenario: Customer Support Resolution Agent**\n\nYou are building a customer support agent with the Claude Agent SDK. It handles returns, billing disputes and account issues through MCP tools: `get_customer`, `lookup_order`, `process_refund` and `escalate_to_human`. The goal is to resolve most cases at first contact and to escalate when needed.\n\n`process_refund` returns \"Operation failed\" for both network timeouts and policy rejections. The agent retries policy rejections several times and sometimes gives up on timeouts. What is the best change to the tool?",
     "options": [
       {
         "id": "a",
@@ -76,7 +76,7 @@
     "chapter": "tool-design-mcp",
     "skill": "structured-errors",
     "type": "single",
-    "stem": "*Scenario: You are building a research system with the Claude Agent SDK. A coordinator delegates to subagents that search the web, analyze documents, synthesize findings and write cited reports.*\n\n`search_papers` returns an empty list both when nothing matches and when the paper index is offline. The coordinator therefore reports \"no research exists\" on topics that are well studied. How should the tool behave?",
+    "stem": "**Scenario: Multi-Agent Research System**\n\nYou are building a research system with the Claude Agent SDK. A coordinator delegates to subagents that search the web, analyze documents, synthesize findings and write cited reports.\n\n`search_papers` returns an empty list both when nothing matches and when the paper index is offline. The coordinator therefore reports \"no research exists\" on topics that are well studied. How should the tool behave?",
     "options": [
       {
         "id": "a",
@@ -112,7 +112,7 @@
     "chapter": "tool-design-mcp",
     "skill": "tool-distribution",
     "type": "single",
-    "stem": "*Scenario: You are building a research system with the Claude Agent SDK. A coordinator delegates to subagents that search the web, analyze documents, synthesize findings and write cited reports.*\n\nThe synthesis subagent has access to all 18 tools in the system. It often starts its own web searches instead of combining the findings it received. What is the best fix?",
+    "stem": "**Scenario: Multi-Agent Research System**\n\nYou are building a research system with the Claude Agent SDK. A coordinator delegates to subagents that search the web, analyze documents, synthesize findings and write cited reports.\n\nThe synthesis subagent has access to all 18 tools in the system. It often starts its own web searches instead of combining the findings it received. What is the best fix?",
     "options": [
       {
         "id": "a",
@@ -148,7 +148,7 @@
     "chapter": "tool-design-mcp",
     "skill": "tool-interfaces",
     "type": "single",
-    "stem": "*Scenario: You are building an agent that helps engineers explore codebases and automate tasks, using built-in tools (Read, Write, Edit, Bash, Grep, Glob) and MCP servers.*\n\nYour MCP server has one `analyze_code` tool. Depending on the wording of the request, it lists dependencies, summarizes a module or checks a claim against the source. Its output format varies, and the agent often misuses it. What is the best redesign?",
+    "stem": "**Scenario: Developer Productivity with Claude**\n\nYou are building an agent that helps engineers explore unfamiliar codebases, understand legacy systems and automate repetitive tasks. It uses the built-in tools (Read, Write, Edit, Bash, Grep, Glob) and MCP servers.\n\nYour MCP server has one `analyze_code` tool. Depending on the wording of the request, it lists dependencies, summarizes a module or checks a claim against the source. Its output format varies, and the agent often misuses it. What is the best redesign?",
     "options": [
       {
         "id": "a",
@@ -184,7 +184,7 @@
     "chapter": "tool-design-mcp",
     "skill": "tool-distribution",
     "type": "single",
-    "stem": "*Scenario: You are building an agent that helps engineers explore codebases and automate tasks, using built-in tools (Read, Write, Edit, Bash, Grep, Glob) and MCP servers.*\n\nBefore any scaffolding tool runs, `detect_stack` must be called exactly once so that later steps know the framework. With `tool_choice` \"auto\", it is sometimes skipped. What should you do?",
+    "stem": "**Scenario: Developer Productivity with Claude**\n\nYou are building an agent that helps engineers explore unfamiliar codebases, understand legacy systems and automate repetitive tasks. It uses the built-in tools (Read, Write, Edit, Bash, Grep, Glob) and MCP servers.\n\nBefore any scaffolding tool runs, `detect_stack` must be called exactly once so that later steps know the framework. With `tool_choice` \"auto\", it is sometimes skipped. What should you do?",
     "options": [
       {
         "id": "a",
@@ -223,7 +223,7 @@
     "chapter": "tool-design-mcp",
     "skill": "mcp-integration",
     "type": "single",
-    "stem": "*Scenario: You are building an agent that helps engineers explore codebases and automate tasks, using built-in tools (Read, Write, Edit, Bash, Grep, Glob) and MCP servers.*\n\nAll 20 developers need the same issue-tracker MCP server. Each has a personal access token, and tokens must never reach the repository. How should you configure it?",
+    "stem": "**Scenario: Developer Productivity with Claude**\n\nYou are building an agent that helps engineers explore unfamiliar codebases, understand legacy systems and automate repetitive tasks. It uses the built-in tools (Read, Write, Edit, Bash, Grep, Glob) and MCP servers.\n\nAll 20 developers need the same issue-tracker MCP server. Each has a personal access token, and tokens must never reach the repository. How should you configure it?",
     "options": [
       {
         "id": "a",
@@ -262,7 +262,7 @@
     "chapter": "tool-design-mcp",
     "skill": "mcp-integration",
     "type": "single",
-    "stem": "*Scenario: You are building an agent that helps engineers explore codebases and automate tasks, using built-in tools (Read, Write, Edit, Bash, Grep, Glob) and MCP servers.*\n\nTo answer questions about internal data, the agent first makes 10 to 20 tool calls just to learn which database schemas and document collections exist. How should you reduce this?",
+    "stem": "**Scenario: Developer Productivity with Claude**\n\nYou are building an agent that helps engineers explore unfamiliar codebases, understand legacy systems and automate repetitive tasks. It uses the built-in tools (Read, Write, Edit, Bash, Grep, Glob) and MCP servers.\n\nTo answer questions about internal data, the agent first makes 10 to 20 tool calls just to learn which database schemas and document collections exist. How should you reduce this?",
     "options": [
       {
         "id": "a",
@@ -301,7 +301,7 @@
     "chapter": "tool-design-mcp",
     "skill": "built-in-tools",
     "type": "single",
-    "stem": "*Scenario: You are building an agent that helps engineers explore codebases and automate tasks, using built-in tools (Read, Write, Edit, Bash, Grep, Glob) and MCP servers.*\n\nYou need every use of `calculateTax`. The function is re-exported by two wrapper modules, one of which renames it to `computeVat`. What is the most reliable approach?",
+    "stem": "**Scenario: Developer Productivity with Claude**\n\nYou are building an agent that helps engineers explore unfamiliar codebases, understand legacy systems and automate repetitive tasks. It uses the built-in tools (Read, Write, Edit, Bash, Grep, Glob) and MCP servers.\n\nYou need every use of `calculateTax`. The function is re-exported by two wrapper modules, one of which renames it to `computeVat`. What is the most reliable approach?",
     "options": [
       {
         "id": "a",
@@ -340,7 +340,7 @@
     "chapter": "tool-design-mcp",
     "skill": "built-in-tools",
     "type": "single",
-    "stem": "*Scenario: You are building an agent that helps engineers explore codebases and automate tasks, using built-in tools (Read, Write, Edit, Bash, Grep, Glob) and MCP servers.*\n\nA generated config file contains three identical blocks, with nothing unique around them that Edit could match. Only the second block must change. What should the agent do?",
+    "stem": "**Scenario: Developer Productivity with Claude**\n\nYou are building an agent that helps engineers explore unfamiliar codebases, understand legacy systems and automate repetitive tasks. It uses the built-in tools (Read, Write, Edit, Bash, Grep, Glob) and MCP servers.\n\nA generated config file contains three identical blocks, with nothing unique around them that Edit could match. Only the second block must change. What should the agent do?",
     "options": [
       {
         "id": "a",
@@ -379,7 +379,7 @@
     "chapter": "tool-design-mcp",
     "skill": "tool-distribution",
     "type": "single",
-    "stem": "*Scenario: You are building a system that extracts data from unstructured documents and validates it against JSON schemas.*\n\nThe extraction agent has a general `fetch_url` tool for loading source documents. Logs show that it also fetches blog posts and search pages and mixes them into the results. What is the best fix?",
+    "stem": "**Scenario: Structured Data Extraction**\n\nYou are building a system that extracts data from unstructured documents, validates it against JSON schemas and passes it to downstream systems. Accuracy must stay high, including on edge cases.\n\nThe extraction agent has a general `fetch_url` tool for loading source documents. Logs show that it also fetches blog posts and search pages and mixes them into the results. What is the best fix?",
     "options": [
       {
         "id": "a",

@@ -4,7 +4,7 @@
     "chapter": "claude-code",
     "skill": "claude-md",
     "type": "single",
-    "stem": "*Scenario: Your team uses Claude Code to generate, refactor, debug and document code.*\n\nClaude Code follows your team's API conventions on your machine, but not for a colleague who has just cloned the repository. You find the conventions in your `~/.claude/CLAUDE.md`. What is the right fix?",
+    "stem": "**Scenario: Code Generation with Claude Code**\n\nYour team uses Claude Code to generate, refactor, debug and document code. You are setting up `CLAUDE.md` files, rules, skills and working habits for the whole team.\n\nClaude Code follows your team's API conventions on your machine, but not for a colleague who has just cloned the repository. You find the conventions in your `~/.claude/CLAUDE.md`. What is the right fix?",
     "options": [
       {
         "id": "a",
@@ -43,7 +43,7 @@
     "chapter": "claude-code",
     "skill": "commands-skills",
     "type": "single",
-    "stem": "*Scenario: Your team uses Claude Code to generate, refactor, debug and document code.*\n\nYour team's `/audit-deps` skill reads hundreds of files and prints long listings. After it runs, Claude loses track of the feature you were working on. Which change to `SKILL.md` addresses this?",
+    "stem": "**Scenario: Code Generation with Claude Code**\n\nYour team uses Claude Code to generate, refactor, debug and document code. You are setting up `CLAUDE.md` files, rules, skills and working habits for the whole team.\n\nYour team's `/audit-deps` skill reads hundreds of files and prints long listings. After it runs, Claude loses track of the feature you were working on. Which change to `SKILL.md` addresses this?",
     "options": [
       {
         "id": "a",
@@ -82,7 +82,7 @@
     "chapter": "claude-code",
     "skill": "path-rules",
     "type": "single",
-    "stem": "*Scenario: Your team uses Claude Code to generate, refactor, debug and document code.*\n\nSQL migration files live in a migrations folder inside each of 12 services. Their conventions take 150 lines, and most sessions never touch a migration. How should you store the conventions?",
+    "stem": "**Scenario: Code Generation with Claude Code**\n\nYour team uses Claude Code to generate, refactor, debug and document code. You are setting up `CLAUDE.md` files, rules, skills and working habits for the whole team.\n\nSQL migration files live in a migrations folder inside each of 12 services. Their conventions take 150 lines, and most sessions never touch a migration. How should you store the conventions?",
     "options": [
       {
         "id": "a",
@@ -121,7 +121,7 @@
     "chapter": "claude-code",
     "skill": "plan-mode",
     "type": "single",
-    "stem": "*Scenario: Your team uses Claude Code to generate, refactor, debug and document code.*\n\nWhich of these tasks gains the most from starting in plan mode?",
+    "stem": "**Scenario: Code Generation with Claude Code**\n\nYour team uses Claude Code to generate, refactor, debug and document code. You are setting up `CLAUDE.md` files, rules, skills and working habits for the whole team.\n\nWhich of these tasks gains the most from starting in plan mode?",
     "options": [
       {
         "id": "a",
@@ -160,7 +160,7 @@
     "chapter": "claude-code",
     "skill": "plan-mode",
     "type": "single",
-    "stem": "*Scenario: Your team uses Claude Code to generate, refactor, debug and document code.*\n\nYou are planning a framework upgrade in a 300-file repository. Reading files to find usages fills the context before Claude starts writing the plan. What should you do?",
+    "stem": "**Scenario: Code Generation with Claude Code**\n\nYour team uses Claude Code to generate, refactor, debug and document code. You are setting up `CLAUDE.md` files, rules, skills and working habits for the whole team.\n\nYou are planning a framework upgrade in a 300-file repository. Reading files to find usages fills the context before Claude starts writing the plan. What should you do?",
     "options": [
       {
         "id": "a",
@@ -199,7 +199,7 @@
     "chapter": "claude-code",
     "skill": "iterative-refinement",
     "type": "single",
-    "stem": "*Scenario: Your team uses Claude Code to generate, refactor, debug and document code.*\n\nYou ask Claude to convert free-text log lines into structured events. You have rewritten the prose description three times, and each run still interprets some lines differently. What should you try next?",
+    "stem": "**Scenario: Code Generation with Claude Code**\n\nYour team uses Claude Code to generate, refactor, debug and document code. You are setting up `CLAUDE.md` files, rules, skills and working habits for the whole team.\n\nYou ask Claude to convert free-text log lines into structured events. You have rewritten the prose description three times, and each run still interprets some lines differently. What should you try next?",
     "options": [
       {
         "id": "a",
@@ -235,7 +235,7 @@
     "chapter": "claude-code",
     "skill": "commands-skills",
     "type": "single",
-    "stem": "*Scenario: You are building an agent that helps engineers explore codebases and automate tasks, using built-in tools (Read, Write, Edit, Bash, Grep, Glob) and MCP servers.*\n\nYour team shares a `/scaffold` skill in `.claude/skills/`. You want your own version with extra steps, without affecting colleagues, and you still want to use the team version. What should you do?",
+    "stem": "**Scenario: Developer Productivity with Claude**\n\nYou are building an agent that helps engineers explore unfamiliar codebases, understand legacy systems and automate repetitive tasks. It uses the built-in tools (Read, Write, Edit, Bash, Grep, Glob) and MCP servers.\n\nYour team shares a `/scaffold` skill in `.claude/skills/`. You want your own version with extra steps, without affecting colleagues, and you still want to use the team version. What should you do?",
     "options": [
       {
         "id": "a",
@@ -274,7 +274,7 @@
     "chapter": "claude-code",
     "skill": "ci-cd",
     "type": "single",
-    "stem": "*Scenario: You are integrating Claude Code into a CI/CD pipeline that reviews pull requests, generates tests and posts feedback.*\n\nA CI job runs `claude -p` to review pull requests, then uses regular expressions to turn the prose into inline comments. It breaks whenever the wording changes. What is the most robust solution?",
+    "stem": "**Scenario: Claude Code for Continuous Integration**\n\nYou are integrating Claude Code into a CI/CD pipeline. It reviews pull requests, generates tests and posts feedback. The feedback must be actionable, with few false positives.\n\nA CI job runs `claude -p` to review pull requests, then uses regular expressions to turn the prose into inline comments. It breaks whenever the wording changes. What is the most robust solution?",
     "options": [
       {
         "id": "a",
@@ -313,7 +313,7 @@
     "chapter": "claude-code",
     "skill": "ci-cd",
     "type": "single",
-    "stem": "*Scenario: You are integrating Claude Code into a CI/CD pipeline that reviews pull requests, generates tests and posts feedback.*\n\nAn automated fix job sometimes loops for an hour and becomes expensive. You want Claude Code itself to stop such a run at defined limits. What should you add?",
+    "stem": "**Scenario: Claude Code for Continuous Integration**\n\nYou are integrating Claude Code into a CI/CD pipeline. It reviews pull requests, generates tests and posts feedback. The feedback must be actionable, with few false positives.\n\nAn automated fix job sometimes loops for an hour and becomes expensive. You want Claude Code itself to stop such a run at defined limits. What should you add?",
     "options": [
       {
         "id": "a",
@@ -352,7 +352,7 @@
     "chapter": "claude-code",
     "skill": "ci-cd",
     "type": "single",
-    "stem": "*Scenario: You are integrating Claude Code into a CI/CD pipeline that reviews pull requests, generates tests and posts feedback.*\n\nAutomated reviews comment on generated files and post too many minor style remarks. You want to change this for reviews only, without affecting developers' normal Claude Code sessions. Where should the instructions go?",
+    "stem": "**Scenario: Claude Code for Continuous Integration**\n\nYou are integrating Claude Code into a CI/CD pipeline. It reviews pull requests, generates tests and posts feedback. The feedback must be actionable, with few false positives.\n\nAutomated reviews comment on generated files and post too many minor style remarks. You want to change this for reviews only, without affecting developers' normal Claude Code sessions. Where should the instructions go?",
     "options": [
       {
         "id": "a",
@@ -391,7 +391,7 @@
     "chapter": "claude-code",
     "skill": "claude-md",
     "type": "single",
-    "stem": "*Scenario: You are integrating Claude Code into a CI/CD pipeline that reviews pull requests, generates tests and posts feedback.*\n\nIn your repository, Claude Code must never edit files under `infra/prod/`, and the formatter must run after every file edit. Both are mandatory. Which configuration fits?",
+    "stem": "**Scenario: Claude Code for Continuous Integration**\n\nYou are integrating Claude Code into a CI/CD pipeline. It reviews pull requests, generates tests and posts feedback. The feedback must be actionable, with few false positives.\n\nIn your repository, Claude Code must never edit files under `infra/prod/`, and the formatter must run after every file edit. Both are mandatory. Which configuration fits?",
     "options": [
       {
         "id": "a",
@@ -430,7 +430,7 @@
     "chapter": "claude-code",
     "skill": "iterative-refinement",
     "type": "single",
-    "stem": "*Scenario: You are integrating Claude Code into a CI/CD pipeline that reviews pull requests, generates tests and posts feedback.*\n\nClaude generated a caching module, and three tests fail: expiry, eviction order and concurrent writes. All three involve the same shared state, and fixing one has already broken another. How should you give feedback?",
+    "stem": "**Scenario: Claude Code for Continuous Integration**\n\nYou are integrating Claude Code into a CI/CD pipeline. It reviews pull requests, generates tests and posts feedback. The feedback must be actionable, with few false positives.\n\nClaude generated a caching module, and three tests fail: expiry, eviction order and concurrent writes. All three involve the same shared state, and fixing one has already broken another. How should you give feedback?",
     "options": [
       {
         "id": "a",

@@ -4,7 +4,7 @@
     "chapter": "agentic-architecture",
     "skill": "agentic-loops",
     "type": "single",
-    "stem": "*Scenario: You are building a customer support agent with the Claude Agent SDK. Its MCP tools include `get_customer`, `lookup_order`, `process_refund` and `escalate_to_human`.*\n\nCustomers sometimes receive only \"Let me look up that order for you\" and the conversation ends. In your loop, the code runs any requested tools, but it exits as soon as a response contains a text block. How should you fix the loop?",
+    "stem": "**Scenario: Customer Support Resolution Agent**\n\nYou are building a customer support agent with the Claude Agent SDK. It handles returns, billing disputes and account issues through MCP tools: `get_customer`, `lookup_order`, `process_refund` and `escalate_to_human`. The goal is to resolve most cases at first contact and to escalate when needed.\n\nCustomers sometimes receive only \"Let me look up that order for you\" and the conversation ends. In your loop, the code runs any requested tools, but it exits as soon as a response contains a text block. How should you fix the loop?",
     "options": [
       {
         "id": "a",
@@ -43,7 +43,7 @@
     "chapter": "agentic-architecture",
     "skill": "enforcement-handoff",
     "type": "single",
-    "stem": "*Scenario: You are building a customer support agent with the Claude Agent SDK. Its MCP tools include `get_customer`, `lookup_order`, `process_refund` and `escalate_to_human`.*\n\nAn audit shows that 3% of refunds were issued on an order that belongs to a different customer than the one verified in the conversation. The system prompt already says to check ownership first. What is the most reliable fix?",
+    "stem": "**Scenario: Customer Support Resolution Agent**\n\nYou are building a customer support agent with the Claude Agent SDK. It handles returns, billing disputes and account issues through MCP tools: `get_customer`, `lookup_order`, `process_refund` and `escalate_to_human`. The goal is to resolve most cases at first contact and to escalate when needed.\n\nAn audit shows that 3% of refunds were issued on an order that belongs to a different customer than the one verified in the conversation. The system prompt already says to check ownership first. What is the most reliable fix?",
     "options": [
       {
         "id": "a",
@@ -79,7 +79,7 @@
     "chapter": "agentic-architecture",
     "skill": "enforcement-handoff",
     "type": "single",
-    "stem": "*Scenario: You are building a customer support agent with the Claude Agent SDK. Its MCP tools include `get_customer`, `lookup_order`, `process_refund` and `escalate_to_human`.*\n\nHuman agents who receive escalations cannot see the chat with the AI agent. They complain that they must start every case from zero. What should `escalate_to_human` pass along?",
+    "stem": "**Scenario: Customer Support Resolution Agent**\n\nYou are building a customer support agent with the Claude Agent SDK. It handles returns, billing disputes and account issues through MCP tools: `get_customer`, `lookup_order`, `process_refund` and `escalate_to_human`. The goal is to resolve most cases at first contact and to escalate when needed.\n\nHuman agents who receive escalations cannot see the chat with the AI agent. They complain that they must start every case from zero. What should `escalate_to_human` pass along?",
     "options": [
       {
         "id": "a",
@@ -115,7 +115,7 @@
     "chapter": "agentic-architecture",
     "skill": "agent-sdk-hooks",
     "type": "single",
-    "stem": "*Scenario: You are building a customer support agent with the Claude Agent SDK. Its MCP tools include `get_customer`, `lookup_order`, `process_refund` and `escalate_to_human`.*\n\n`lookup_order` returns dates as Unix timestamps, a shipping MCP tool returns ISO 8601, and a billing tool returns numeric status codes. The agent often miscalculates return windows. You don't control these MCP servers. What should you do?",
+    "stem": "**Scenario: Customer Support Resolution Agent**\n\nYou are building a customer support agent with the Claude Agent SDK. It handles returns, billing disputes and account issues through MCP tools: `get_customer`, `lookup_order`, `process_refund` and `escalate_to_human`. The goal is to resolve most cases at first contact and to escalate when needed.\n\n`lookup_order` returns dates as Unix timestamps, a shipping MCP tool returns ISO 8601, and a billing tool returns numeric status codes. The agent often miscalculates return windows. You don't control these MCP servers. What should you do?",
     "options": [
       {
         "id": "a",
@@ -154,7 +154,7 @@
     "chapter": "agentic-architecture",
     "skill": "agent-sdk-hooks",
     "type": "single",
-    "stem": "*Scenario: You are building a customer support agent with the Claude Agent SDK. Its MCP tools include `get_customer`, `lookup_order`, `process_refund` and `escalate_to_human`.*\n\nCompany policy says that every refund above $500 must be approved by a person. How should you enforce this in the Agent SDK?",
+    "stem": "**Scenario: Customer Support Resolution Agent**\n\nYou are building a customer support agent with the Claude Agent SDK. It handles returns, billing disputes and account issues through MCP tools: `get_customer`, `lookup_order`, `process_refund` and `escalate_to_human`. The goal is to resolve most cases at first contact and to escalate when needed.\n\nCompany policy says that every refund above $500 must be approved by a person. How should you enforce this in the Agent SDK?",
     "options": [
       {
         "id": "a",
@@ -193,7 +193,7 @@
     "chapter": "agentic-architecture",
     "skill": "session-management",
     "type": "single",
-    "stem": "*Scenario: Your team uses Claude Code to generate, refactor, debug and document code.*\n\nClaude has spent an hour analyzing a module. You now want to try two different refactoring approaches, both starting from that analysis, without one influencing the other. What should you use?",
+    "stem": "**Scenario: Code Generation with Claude Code**\n\nYour team uses Claude Code to generate, refactor, debug and document code. You are setting up `CLAUDE.md` files, rules, skills and working habits for the whole team.\n\nClaude has spent an hour analyzing a module. You now want to try two different refactoring approaches, both starting from that analysis, without one influencing the other. What should you use?",
     "options": [
       {
         "id": "a",
@@ -232,7 +232,7 @@
     "chapter": "agentic-architecture",
     "skill": "session-management",
     "type": "single",
-    "stem": "*Scenario: Your team uses Claude Code to generate, refactor, debug and document code.*\n\nTwo weeks ago you investigated a service in a named session. Since then, most of the files it read have been rewritten and the folder structure has changed. You want to continue the investigation. What is the most reliable approach?",
+    "stem": "**Scenario: Code Generation with Claude Code**\n\nYour team uses Claude Code to generate, refactor, debug and document code. You are setting up `CLAUDE.md` files, rules, skills and working habits for the whole team.\n\nTwo weeks ago you investigated a service in a named session. Since then, most of the files it read have been rewritten and the folder structure has changed. You want to continue the investigation. What is the most reliable approach?",
     "options": [
       {
         "id": "a",
@@ -268,7 +268,7 @@
     "chapter": "agentic-architecture",
     "skill": "coordinator-subagent",
     "type": "single",
-    "stem": "*Scenario: You are building a research system with the Claude Agent SDK. A coordinator delegates to subagents that search the web, analyze documents, synthesize findings and write cited reports.*\n\nEvery question, including \"When was the company founded?\", passes through the search, analysis, synthesis and report subagents. Simple answers take minutes. What should you change?",
+    "stem": "**Scenario: Multi-Agent Research System**\n\nYou are building a research system with the Claude Agent SDK. A coordinator delegates to subagents that search the web, analyze documents, synthesize findings and write cited reports.\n\nEvery question, including \"When was the company founded?\", passes through the search, analysis, synthesis and report subagents. Simple answers take minutes. What should you change?",
     "options": [
       {
         "id": "a",
@@ -304,7 +304,7 @@
     "chapter": "agentic-architecture",
     "skill": "coordinator-subagent",
     "type": "single",
-    "stem": "*Scenario: You are building a research system with the Claude Agent SDK. A coordinator delegates to subagents that search the web, analyze documents, synthesize findings and write cited reports.*\n\nReports are well written but often lack an important aspect of the topic. The gap becomes visible only once the synthesis is finished. Which design best addresses this?",
+    "stem": "**Scenario: Multi-Agent Research System**\n\nYou are building a research system with the Claude Agent SDK. A coordinator delegates to subagents that search the web, analyze documents, synthesize findings and write cited reports.\n\nReports are well written but often lack an important aspect of the topic. The gap becomes visible only once the synthesis is finished. Which design best addresses this?",
     "options": [
       {
         "id": "a",
@@ -340,7 +340,7 @@
     "chapter": "agentic-architecture",
     "skill": "subagent-context",
     "type": "single",
-    "stem": "*Scenario: You are building a research system with the Claude Agent SDK. A coordinator delegates to subagents that search the web, analyze documents, synthesize findings and write cited reports.*\n\nThe coordinator's responses say \"I'll delegate this to the search agent\", but no subagent ever starts. The agent definitions are correct, and `allowedTools` contains \"Read\" and \"WebSearch\". What is missing?",
+    "stem": "**Scenario: Multi-Agent Research System**\n\nYou are building a research system with the Claude Agent SDK. A coordinator delegates to subagents that search the web, analyze documents, synthesize findings and write cited reports.\n\nThe coordinator's responses say \"I'll delegate this to the search agent\", but no subagent ever starts. The agent definitions are correct, and `allowedTools` contains \"Read\" and \"WebSearch\". What is missing?",
     "options": [
       {
         "id": "a",
@@ -379,7 +379,7 @@
     "chapter": "agentic-architecture",
     "skill": "subagent-context",
     "type": "single",
-    "stem": "*Scenario: You are building a research system with the Claude Agent SDK. A coordinator delegates to subagents that search the web, analyze documents, synthesize findings and write cited reports.*\n\nThe coordinator calls the synthesis subagent with the prompt \"Synthesize the findings gathered so far.\" The output is generic and cites no sources, although search and analysis worked well. What is the cause?",
+    "stem": "**Scenario: Multi-Agent Research System**\n\nYou are building a research system with the Claude Agent SDK. A coordinator delegates to subagents that search the web, analyze documents, synthesize findings and write cited reports.\n\nThe coordinator calls the synthesis subagent with the prompt \"Synthesize the findings gathered so far.\" The output is generic and cites no sources, although search and analysis worked well. What is the cause?",
     "options": [
       {
         "id": "a",
@@ -418,7 +418,7 @@
     "chapter": "agentic-architecture",
     "skill": "subagent-context",
     "type": "single",
-    "stem": "*Scenario: You are building a research system with the Claude Agent SDK. A coordinator delegates to subagents that search the web, analyze documents, synthesize findings and write cited reports.*\n\nThree subagents research independent subtopics, and each takes two minutes. Logs show the coordinator calling one, waiting for the result, and then calling the next in a new turn. How do you cut the total time?",
+    "stem": "**Scenario: Multi-Agent Research System**\n\nYou are building a research system with the Claude Agent SDK. A coordinator delegates to subagents that search the web, analyze documents, synthesize findings and write cited reports.\n\nThree subagents research independent subtopics, and each takes two minutes. Logs show the coordinator calling one, waiting for the result, and then calling the next in a new turn. How do you cut the total time?",
     "options": [
       {
         "id": "a",
@@ -457,7 +457,7 @@
     "chapter": "agentic-architecture",
     "skill": "task-decomposition",
     "type": "single",
-    "stem": "*Scenario: You are building a research system with the Claude Agent SDK. A coordinator delegates to subagents that search the web, analyze documents, synthesize findings and write cited reports.*\n\nYour system uses a fixed five-step pipeline. It works for company profiles, but for questions such as \"Why did this market collapse?\" it misses leads that appear halfway through. What should you use for these questions?",
+    "stem": "**Scenario: Multi-Agent Research System**\n\nYou are building a research system with the Claude Agent SDK. A coordinator delegates to subagents that search the web, analyze documents, synthesize findings and write cited reports.\n\nYour system uses a fixed five-step pipeline. It works for company profiles, but for questions such as \"Why did this market collapse?\" it misses leads that appear halfway through. What should you use for these questions?",
     "options": [
       {
         "id": "a",
@@ -493,7 +493,7 @@
     "chapter": "agentic-architecture",
     "skill": "agentic-loops",
     "type": "single",
-    "stem": "*Scenario: You are building an agent that helps engineers explore codebases and automate tasks, using built-in tools (Read, Write, Edit, Bash, Grep, Glob) and MCP servers.*\n\nYour custom agent calls the same search tool with the same input again and again. Your code runs the tool and writes the output to a log file, then sends the original messages back to Claude. What is wrong?",
+    "stem": "**Scenario: Developer Productivity with Claude**\n\nYou are building an agent that helps engineers explore unfamiliar codebases, understand legacy systems and automate repetitive tasks. It uses the built-in tools (Read, Write, Edit, Bash, Grep, Glob) and MCP servers.\n\nYour custom agent calls the same search tool with the same input again and again. Your code runs the tool and writes the output to a log file, then sends the original messages back to Claude. What is wrong?",
     "options": [
       {
         "id": "a",
@@ -532,7 +532,7 @@
     "chapter": "agentic-architecture",
     "skill": "agentic-loops",
     "type": "single",
-    "stem": "*Scenario: You are building an agent that helps engineers explore codebases and automate tasks, using built-in tools (Read, Write, Edit, Bash, Grep, Glob) and MCP servers.*\n\nYour agent always stops after 8 iterations and then reports \"Task completed\". Short tasks work, but longer refactorings are left half finished. What is the best correction?",
+    "stem": "**Scenario: Developer Productivity with Claude**\n\nYou are building an agent that helps engineers explore unfamiliar codebases, understand legacy systems and automate repetitive tasks. It uses the built-in tools (Read, Write, Edit, Bash, Grep, Glob) and MCP servers.\n\nYour agent always stops after 8 iterations and then reports \"Task completed\". Short tasks work, but longer refactorings are left half finished. What is the best correction?",
     "options": [
       {
         "id": "a",
@@ -568,7 +568,7 @@
     "chapter": "agentic-architecture",
     "skill": "task-decomposition",
     "type": "single",
-    "stem": "*Scenario: You are building an agent that helps engineers explore codebases and automate tasks, using built-in tools (Read, Write, Edit, Bash, Grep, Glob) and MCP servers.*\n\nAn engineer asks the agent to \"document this legacy system\". It has 400 modules and almost no existing documentation. How should the agent break down the work?",
+    "stem": "**Scenario: Developer Productivity with Claude**\n\nYou are building an agent that helps engineers explore unfamiliar codebases, understand legacy systems and automate repetitive tasks. It uses the built-in tools (Read, Write, Edit, Bash, Grep, Glob) and MCP servers.\n\nAn engineer asks the agent to \"document this legacy system\". It has 400 modules and almost no existing documentation. How should the agent break down the work?",
     "options": [
       {
         "id": "a",

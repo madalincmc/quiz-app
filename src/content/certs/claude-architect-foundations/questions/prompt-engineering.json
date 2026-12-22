@@ -4,7 +4,7 @@
     "chapter": "prompt-engineering",
     "skill": "explicit-criteria",
     "type": "single",
-    "stem": "*Scenario: You are integrating Claude Code into a CI/CD pipeline that reviews pull requests, generates tests and posts feedback.*\n\nYour review prompt says \"Be conservative and report only high-confidence issues.\" Developers still see many irrelevant comments. What change is most likely to improve precision?",
+    "stem": "**Scenario: Claude Code for Continuous Integration**\n\nYou are integrating Claude Code into a CI/CD pipeline. It reviews pull requests, generates tests and posts feedback. The feedback must be actionable, with few false positives.\n\nYour review prompt says \"Be conservative and report only high-confidence issues.\" Developers still see many irrelevant comments. What change is most likely to improve precision?",
     "options": [
       {
         "id": "a",
@@ -40,7 +40,7 @@
     "chapter": "prompt-engineering",
     "skill": "explicit-criteria",
     "type": "single",
-    "stem": "*Scenario: You are integrating Claude Code into a CI/CD pipeline that reviews pull requests, generates tests and posts feedback.*\n\nSecurity and bug findings are accurate, but 60% of the \"outdated comment\" findings are wrong. Developers have started to ignore every review comment. What should you do first?",
+    "stem": "**Scenario: Claude Code for Continuous Integration**\n\nYou are integrating Claude Code into a CI/CD pipeline. It reviews pull requests, generates tests and posts feedback. The feedback must be actionable, with few false positives.\n\nSecurity and bug findings are accurate, but 60% of the \"outdated comment\" findings are wrong. Developers have started to ignore every review comment. What should you do first?",
     "options": [
       {
         "id": "a",
@@ -76,7 +76,7 @@
     "chapter": "prompt-engineering",
     "skill": "few-shot",
     "type": "single",
-    "stem": "*Scenario: You are integrating Claude Code into a CI/CD pipeline that reviews pull requests, generates tests and posts feedback.*\n\nYour prompt describes in detail what each finding must contain. Even so, some findings have a location and a concrete fix, while others are vague. What is the most effective next step?",
+    "stem": "**Scenario: Claude Code for Continuous Integration**\n\nYou are integrating Claude Code into a CI/CD pipeline. It reviews pull requests, generates tests and posts feedback. The feedback must be actionable, with few false positives.\n\nYour prompt describes in detail what each finding must contain. Even so, some findings have a location and a concrete fix, while others are vague. What is the most effective next step?",
     "options": [
       {
         "id": "a",
@@ -112,7 +112,7 @@
     "chapter": "prompt-engineering",
     "skill": "multi-pass-review",
     "type": "single",
-    "stem": "*Scenario: You are integrating Claude Code into a CI/CD pipeline that reviews pull requests, generates tests and posts feedback.*\n\nOne Claude session writes a feature and then reviews its own code. It rarely finds problems, although human reviewers do. What is the most effective improvement?",
+    "stem": "**Scenario: Claude Code for Continuous Integration**\n\nYou are integrating Claude Code into a CI/CD pipeline. It reviews pull requests, generates tests and posts feedback. The feedback must be actionable, with few false positives.\n\nOne Claude session writes a feature and then reviews its own code. It rarely finds problems, although human reviewers do. What is the most effective improvement?",
     "options": [
       {
         "id": "a",
@@ -148,7 +148,7 @@
     "chapter": "prompt-engineering",
     "skill": "multi-pass-review",
     "type": "single",
-    "stem": "*Scenario: You are integrating Claude Code into a CI/CD pipeline that reviews pull requests, generates tests and posts feedback.*\n\nYou already review each file of a pull request in its own pass, and local issues are caught well. But you miss cases where a changed function breaks callers in other files. What should you add?",
+    "stem": "**Scenario: Claude Code for Continuous Integration**\n\nYou are integrating Claude Code into a CI/CD pipeline. It reviews pull requests, generates tests and posts feedback. The feedback must be actionable, with few false positives.\n\nYou already review each file of a pull request in its own pass, and local issues are caught well. But you miss cases where a changed function breaks callers in other files. What should you add?",
     "options": [
       {
         "id": "a",
@@ -184,7 +184,7 @@
     "chapter": "prompt-engineering",
     "skill": "few-shot",
     "type": "single",
-    "stem": "*Scenario: You are building a system that extracts data from unstructured documents and validates it against JSON schemas.*\n\nExtraction works on contracts that list payment terms in a table. When the terms appear inside a paragraph, the field is often returned as null even though the information is there. What should you do?",
+    "stem": "**Scenario: Structured Data Extraction**\n\nYou are building a system that extracts data from unstructured documents, validates it against JSON schemas and passes it to downstream systems. Accuracy must stay high, including on edge cases.\n\nExtraction works on contracts that list payment terms in a table. When the terms appear inside a paragraph, the field is often returned as null even though the information is there. What should you do?",
     "options": [
       {
         "id": "a",
@@ -220,7 +220,7 @@
     "chapter": "prompt-engineering",
     "skill": "structured-output",
     "type": "single",
-    "stem": "*Scenario: You are building a system that extracts data from unstructured documents and validates it against JSON schemas.*\n\nYou receive invoices, contracts and delivery notes, and you don't know the type in advance. Each has its own extraction tool. Sometimes Claude answers in text instead of calling a tool. Which setting guarantees structured output while Claude picks the right schema?",
+    "stem": "**Scenario: Structured Data Extraction**\n\nYou are building a system that extracts data from unstructured documents, validates it against JSON schemas and passes it to downstream systems. Accuracy must stay high, including on edge cases.\n\nYou receive invoices, contracts and delivery notes, and you don't know the type in advance. Each has its own extraction tool. Sometimes Claude answers in text instead of calling a tool. Which setting guarantees structured output while Claude picks the right schema?",
     "options": [
       {
         "id": "a",
@@ -259,7 +259,7 @@
     "chapter": "prompt-engineering",
     "skill": "structured-output",
     "type": "single",
-    "stem": "*Scenario: You are building a system that extracts data from unstructured documents and validates it against JSON schemas.*\n\nSome invoices have no purchase order number. The schema defines `po_number` as a required string, and Claude fills in plausible but invented numbers. What is the best fix?",
+    "stem": "**Scenario: Structured Data Extraction**\n\nYou are building a system that extracts data from unstructured documents, validates it against JSON schemas and passes it to downstream systems. Accuracy must stay high, including on edge cases.\n\nSome invoices have no purchase order number. The schema defines `po_number` as a required string, and Claude fills in plausible but invented numbers. What is the best fix?",
     "options": [
       {
         "id": "a",
@@ -295,7 +295,7 @@
     "chapter": "prompt-engineering",
     "skill": "validation-retry",
     "type": "single",
-    "stem": "*Scenario: You are building a system that extracts data from unstructured documents and validates it against JSON schemas.*\n\nAll invoice extractions pass strict JSON schema validation, yet in some the line items don't add up to the total. How should you detect this?",
+    "stem": "**Scenario: Structured Data Extraction**\n\nYou are building a system that extracts data from unstructured documents, validates it against JSON schemas and passes it to downstream systems. Accuracy must stay high, including on edge cases.\n\nAll invoice extractions pass strict JSON schema validation, yet in some the line items don't add up to the total. How should you detect this?",
     "options": [
       {
         "id": "a",
@@ -331,7 +331,7 @@
     "chapter": "prompt-engineering",
     "skill": "validation-retry",
     "type": "single",
-    "stem": "*Scenario: You are building a system that extracts data from unstructured documents and validates it against JSON schemas.*\n\nTwo extractions fail validation. In the first, a date is in the wrong format. In the second, a price is missing because it appears only in an annex that you weren't sent. How should you handle them?",
+    "stem": "**Scenario: Structured Data Extraction**\n\nYou are building a system that extracts data from unstructured documents, validates it against JSON schemas and passes it to downstream systems. Accuracy must stay high, including on edge cases.\n\nTwo extractions fail validation. In the first, a date is in the wrong format. In the second, a price is missing because it appears only in an annex that you weren't sent. How should you handle them?",
     "options": [
       {
         "id": "a",
@@ -367,7 +367,7 @@
     "chapter": "prompt-engineering",
     "skill": "batch-processing",
     "type": "single",
-    "stem": "*Scenario: You are building a system that extracts data from unstructured documents and validates it against JSON schemas.*\n\nDocuments arrive continuously, and each result is due within 36 hours of arrival. You use the Message Batches API, which can take up to 24 hours. Your post-processing takes 2 hours. Which submission schedule is the least frequent one that always meets the deadline?",
+    "stem": "**Scenario: Structured Data Extraction**\n\nYou are building a system that extracts data from unstructured documents, validates it against JSON schemas and passes it to downstream systems. Accuracy must stay high, including on edge cases.\n\nDocuments arrive continuously, and each result is due within 36 hours of arrival. You use the Message Batches API, which can take up to 24 hours. Your post-processing takes 2 hours. Which submission schedule is the least frequent one that always meets the deadline?",
     "options": [
       {
         "id": "a",
@@ -406,7 +406,7 @@
     "chapter": "prompt-engineering",
     "skill": "batch-processing",
     "type": "single",
-    "stem": "*Scenario: You are building a system that extracts data from unstructured documents and validates it against JSON schemas.*\n\nIn a batch of 1,000 documents, 37 requests fail because the documents exceed the context limit. What is the most efficient way to finish the job?",
+    "stem": "**Scenario: Structured Data Extraction**\n\nYou are building a system that extracts data from unstructured documents, validates it against JSON schemas and passes it to downstream systems. Accuracy must stay high, including on edge cases.\n\nIn a batch of 1,000 documents, 37 requests fail because the documents exceed the context limit. What is the most efficient way to finish the job?",
     "options": [
       {
         "id": "a",

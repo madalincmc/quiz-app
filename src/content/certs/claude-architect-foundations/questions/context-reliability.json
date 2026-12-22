@@ -4,7 +4,7 @@
     "chapter": "context-reliability",
     "skill": "context-preservation",
     "type": "single",
-    "stem": "*Scenario: You are building a customer support agent with the Claude Agent SDK. Its MCP tools include `get_customer`, `lookup_order`, `process_refund` and `escalate_to_human`.*\n\nIn long conversations, older turns are summarized to save context. Afterwards the agent says a refund is \"around $200\" when it was promised as $214.50 by March 3. What is the most effective fix?",
+    "stem": "**Scenario: Customer Support Resolution Agent**\n\nYou are building a customer support agent with the Claude Agent SDK. It handles returns, billing disputes and account issues through MCP tools: `get_customer`, `lookup_order`, `process_refund` and `escalate_to_human`. The goal is to resolve most cases at first contact and to escalate when needed.\n\nIn long conversations, older turns are summarized to save context. Afterwards the agent says a refund is \"around $200\" when it was promised as $214.50 by March 3. What is the most effective fix?",
     "options": [
       {
         "id": "a",
@@ -40,7 +40,7 @@
     "chapter": "context-reliability",
     "skill": "escalation",
     "type": "single",
-    "stem": "*Scenario: You are building a customer support agent with the Claude Agent SDK. Its MCP tools include `get_customer`, `lookup_order`, `process_refund` and `escalate_to_human`.*\n\nA customer's first message is: \"I don't want to talk to a bot. Give me a person.\" The account shows a standard late delivery that the agent could resolve in one step. What should the agent do?",
+    "stem": "**Scenario: Customer Support Resolution Agent**\n\nYou are building a customer support agent with the Claude Agent SDK. It handles returns, billing disputes and account issues through MCP tools: `get_customer`, `lookup_order`, `process_refund` and `escalate_to_human`. The goal is to resolve most cases at first contact and to escalate when needed.\n\nA customer's first message is: \"I don't want to talk to a bot. Give me a person.\" The account shows a standard late delivery that the agent could resolve in one step. What should the agent do?",
     "options": [
       {
         "id": "a",
@@ -76,7 +76,7 @@
     "chapter": "context-reliability",
     "skill": "escalation",
     "type": "single",
-    "stem": "*Scenario: You are building a customer support agent with the Claude Agent SDK. Its MCP tools include `get_customer`, `lookup_order`, `process_refund` and `escalate_to_human`.*\n\n`get_customer` is called with the name \"Andrei Ionescu\" and returns three accounts. The customer wants to change a delivery address. What should the agent do next?",
+    "stem": "**Scenario: Customer Support Resolution Agent**\n\nYou are building a customer support agent with the Claude Agent SDK. It handles returns, billing disputes and account issues through MCP tools: `get_customer`, `lookup_order`, `process_refund` and `escalate_to_human`. The goal is to resolve most cases at first contact and to escalate when needed.\n\n`get_customer` is called with the name \"Andrei Ionescu\" and returns three accounts. The customer wants to change a delivery address. What should the agent do next?",
     "options": [
       {
         "id": "a",
@@ -112,7 +112,7 @@
     "chapter": "context-reliability",
     "skill": "codebase-exploration",
     "type": "single",
-    "stem": "*Scenario: Your team uses Claude Code to generate, refactor, debug and document code.*\n\nThree hours into exploring a legacy codebase, Claude starts describing \"the typical repository pattern\" instead of the `OrderLedger` class it analyzed earlier. What practice best prevents this?",
+    "stem": "**Scenario: Code Generation with Claude Code**\n\nYour team uses Claude Code to generate, refactor, debug and document code. You are setting up `CLAUDE.md` files, rules, skills and working habits for the whole team.\n\nThree hours into exploring a legacy codebase, Claude starts describing \"the typical repository pattern\" instead of the `OrderLedger` class it analyzed earlier. What practice best prevents this?",
     "options": [
       {
         "id": "a",
@@ -148,7 +148,7 @@
     "chapter": "context-reliability",
     "skill": "codebase-exploration",
     "type": "single",
-    "stem": "*Scenario: Your team uses Claude Code to generate, refactor, debug and document code.*\n\nA coordinator runs six agents that refactor modules overnight. Last night the process crashed after four had finished, and all the work was repeated. How should you design recovery?",
+    "stem": "**Scenario: Code Generation with Claude Code**\n\nYour team uses Claude Code to generate, refactor, debug and document code. You are setting up `CLAUDE.md` files, rules, skills and working habits for the whole team.\n\nA coordinator runs six agents that refactor modules overnight. Last night the process crashed after four had finished, and all the work was repeated. How should you design recovery?",
     "options": [
       {
         "id": "a",
@@ -184,7 +184,7 @@
     "chapter": "context-reliability",
     "skill": "error-propagation",
     "type": "single",
-    "stem": "*Scenario: You are building a research system with the Claude Agent SDK. A coordinator delegates to subagents that search the web, analyze documents, synthesize findings and write cited reports.*\n\nOne of four sources is still unavailable after the subagent's own retries. Three sections of the report are well supported, and one depends on the missing source. What should the system deliver?",
+    "stem": "**Scenario: Multi-Agent Research System**\n\nYou are building a research system with the Claude Agent SDK. A coordinator delegates to subagents that search the web, analyze documents, synthesize findings and write cited reports.\n\nOne of four sources is still unavailable after the subagent's own retries. Three sections of the report are well supported, and one depends on the missing source. What should the system deliver?",
     "options": [
       {
         "id": "a",
@@ -220,7 +220,7 @@
     "chapter": "context-reliability",
     "skill": "provenance",
     "type": "single",
-    "stem": "*Scenario: You are building a research system with the Claude Agent SDK. A coordinator delegates to subagents that search the web, analyze documents, synthesize findings and write cited reports.*\n\nTwo credible sources give adoption rates of 34% and 41%. One surveyed companies in 2023, the other in 2025. How should the subagents and the synthesis handle this?",
+    "stem": "**Scenario: Multi-Agent Research System**\n\nYou are building a research system with the Claude Agent SDK. A coordinator delegates to subagents that search the web, analyze documents, synthesize findings and write cited reports.\n\nTwo credible sources give adoption rates of 34% and 41%. One surveyed companies in 2023, the other in 2025. How should the subagents and the synthesis handle this?",
     "options": [
       {
         "id": "a",
@@ -256,7 +256,7 @@
     "chapter": "context-reliability",
     "skill": "context-preservation",
     "type": "single",
-    "stem": "*Scenario: You are building a system that extracts data from unstructured documents and validates it against JSON schemas.*\n\nYou combine findings from 40 document sections into one long input. The final output covers the first and last sections well but often omits findings from the middle. What should you change in the input?",
+    "stem": "**Scenario: Structured Data Extraction**\n\nYou are building a system that extracts data from unstructured documents, validates it against JSON schemas and passes it to downstream systems. Accuracy must stay high, including on edge cases.\n\nYou combine findings from 40 document sections into one long input. The final output covers the first and last sections well but often omits findings from the middle. What should you change in the input?",
     "options": [
       {
         "id": "a",
@@ -292,7 +292,7 @@
     "chapter": "context-reliability",
     "skill": "human-review",
     "type": "single",
-    "stem": "*Scenario: You are building a system that extracts data from unstructured documents and validates it against JSON schemas.*\n\nYour extraction system is 97% accurate overall. Management wants to stop human review for all high-confidence extractions. What should you check first?",
+    "stem": "**Scenario: Structured Data Extraction**\n\nYou are building a system that extracts data from unstructured documents, validates it against JSON schemas and passes it to downstream systems. Accuracy must stay high, including on edge cases.\n\nYour extraction system is 97% accurate overall. Management wants to stop human review for all high-confidence extractions. What should you check first?",
     "options": [
       {
         "id": "a",
