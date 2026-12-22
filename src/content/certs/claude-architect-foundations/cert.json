@@ -1,0 +1,299 @@
+{
+  "id": "claude-architect-foundations",
+  "title": "Claude Certified Architect – Foundations",
+  "shortTitle": "Claude Architect",
+  "code": "CCAR-F",
+  "provider": "Anthropic",
+  "description": "Designing production applications with Claude: agentic architecture, tool design and MCP, Claude Code workflows, prompt engineering and structured output, and context management.",
+  "order": 2,
+  "exam": {
+    "questionCount": 60,
+    "durationMinutes": 120,
+    "passingScore": 0.72,
+    "note": "Based on the official Exam Guide v1.2 (effective December 2026). The real exam has 60 scenario-based multiple-choice items in 120 minutes, built around 4 scenarios drawn from a bank of 6. It reports a scaled score of 100–1,000 with 720 to pass, which isn't the same as 72% correct, so the pass mark here is an approximation. Mocks here mix questions from all 6 scenarios."
+  },
+  "officialExam": {
+    "audience": "Solution architects who design and build production applications with Claude, typically with 6 or more months of hands-on experience with the Claude API, the Claude Agent SDK, Claude Code and the Model Context Protocol (MCP).",
+    "facts": [
+      {
+        "label": "Exam code",
+        "value": "CCAR-F"
+      },
+      {
+        "label": "Questions",
+        "value": "60 items"
+      },
+      {
+        "label": "Format",
+        "value": "Scenario-based multiple choice",
+        "detail": "4 scenarios drawn at random from a bank of 6."
+      },
+      {
+        "label": "Time limit",
+        "value": "120 minutes"
+      },
+      {
+        "label": "Passing score",
+        "value": "720 / 1,000",
+        "detail": "Scaled score on a range of 100–1,000. Criterion-referenced: you are measured against a fixed standard, not other candidates."
+      },
+      {
+        "label": "Exam fee",
+        "value": "$125 USD",
+        "detail": "Charged for each attempt. Partner discounts may apply."
+      },
+      {
+        "label": "Delivery",
+        "value": "Proctored",
+        "detail": "Online (Pearson OnVUE) or at a Pearson test center. Accommodations must be approved before you schedule."
+      },
+      {
+        "label": "Registration",
+        "value": "Anthropic Partner Academy, then Pearson VUE",
+        "detail": "Anthropic's partner FAQ asks for a work email at a Claude partner company. Confirm this when you register."
+      },
+      {
+        "label": "Identification",
+        "value": "Valid government-issued photo ID",
+        "detail": "The name must match your registration exactly. You can correct it yourself once, before you confirm your profile."
+      },
+      {
+        "label": "Results",
+        "value": "Pass/fail with scaled score",
+        "detail": "The score report also shows percent correct by domain; that breakdown does not decide pass or fail."
+      },
+      {
+        "label": "Validity",
+        "value": "12 months",
+        "detail": "Renew on time with a free, non-proctored assessment. If the credential lapses, you retake the full exam."
+      },
+      {
+        "label": "Retakes",
+        "value": "Up to 4 attempts in 12 months",
+        "detail": "Waiting periods: 14 days after the first fail, 30 days after the second, 90 days after the third."
+      },
+      {
+        "label": "Rescheduling",
+        "value": "Up to 1 hour before (online), 48 hours before (test center)",
+        "detail": "Later changes or a no-show forfeit the fee."
+      },
+      {
+        "label": "Exam scenarios",
+        "value": "6 in the bank",
+        "detail": "Customer support resolution agent; code generation with Claude Code; multi-agent research system; developer productivity with Claude; Claude Code for continuous integration; structured data extraction."
+      },
+      {
+        "label": "Exam-day rules",
+        "value": "No notes, AI tools, phones or second monitor",
+        "detail": "Unscheduled breaks aren't allowed unless approved in advance. All exam content is confidential."
+      }
+    ],
+    "source": {
+      "title": "Claude Certified Architect – Foundations Exam Guide",
+      "version": "1.2",
+      "effective": "December 2026"
+    }
+  },
+  "practiceSizes": [
+    10,
+    20,
+    40
+  ],
+  "chapters": [
+    {
+      "id": "agentic-architecture",
+      "title": "Agentic Architecture & Orchestration",
+      "description": "Agentic loops, multi-agent orchestration, workflow enforcement, hooks, task decomposition and session management.",
+      "order": 1,
+      "examWeight": 27,
+      "skills": [
+        {
+          "id": "agentic-loops",
+          "title": "Agentic Loops",
+          "description": "Controlling the loop with stop_reason, returning tool results to the conversation, and avoiding text parsing or iteration caps as the main way to stop."
+        },
+        {
+          "id": "coordinator-subagent",
+          "title": "Coordinator-Subagent Orchestration",
+          "description": "Hub-and-spoke designs in which a coordinator breaks down work, picks the subagents it needs, combines results and closes coverage gaps."
+        },
+        {
+          "id": "subagent-context",
+          "title": "Subagent Invocation and Context Passing",
+          "description": "Starting subagents with the Task tool, giving each one its full context explicitly, and running independent ones in parallel."
+        },
+        {
+          "id": "enforcement-handoff",
+          "title": "Workflow Enforcement and Handoff",
+          "description": "Choosing programmatic gates over prompt guidance when compliance must be certain, and writing structured handoffs for people."
+        },
+        {
+          "id": "agent-sdk-hooks",
+          "title": "Agent SDK Hooks",
+          "description": "Using hooks to block calls that break policy and to normalize tool results before the model sees them."
+        },
+        {
+          "id": "task-decomposition",
+          "title": "Task Decomposition Strategies",
+          "description": "Choosing between fixed prompt chains for predictable work and adaptive plans for open-ended investigation."
+        },
+        {
+          "id": "session-management",
+          "title": "Session State, Resumption and Forking",
+          "description": "Resuming named sessions, forking to compare approaches, and starting fresh with a summary when results are stale."
+        }
+      ]
+    },
+    {
+      "id": "tool-design-mcp",
+      "title": "Tool Design & MCP Integration",
+      "description": "Tool interfaces, structured errors, tool distribution and choice, MCP servers and built-in tools.",
+      "order": 2,
+      "examWeight": 18,
+      "skills": [
+        {
+          "id": "tool-interfaces",
+          "title": "Tool Interfaces and Descriptions",
+          "description": "Writing descriptions that separate similar tools, splitting generic tools, and spotting prompt wording that skews tool selection."
+        },
+        {
+          "id": "structured-errors",
+          "title": "Structured MCP Error Responses",
+          "description": "Returning isError with a category, a retryable flag and an explanation, and keeping access failures apart from valid empty results."
+        },
+        {
+          "id": "tool-distribution",
+          "title": "Tool Distribution and Tool Choice",
+          "description": "Giving each agent only the tools its role needs, and using tool_choice auto, any or a named tool."
+        },
+        {
+          "id": "mcp-integration",
+          "title": "MCP Server Integration",
+          "description": "Project and user scope, environment variables for credentials, and MCP resources as content catalogs."
+        },
+        {
+          "id": "built-in-tools",
+          "title": "Built-In Tools",
+          "description": "Choosing among Read, Write, Edit, Bash, Grep and Glob, and exploring a codebase step by step."
+        }
+      ]
+    },
+    {
+      "id": "claude-code",
+      "title": "Claude Code Configuration & Workflows",
+      "description": "CLAUDE.md, permissions, skills, path-specific rules, plan mode, iterative refinement and CI/CD.",
+      "order": 3,
+      "examWeight": 20,
+      "skills": [
+        {
+          "id": "claude-md",
+          "title": "CLAUDE.md, Permissions and Hooks",
+          "description": "User, project and directory instructions, imports and rule files, and enforcing requirements with permission rules and hooks."
+        },
+        {
+          "id": "commands-skills",
+          "title": "Slash Commands and Skills",
+          "description": "Project and personal commands and skills, and frontmatter such as context: fork, allowed-tools and argument-hint."
+        },
+        {
+          "id": "path-rules",
+          "title": "Path-Specific Rules",
+          "description": "Rule files with glob patterns that load conventions only for matching files."
+        },
+        {
+          "id": "plan-mode",
+          "title": "Plan Mode vs Direct Execution",
+          "description": "Planning large or ambiguous changes, executing small clear ones directly, and using the Explore subagent for discovery."
+        },
+        {
+          "id": "iterative-refinement",
+          "title": "Iterative Refinement",
+          "description": "Input/output examples, test-driven iteration, the interview pattern, and deciding when to report problems together."
+        },
+        {
+          "id": "ci-cd",
+          "title": "Claude Code in CI/CD",
+          "description": "Non-interactive runs, schema-based output, turn and budget limits, system prompt flags and REVIEW.md."
+        }
+      ]
+    },
+    {
+      "id": "prompt-engineering",
+      "title": "Prompt Engineering & Structured Output",
+      "description": "Explicit criteria, few-shot examples, JSON schemas, validation and retry, batch processing and multi-pass review.",
+      "order": 4,
+      "examWeight": 20,
+      "skills": [
+        {
+          "id": "explicit-criteria",
+          "title": "Explicit Criteria",
+          "description": "Defining what to report and what to skip, with clear severity levels, to raise precision and keep developers' trust."
+        },
+        {
+          "id": "few-shot",
+          "title": "Few-Shot Prompting",
+          "description": "Using a few targeted examples for consistent format, ambiguous cases and varied document structures."
+        },
+        {
+          "id": "structured-output",
+          "title": "Structured Output with Tool Use",
+          "description": "JSON schemas through tool use, tool_choice settings, and nullable or enum fields that prevent invented values."
+        },
+        {
+          "id": "validation-retry",
+          "title": "Validation, Retry and Feedback Loops",
+          "description": "Retrying with specific errors, knowing when a retry can't help, and catching semantic errors a schema misses."
+        },
+        {
+          "id": "batch-processing",
+          "title": "Batch Processing",
+          "description": "Matching the Message Batches API to work that can wait, planning around the 24-hour window, and recovering failures by custom_id."
+        },
+        {
+          "id": "multi-pass-review",
+          "title": "Multi-Instance and Multi-Pass Review",
+          "description": "Independent review instances, and per-file passes combined with a cross-file pass."
+        }
+      ]
+    },
+    {
+      "id": "context-reliability",
+      "title": "Context Management & Reliability",
+      "description": "Preserving context, escalation, error propagation, large codebases, human review and provenance.",
+      "order": 5,
+      "examWeight": 15,
+      "skills": [
+        {
+          "id": "context-preservation",
+          "title": "Preserving Conversation Context",
+          "description": "Keeping exact facts outside summaries, trimming tool output, and ordering long inputs so the middle isn't lost."
+        },
+        {
+          "id": "escalation",
+          "title": "Escalation and Ambiguity Resolution",
+          "description": "Clear escalation triggers, honoring requests for a human, and asking for clarification when several records match."
+        },
+        {
+          "id": "error-propagation",
+          "title": "Error Propagation",
+          "description": "Passing structured error context to the coordinator, and reporting coverage gaps instead of hiding failures."
+        },
+        {
+          "id": "codebase-exploration",
+          "title": "Large Codebase Exploration",
+          "description": "Scratchpad files, subagents for verbose exploration, compaction and structured state for crash recovery."
+        },
+        {
+          "id": "human-review",
+          "title": "Human Review and Confidence Calibration",
+          "description": "Accuracy by document type and field, calibrated confidence, and stratified sampling before automating."
+        },
+        {
+          "id": "provenance",
+          "title": "Provenance and Uncertainty",
+          "description": "Keeping claims linked to sources and dates, and presenting conflicting figures without picking one arbitrarily."
+        }
+      ]
+    }
+  ]
+}

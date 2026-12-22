@@ -1,0 +1,326 @@
+[
+  {
+    "id": "context-reliability-001",
+    "chapter": "context-reliability",
+    "skill": "context-preservation",
+    "type": "single",
+    "stem": "*Scenario: You are building a customer support agent with the Claude Agent SDK. Its MCP tools include `get_customer`, `lookup_order`, `process_refund` and `escalate_to_human`.*\n\nIn long conversations, older turns are summarized to save context. Afterwards the agent says a refund is \"around $200\" when it was promised as $214.50 by March 3. What is the most effective fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ask the summarizer to write longer summaries with more detail about each older turn",
+        "explanation": "A longer summary can still round the figures, and it uses the context you wanted to save."
+      },
+      {
+        "id": "b",
+        "text": "Have the agent ask the customer to confirm the amount and date before each answer",
+        "explanation": "It shifts the burden to the customer, who isn't a reliable source for what was promised."
+      },
+      {
+        "id": "c",
+        "text": "Keep exact amounts, dates and order IDs in a case facts block outside the summary",
+        "explanation": "Correct. Facts outside the summary can't be blurred by compression."
+      },
+      {
+        "id": "d",
+        "text": "Summarize less often by waiting until the context window is almost completely full",
+        "explanation": "This only delays the problem. The first summary loses the exact values just the same."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Progressive summarization turns exact values into vague ones. Keep transactional facts in a separate block that goes into every prompt and is never summarized.",
+    "tags": [
+      "customer-support"
+    ]
+  },
+  {
+    "id": "context-reliability-002",
+    "chapter": "context-reliability",
+    "skill": "escalation",
+    "type": "single",
+    "stem": "*Scenario: You are building a customer support agent with the Claude Agent SDK. Its MCP tools include `get_customer`, `lookup_order`, `process_refund` and `escalate_to_human`.*\n\nA customer's first message is: \"I don't want to talk to a bot. Give me a person.\" The account shows a standard late delivery that the agent could resolve in one step. What should the agent do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Offer the one-step resolution first and escalate only if the customer declines it",
+        "explanation": "That suits a frustrated customer who hasn't asked for a person. Here the request is explicit."
+      },
+      {
+        "id": "b",
+        "text": "Escalate to a human right away, passing along the information it already has",
+        "explanation": "Correct. The request is explicit, so the agent escalates straight away."
+      },
+      {
+        "id": "c",
+        "text": "Investigate the late delivery fully, and then escalate with a complete case summary",
+        "explanation": "It delays a clear request. Investigation isn't a precondition for escalation."
+      },
+      {
+        "id": "d",
+        "text": "Ask what the problem is, so that it can judge whether a human is really needed",
+        "explanation": "It makes an explicit request depend on the agent's own judgment and adds frustration."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "An explicit request for a human is honored immediately, without investigating first, even when the issue looks simple.",
+    "tags": [
+      "customer-support"
+    ]
+  },
+  {
+    "id": "context-reliability-003",
+    "chapter": "context-reliability",
+    "skill": "escalation",
+    "type": "single",
+    "stem": "*Scenario: You are building a customer support agent with the Claude Agent SDK. Its MCP tools include `get_customer`, `lookup_order`, `process_refund` and `escalate_to_human`.*\n\n`get_customer` is called with the name \"Andrei Ionescu\" and returns three accounts. The customer wants to change a delivery address. What should the agent do next?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Escalate to a human agent, because the identity of the customer isn't certain",
+        "explanation": "Premature: one question solves this. Escalation is for policy gaps, explicit requests and real dead ends."
+      },
+      {
+        "id": "b",
+        "text": "Show the three accounts with their addresses and ask the customer to choose one",
+        "explanation": "It discloses other customers' personal data to someone who hasn't been identified yet."
+      },
+      {
+        "id": "c",
+        "text": "Use the account with the most recent order, because it is the most likely match",
+        "explanation": "This is a guess. When it is wrong, another customer's address is changed."
+      },
+      {
+        "id": "d",
+        "text": "Ask the customer for another identifier, such as an email address or order number",
+        "explanation": "Correct. One more identifier removes the ambiguity without exposing anyone's data."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "When a lookup returns several matches, ask for another identifier. Picking one by heuristics can change the wrong customer's data.",
+    "tags": [
+      "customer-support"
+    ]
+  },
+  {
+    "id": "context-reliability-004",
+    "chapter": "context-reliability",
+    "skill": "codebase-exploration",
+    "type": "single",
+    "stem": "*Scenario: Your team uses Claude Code to generate, refactor, debug and document code.*\n\nThree hours into exploring a legacy codebase, Claude starts describing \"the typical repository pattern\" instead of the `OrderLedger` class it analyzed earlier. What practice best prevents this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Reread every relevant source file in full before asking each new question",
+        "explanation": "This fills the context even faster, which makes the degradation worse."
+      },
+      {
+        "id": "b",
+        "text": "Have Claude record key findings in a scratchpad file and consult it later",
+        "explanation": "Correct. The file survives a long session and can be consulted at any time."
+      },
+      {
+        "id": "c",
+        "text": "Repeat the original task description at the beginning of every new message",
+        "explanation": "It repeats the goal, not the discoveries made along the way."
+      },
+      {
+        "id": "d",
+        "text": "Tell Claude to answer only with names of classes that exist in this project",
+        "explanation": "It doesn't bring the lost information back. Claude could name real classes that are the wrong ones."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "In long sessions, early findings fade and answers drift toward generic patterns. A scratchpad file keeps key findings outside the context window, where they stay exact.",
+    "tags": [
+      "code-generation"
+    ]
+  },
+  {
+    "id": "context-reliability-005",
+    "chapter": "context-reliability",
+    "skill": "codebase-exploration",
+    "type": "single",
+    "stem": "*Scenario: Your team uses Claude Code to generate, refactor, debug and document code.*\n\nA coordinator runs six agents that refactor modules overnight. Last night the process crashed after four had finished, and all the work was repeated. How should you design recovery?",
+    "options": [
+      {
+        "id": "a",
+        "text": "On restart, the coordinator reads the git log and infers which modules look finished",
+        "explanation": "This is inference: partial commits look complete, and uncommitted work is missed."
+      },
+      {
+        "id": "b",
+        "text": "On restart, the coordinator resumes its own session and continues from its last message",
+        "explanation": "The coordinator's transcript doesn't necessarily hold each agent's state at the moment of the crash."
+      },
+      {
+        "id": "c",
+        "text": "The six agents run one at a time, so that a crash can affect only one of them",
+        "explanation": "You lose parallelism and still don't know, after a restart, what was finished."
+      },
+      {
+        "id": "d",
+        "text": "Each agent saves its state to a known path, and the coordinator loads a manifest on restart",
+        "explanation": "Correct. The manifest shows exactly what is finished and what is left."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Crash recovery needs structured state. Each agent exports its state to a known location, and the coordinator loads a manifest and passes the state on to the remaining agents.",
+    "tags": [
+      "code-generation"
+    ]
+  },
+  {
+    "id": "context-reliability-006",
+    "chapter": "context-reliability",
+    "skill": "error-propagation",
+    "type": "single",
+    "stem": "*Scenario: You are building a research system with the Claude Agent SDK. A coordinator delegates to subagents that search the web, analyze documents, synthesize findings and write cited reports.*\n\nOne of four sources is still unavailable after the subagent's own retries. Three sections of the report are well supported, and one depends on the missing source. What should the system deliver?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The three supported sections only, without mentioning the one that is missing",
+        "explanation": "It suppresses the error: readers will think the report is complete."
+      },
+      {
+        "id": "b",
+        "text": "The report, marking which sections are well supported and where the gap is",
+        "explanation": "Correct. It keeps the useful work and is honest about the gap."
+      },
+      {
+        "id": "c",
+        "text": "An error for the whole task, because one part of the research is incomplete",
+        "explanation": "It throws away three good sections because of one failure."
+      },
+      {
+        "id": "d",
+        "text": "The report, with the missing section written from Claude's general knowledge",
+        "explanation": "It presents unsourced content as if it had been researched."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Deliver what is supported and annotate coverage. Readers need to know which findings are solid and which area has a gap because a source was unavailable.",
+    "tags": [
+      "multi-agent-research"
+    ]
+  },
+  {
+    "id": "context-reliability-007",
+    "chapter": "context-reliability",
+    "skill": "provenance",
+    "type": "single",
+    "stem": "*Scenario: You are building a research system with the Claude Agent SDK. A coordinator delegates to subagents that search the web, analyze documents, synthesize findings and write cited reports.*\n\nTwo credible sources give adoption rates of 34% and 41%. One surveyed companies in 2023, the other in 2025. How should the subagents and the synthesis handle this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Report the figure from the publisher that has the better reputation",
+        "explanation": "An arbitrary choice: both sources are described as credible."
+      },
+      {
+        "id": "b",
+        "text": "Report 41% only, because the more recent survey replaces the older",
+        "explanation": "It loses the change over time and hides a choice the reader can't see."
+      },
+      {
+        "id": "c",
+        "text": "Keep both figures, each with its source and its data collection date",
+        "explanation": "Correct. Attribution and dates let the reader interpret the difference correctly."
+      },
+      {
+        "id": "d",
+        "text": "Report 37.5% as the average and cite both of the original sources",
+        "explanation": "The average appears in neither source and mixes two different years."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Keep conflicting figures with their sources, and require collection dates. A difference between years may be a trend rather than a contradiction.",
+    "tags": [
+      "multi-agent-research"
+    ]
+  },
+  {
+    "id": "context-reliability-008",
+    "chapter": "context-reliability",
+    "skill": "context-preservation",
+    "type": "single",
+    "stem": "*Scenario: You are building a system that extracts data from unstructured documents and validates it against JSON schemas.*\n\nYou combine findings from 40 document sections into one long input. The final output covers the first and last sections well but often omits findings from the middle. What should you change in the input?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Put a summary of key findings first, and give each section a clear header",
+        "explanation": "Correct. The essentials get the strongest position, and headers make the rest easier to find."
+      },
+      {
+        "id": "b",
+        "text": "Sort the sections by length, so that the longest are placed in the middle",
+        "explanation": "It places the most content in the least reliable position."
+      },
+      {
+        "id": "c",
+        "text": "Remove the headers between the sections, so that the input gets shorter",
+        "explanation": "It removes the structure for a negligible saving."
+      },
+      {
+        "id": "d",
+        "text": "Add an instruction at the end to give equal attention to every section",
+        "explanation": "The position of the information doesn't change, and instructions correct this effect poorly."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Models handle the beginning and end of long inputs best and can miss the middle. Put key findings first and structure the rest with clear headers.",
+    "tags": [
+      "data-extraction"
+    ]
+  },
+  {
+    "id": "context-reliability-009",
+    "chapter": "context-reliability",
+    "skill": "human-review",
+    "type": "single",
+    "stem": "*Scenario: You are building a system that extracts data from unstructured documents and validates it against JSON schemas.*\n\nYour extraction system is 97% accurate overall. Management wants to stop human review for all high-confidence extractions. What should you check first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Whether overall accuracy stays at 97% for another full month",
+        "explanation": "It confirms the same average, which still hides the weak segments."
+      },
+      {
+        "id": "b",
+        "text": "Accuracy on a random sample drawn from the most common document type",
+        "explanation": "It checks the segment that already dominates the average."
+      },
+      {
+        "id": "c",
+        "text": "Whether the model's average confidence score is also above 97%",
+        "explanation": "An uncalibrated confidence score doesn't prove accuracy."
+      },
+      {
+        "id": "d",
+        "text": "Accuracy for each document type and field, using labeled samples",
+        "explanation": "Correct. Segmented, labeled results show where automation is safe."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "An overall average can hide a weak segment, such as one rare document type. Validate accuracy by document type and field before reducing human review.",
+    "tags": [
+      "data-extraction"
+    ]
+  }
+]

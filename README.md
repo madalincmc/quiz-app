@@ -1,6 +1,6 @@
 # CertPrep: mock exams for professional certifications
 
-Unofficial practice app for several certifications. Each one gets timed mock exams, chapter practice with instant feedback, and progress tracking. The first certification is the **Claude Certified Associate – Foundations** (CCAO-F); more can be added without code changes.
+Unofficial practice app for several certifications. Each one gets timed mock exams, chapter practice with instant feedback, and progress tracking. It covers the **Claude Certified Associate – Foundations** (CCAO-F) and the **Claude Certified Architect – Foundations** (CCAR-F); more can be added without code changes.
 
 Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Zod · Vitest. Deploys to Vercel with zero config.
 
@@ -115,6 +115,20 @@ Tips: options are shuffled each attempt, so avoid "all of the above" and "both A
 | `workflow-design` | Workflow Design and Integration | 18% |
 | `configuration` | Configuration and Knowledge Management | 15% |
 | `responsible-use` | Responsible Use, Data Protection, and Governance | 17% |
+
+## Claude Certified Architect – Foundations
+
+`src/content/certs/claude-architect-foundations/cert.json`: 60 questions, 120 minutes, 72% to pass, following Exam Guide v1.2 (December 2026): 60 items, 120 minutes, 720/1000 scaled score to pass. The scaled score isn't a percentage, so 72% is an approximation. The bank holds 60 questions, exactly one mock, so repeat mocks reuse the same questions until it grows.
+
+The guide and the current Claude docs differ in a few places, such as the name of the `Task` tool. Those questions follow the guide and say so in the explanation ("Guide vs docs").
+
+| Chapter id | Domain | Weight |
+|---|---|---|
+| `agentic-architecture` | Agentic Architecture & Orchestration | 27% |
+| `tool-design-mcp` | Tool Design & MCP Integration | 18% |
+| `claude-code` | Claude Code Configuration & Workflows | 20% |
+| `prompt-engineering` | Prompt Engineering & Structured Output | 20% |
+| `context-reliability` | Context Management & Reliability | 15% |
 
 ## Architecture notes
 

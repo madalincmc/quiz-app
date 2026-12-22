@@ -1,0 +1,413 @@
+[
+  {
+    "id": "tool-design-mcp-001",
+    "chapter": "tool-design-mcp",
+    "skill": "tool-interfaces",
+    "type": "single",
+    "stem": "*Scenario: You are building a customer support agent with the Claude Agent SDK. Its MCP tools include `get_customer`, `lookup_order`, `process_refund` and `escalate_to_human`.*\n\nYou add a `get_shipment_status` tool. Its description and `lookup_order`'s description are detailed and clearly separated. Still, for \"where is the parcel for my order?\" the agent nearly always calls `lookup_order`. The system prompt includes: \"Whenever an order is mentioned, use `lookup_order`.\" What should you change first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The request flow, by adding a classifier that selects the tool before Claude runs",
+        "explanation": "Over-engineered: it bypasses Claude's reasoning when correcting one sentence is enough."
+      },
+      {
+        "id": "b",
+        "text": "The system prompt sentence, because its keyword rule overrides the tool descriptions",
+        "explanation": "Correct. The keyword rule is the cause, so it is the first thing to fix."
+      },
+      {
+        "id": "c",
+        "text": "The tool set, by merging both tools into one that returns order and shipment data",
+        "explanation": "This is a larger redesign than the problem needs, and the prompt rule would still be there."
+      },
+      {
+        "id": "d",
+        "text": "The two tool descriptions, by adding more example queries and further edge cases",
+        "explanation": "The descriptions are already detailed and distinct. Extending them leaves the cause in place."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "System prompt wording can override good tool descriptions. A keyword rule such as \"whenever an order is mentioned\" creates an association the descriptions can't undo.",
+    "tags": [
+      "customer-support"
+    ]
+  },
+  {
+    "id": "tool-design-mcp-002",
+    "chapter": "tool-design-mcp",
+    "skill": "structured-errors",
+    "type": "single",
+    "stem": "*Scenario: You are building a customer support agent with the Claude Agent SDK. Its MCP tools include `get_customer`, `lookup_order`, `process_refund` and `escalate_to_human`.*\n\n`process_refund` returns \"Operation failed\" for both network timeouts and policy rejections. The agent retries policy rejections several times and sometimes gives up on timeouts. What is the best change to the tool?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Retry every failure three times inside the MCP server before reporting it to the agent",
+        "explanation": "It repeats policy rejections for nothing, and the final message is as opaque as before."
+      },
+      {
+        "id": "b",
+        "text": "Tell the agent in the system prompt to retry a failed refund once and then escalate",
+        "explanation": "One rule for two different situations still retries rejections and escalates cases that don't need it."
+      },
+      {
+        "id": "c",
+        "text": "Return `isError` with an error category, a retryable flag and a readable explanation",
+        "explanation": "Correct. Category, retryability and explanation are what the agent needs to choose its next step."
+      },
+      {
+        "id": "d",
+        "text": "Return a normal successful result whose text says that the refund didn't go through",
+        "explanation": "It hides the failure. Without `isError`, the agent may treat the refund as done."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "The agent can only recover well if it knows what kind of error occurred. Structured metadata lets it retry a timeout and explain a policy rejection instead of repeating it.",
+    "tags": [
+      "customer-support"
+    ]
+  },
+  {
+    "id": "tool-design-mcp-003",
+    "chapter": "tool-design-mcp",
+    "skill": "structured-errors",
+    "type": "single",
+    "stem": "*Scenario: You are building a research system with the Claude Agent SDK. A coordinator delegates to subagents that search the web, analyze documents, synthesize findings and write cited reports.*\n\n`search_papers` returns an empty list both when nothing matches and when the paper index is offline. The coordinator therefore reports \"no research exists\" on topics that are well studied. How should the tool behave?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Return an error in both cases, so the coordinator always tries a different source",
+        "explanation": "It turns a valid result into an error and triggers pointless retries."
+      },
+      {
+        "id": "b",
+        "text": "Return the empty list with a fixed note that the results may not be complete",
+        "explanation": "The same note in both cases still doesn't let the coordinator tell them apart."
+      },
+      {
+        "id": "c",
+        "text": "Return an error when the index is offline, and a successful empty result for no match",
+        "explanation": "Correct. The coordinator can now tell \"couldn't search\" from \"searched and found nothing\"."
+      },
+      {
+        "id": "d",
+        "text": "Retry three times whenever the list is empty, and then return the empty list",
+        "explanation": "It repeats correct searches, and a longer outage still looks like no results."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "An access failure needs a decision about retrying. A valid empty result is an answer. The two must look different to the agent.",
+    "tags": [
+      "multi-agent-research"
+    ]
+  },
+  {
+    "id": "tool-design-mcp-004",
+    "chapter": "tool-design-mcp",
+    "skill": "tool-distribution",
+    "type": "single",
+    "stem": "*Scenario: You are building a research system with the Claude Agent SDK. A coordinator delegates to subagents that search the web, analyze documents, synthesize findings and write cited reports.*\n\nThe synthesis subagent has access to all 18 tools in the system. It often starts its own web searches instead of combining the findings it received. What is the best fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Expand all 18 tool descriptions with clearer usage limits",
+        "explanation": "Good descriptions help, but they don't fix having too many tools outside the role."
+      },
+      {
+        "id": "b",
+        "text": "Set `tool_choice` to \"none\" for all of its requests",
+        "explanation": "It also takes away the tools the subagent needs for synthesis."
+      },
+      {
+        "id": "c",
+        "text": "Tell it in the system prompt to avoid the web search tools",
+        "explanation": "The tools stay available, and following the instruction isn't guaranteed."
+      },
+      {
+        "id": "d",
+        "text": "Give it only the few tools that its synthesis role requires",
+        "explanation": "Correct. An agent can't misuse a tool it doesn't have."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Too many tools make selection less reliable, and agents tend to misuse tools outside their role. Scope each agent to the few tools its job needs.",
+    "tags": [
+      "multi-agent-research"
+    ]
+  },
+  {
+    "id": "tool-design-mcp-005",
+    "chapter": "tool-design-mcp",
+    "skill": "tool-interfaces",
+    "type": "single",
+    "stem": "*Scenario: You are building an agent that helps engineers explore codebases and automate tasks, using built-in tools (Read, Write, Edit, Bash, Grep, Glob) and MCP servers.*\n\nYour MCP server has one `analyze_code` tool. Depending on the wording of the request, it lists dependencies, summarizes a module or checks a claim against the source. Its output format varies, and the agent often misuses it. What is the best redesign?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Three tools, each with one purpose and a defined input and output",
+        "explanation": "Correct. One purpose per tool gives the agent a clear choice and a stable contract."
+      },
+      {
+        "id": "b",
+        "text": "The same tool with a small model that interprets each request first",
+        "explanation": "It adds delay and another point of failure, still without a defined output."
+      },
+      {
+        "id": "c",
+        "text": "The same tool with a free-text instructions parameter added to it",
+        "explanation": "It increases the ambiguity: behavior depends even more on wording."
+      },
+      {
+        "id": "d",
+        "text": "The same tool with a system prompt section on how to phrase requests",
+        "explanation": "It uses the prompt to compensate for an unclear interface, and it always costs context."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Split a generic tool into purpose-specific tools with defined inputs and outputs. Selection gets easier and results become predictable.",
+    "tags": [
+      "developer-productivity"
+    ]
+  },
+  {
+    "id": "tool-design-mcp-006",
+    "chapter": "tool-design-mcp",
+    "skill": "tool-distribution",
+    "type": "single",
+    "stem": "*Scenario: You are building an agent that helps engineers explore codebases and automate tasks, using built-in tools (Read, Write, Edit, Bash, Grep, Glob) and MCP servers.*\n\nBefore any scaffolding tool runs, `detect_stack` must be called exactly once so that later steps know the framework. With `tool_choice` \"auto\", it is sometimes skipped. What should you do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Force `detect_stack` by name on every request made during the task",
+        "explanation": "The agent would call the same tool every time and never reach scaffolding."
+      },
+      {
+        "id": "b",
+        "text": "Force `detect_stack` by name on the first request, then return to \"auto\"",
+        "explanation": "Correct. The first step is guaranteed and the rest stays flexible."
+      },
+      {
+        "id": "c",
+        "text": "Set `tool_choice` to \"any\" on the first request, then return to \"auto\"",
+        "explanation": "`any` guarantees a tool call but not which one. Claude could start with scaffolding."
+      },
+      {
+        "id": "d",
+        "text": "Keep \"auto\" and describe `detect_stack` as the recommended first step",
+        "explanation": "This is still probabilistic, which is the situation you have now."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Forced tool selection guarantees that a specific tool runs first. Later requests return to `auto` so Claude can choose the remaining steps.\n\n**Guide vs docs:** The current docs say that Opus 5.5 and 5.6, Sonnet 5.5 and 5.6, and Fable 5.1 and 5.2 reject `any` and forced selection with a 400 error. For the exam, follow the behavior in the guide.",
+    "references": [
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+    ],
+    "tags": [
+      "developer-productivity"
+    ]
+  },
+  {
+    "id": "tool-design-mcp-007",
+    "chapter": "tool-design-mcp",
+    "skill": "mcp-integration",
+    "type": "single",
+    "stem": "*Scenario: You are building an agent that helps engineers explore codebases and automate tasks, using built-in tools (Read, Write, Edit, Bash, Grep, Glob) and MCP servers.*\n\nAll 20 developers need the same issue-tracker MCP server. Each has a personal access token, and tokens must never reach the repository. How should you configure it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "In `~/.claude.json` on each machine, copied from a setup document",
+        "explanation": "It works, but as personal configuration: 20 copies that will drift apart."
+      },
+      {
+        "id": "b",
+        "text": "In the project `CLAUDE.md`, listing the server's address and command",
+        "explanation": "CLAUDE.md holds instructions. It doesn't configure MCP servers."
+      },
+      {
+        "id": "c",
+        "text": "In `.mcp.json` in the repository, with the token as `${TRACKER_TOKEN}`",
+        "explanation": "Correct. The configuration is shared, while each developer sets the variable locally."
+      },
+      {
+        "id": "d",
+        "text": "In `.mcp.json` in the repository, with one shared read-only token",
+        "explanation": "The token ends up in git history, which the requirement forbids."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Project-scoped servers in `.mcp.json` are shared through the repository, and environment variable expansion keeps each person's token out of it.",
+    "references": [
+      "https://code.claude.com/docs/en/mcp"
+    ],
+    "tags": [
+      "developer-productivity"
+    ]
+  },
+  {
+    "id": "tool-design-mcp-008",
+    "chapter": "tool-design-mcp",
+    "skill": "mcp-integration",
+    "type": "single",
+    "stem": "*Scenario: You are building an agent that helps engineers explore codebases and automate tasks, using built-in tools (Read, Write, Edit, Bash, Grep, Glob) and MCP servers.*\n\nTo answer questions about internal data, the agent first makes 10 to 20 tool calls just to learn which database schemas and document collections exist. How should you reduce this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Paste all schemas and documents into the agent's system prompt",
+        "explanation": "It uses a large amount of context on every request and goes out of date quickly."
+      },
+      {
+        "id": "b",
+        "text": "Tell the agent to make at most five exploratory calls per question",
+        "explanation": "It limits the symptom: the agent would answer without knowing what data exists."
+      },
+      {
+        "id": "c",
+        "text": "Raise the number of results that each of the listing calls returns",
+        "explanation": "A few calls fewer, but the blind exploration remains."
+      },
+      {
+        "id": "d",
+        "text": "Expose a catalog of schemas and collections as MCP resources",
+        "explanation": "Correct. The agent knows what is available before it starts."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "MCP resources can expose content catalogs, such as schemas and document lists, so the agent sees what exists without exploratory tool calls.",
+    "references": [
+      "https://code.claude.com/docs/en/mcp"
+    ],
+    "tags": [
+      "developer-productivity"
+    ]
+  },
+  {
+    "id": "tool-design-mcp-009",
+    "chapter": "tool-design-mcp",
+    "skill": "built-in-tools",
+    "type": "single",
+    "stem": "*Scenario: You are building an agent that helps engineers explore codebases and automate tasks, using built-in tools (Read, Write, Edit, Bash, Grep, Glob) and MCP servers.*\n\nYou need every use of `calculateTax`. The function is re-exported by two wrapper modules, one of which renames it to `computeVat`. What is the most reliable approach?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Grep the codebase for `calculateTax` and read each file that matches",
+        "explanation": "It misses every caller that uses only `computeVat`."
+      },
+      {
+        "id": "b",
+        "text": "Read every source file in the codebase and note where tax is computed",
+        "explanation": "It fills the context and doesn't scale. Start with Grep, then read selectively."
+      },
+      {
+        "id": "c",
+        "text": "Find every exported name first, then Grep the codebase for each one",
+        "explanation": "Correct. It also catches the renamed export, which a search for the original name misses."
+      },
+      {
+        "id": "d",
+        "text": "Use Glob with `**/*tax*` to find the files that work with this function",
+        "explanation": "Glob matches file names, not content. Callers can be in any file."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "To trace a function through wrapper modules, first list every name it is exported under, then search the content for each name.\n\n**Guide vs docs:** In the current docs, Claude Code on macOS and Linux searches with `grep` and `find` through Bash by default, and the Grep and Glob tools appear only when requested. The content versus file name distinction still holds.",
+    "references": [
+      "https://code.claude.com/docs/en/tools-reference"
+    ],
+    "tags": [
+      "developer-productivity"
+    ]
+  },
+  {
+    "id": "tool-design-mcp-010",
+    "chapter": "tool-design-mcp",
+    "skill": "built-in-tools",
+    "type": "single",
+    "stem": "*Scenario: You are building an agent that helps engineers explore codebases and automate tasks, using built-in tools (Read, Write, Edit, Bash, Grep, Glob) and MCP servers.*\n\nA generated config file contains three identical blocks, with nothing unique around them that Edit could match. Only the second block must change. What should the agent do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Read the whole file, then Write it back with the second block changed",
+        "explanation": "Correct. Read plus Write changes exactly the block you want."
+      },
+      {
+        "id": "b",
+        "text": "Call Edit again with the same text until it reaches the second block",
+        "explanation": "Edit doesn't move on to the next match. It fails for the same reason each time."
+      },
+      {
+        "id": "c",
+        "text": "Use Grep to find the block's line number, and pass that to Edit",
+        "explanation": "Edit works by matching text, not by line number."
+      },
+      {
+        "id": "d",
+        "text": "Call Edit with `replace_all`, so that the match no longer has to be unique",
+        "explanation": "It would change all three blocks, not only the second."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Edit needs text that matches exactly once. When no unique anchor exists, reading the file and writing it back is the reliable fallback.\n\n**Guide vs docs:** The docs suggest first trying a longer `old_string` with enough context to be unique. This question rules that out.",
+    "references": [
+      "https://code.claude.com/docs/en/tools-reference"
+    ],
+    "tags": [
+      "developer-productivity"
+    ]
+  },
+  {
+    "id": "tool-design-mcp-011",
+    "chapter": "tool-design-mcp",
+    "skill": "tool-distribution",
+    "type": "single",
+    "stem": "*Scenario: You are building a system that extracts data from unstructured documents and validates it against JSON schemas.*\n\nThe extraction agent has a general `fetch_url` tool for loading source documents. Logs show that it also fetches blog posts and search pages and mixes them into the results. What is the best fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Replace it with a `load_document` tool that accepts only valid document URLs",
+        "explanation": "Correct. Misuse becomes impossible while the needed function stays."
+      },
+      {
+        "id": "b",
+        "text": "Add a `PostToolUse` hook that logs every URL that isn't a source document",
+        "explanation": "It records the problem after the content has already reached the agent."
+      },
+      {
+        "id": "c",
+        "text": "Remove `fetch_url` and paste each source document into the prompt by hand",
+        "explanation": "It also removes the useful capability, and it can't be automated."
+      },
+      {
+        "id": "d",
+        "text": "Tell the agent in the system prompt to use `fetch_url` for documents only",
+        "explanation": "Mistakes are still possible. The limit is only a recommendation."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Replace a generic tool with a constrained one when the generic version invites misuse. The limit then sits in the tool, not in the prompt.",
+    "tags": [
+      "data-extraction"
+    ]
+  }
+]

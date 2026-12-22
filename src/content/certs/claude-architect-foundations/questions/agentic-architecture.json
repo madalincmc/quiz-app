@@ -1,0 +1,602 @@
+[
+  {
+    "id": "agentic-architecture-001",
+    "chapter": "agentic-architecture",
+    "skill": "agentic-loops",
+    "type": "single",
+    "stem": "*Scenario: You are building a customer support agent with the Claude Agent SDK. Its MCP tools include `get_customer`, `lookup_order`, `process_refund` and `escalate_to_human`.*\n\nCustomers sometimes receive only \"Let me look up that order for you\" and the conversation ends. In your loop, the code runs any requested tools, but it exits as soon as a response contains a text block. How should you fix the loop?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Set `tool_choice` to \"any\" on every request so that each response calls a tool",
+        "explanation": "Claude would have to call a tool on every turn and could never finish with a plain answer."
+      },
+      {
+        "id": "b",
+        "text": "Instruct the agent never to write text in a response that also requests a tool",
+        "explanation": "This treats the symptom and depends on Claude following the prompt every time. The exit condition stays wrong."
+      },
+      {
+        "id": "c",
+        "text": "Exit only when the text contains a closing phrase such as \"Is there anything else\"",
+        "explanation": "Parsing natural language to end a loop is an anti-pattern: wording varies, so the loop stops too early or never."
+      },
+      {
+        "id": "d",
+        "text": "Keep looping while `stop_reason` is \"`tool_use`\" and finish when it is \"`end_turn`\"",
+        "explanation": "Correct. The loop follows the API's own signal instead of guessing from the content."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "`stop_reason` is the API's explicit signal for what to do next: `tool_use` means run the tool and continue, `end_turn` means Claude has finished. A single response can contain both text and a tool call, so text says nothing about completion.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
+    ],
+    "tags": [
+      "customer-support"
+    ]
+  },
+  {
+    "id": "agentic-architecture-002",
+    "chapter": "agentic-architecture",
+    "skill": "enforcement-handoff",
+    "type": "single",
+    "stem": "*Scenario: You are building a customer support agent with the Claude Agent SDK. Its MCP tools include `get_customer`, `lookup_order`, `process_refund` and `escalate_to_human`.*\n\nAn audit shows that 3% of refunds were issued on an order that belongs to a different customer than the one verified in the conversation. The system prompt already says to check ownership first. What is the most reliable fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add four few-shot examples in which the agent compares both customer IDs before refunding",
+        "explanation": "Examples improve behavior but don't guarantee it, and refunds need a guarantee."
+      },
+      {
+        "id": "b",
+        "text": "Block `process_refund` in code unless the order's owner matches the verified customer ID",
+        "explanation": "Correct. A programmatic prerequisite blocks the mismatch every time."
+      },
+      {
+        "id": "c",
+        "text": "Run a nightly job that finds mismatched refunds and opens a ticket to reverse each one",
+        "explanation": "This finds the error after the money has left. It is a useful safety net, not prevention."
+      },
+      {
+        "id": "d",
+        "text": "Move the ownership instruction to the top of the system prompt and mark it as critical",
+        "explanation": "The instruction already exists and still fails in 3% of cases. Emphasis doesn't make it a guarantee."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "When a mistake costs money, use a deterministic control. A check in code can't be skipped by the model, while prompts and examples only make correct behavior more likely.",
+    "tags": [
+      "customer-support"
+    ]
+  },
+  {
+    "id": "agentic-architecture-003",
+    "chapter": "agentic-architecture",
+    "skill": "enforcement-handoff",
+    "type": "single",
+    "stem": "*Scenario: You are building a customer support agent with the Claude Agent SDK. Its MCP tools include `get_customer`, `lookup_order`, `process_refund` and `escalate_to_human`.*\n\nHuman agents who receive escalations cannot see the chat with the AI agent. They complain that they must start every case from zero. What should `escalate_to_human` pass along?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A sentiment score and a priority level, so the queue can be ordered by customer urgency",
+        "explanation": "This helps order the queue but doesn't tell the human what happened or what to do."
+      },
+      {
+        "id": "b",
+        "text": "The complete message history, including the raw JSON returned by every tool call so far",
+        "explanation": "The information is there but buried in noise, so the human still has to rebuild the case."
+      },
+      {
+        "id": "c",
+        "text": "The customer's most recent message together with a link to their account profile page",
+        "explanation": "It leaves out the root cause, the amounts and the steps already tried, which is what is missing today."
+      },
+      {
+        "id": "d",
+        "text": "A structured summary: customer ID, root cause, amounts, steps already tried and recommended action",
+        "explanation": "Correct. It gives the human everything needed to act without the transcript."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "A person who can't see the conversation needs a structured handoff: who the customer is, what went wrong, the amounts involved, what was tried and what to do next.",
+    "tags": [
+      "customer-support"
+    ]
+  },
+  {
+    "id": "agentic-architecture-004",
+    "chapter": "agentic-architecture",
+    "skill": "agent-sdk-hooks",
+    "type": "single",
+    "stem": "*Scenario: You are building a customer support agent with the Claude Agent SDK. Its MCP tools include `get_customer`, `lookup_order`, `process_refund` and `escalate_to_human`.*\n\n`lookup_order` returns dates as Unix timestamps, a shipping MCP tool returns ISO 8601, and a billing tool returns numeric status codes. The agent often miscalculates return windows. You don't control these MCP servers. What should you do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Use a `PostToolUse` hook that converts dates and codes to one format before Claude sees them",
+        "explanation": "Correct. The conversion is deterministic and covers all three tools in one place."
+      },
+      {
+        "id": "b",
+        "text": "Add a `normalize_data` tool and instruct the agent to call it after each of the lookups",
+        "explanation": "It relies on the model to remember an extra call after every lookup."
+      },
+      {
+        "id": "c",
+        "text": "List every date format and status code in the system prompt and ask Claude to convert them",
+        "explanation": "The model still does the conversion and can get timestamp arithmetic wrong. It also uses context on every request."
+      },
+      {
+        "id": "d",
+        "text": "Use a `PreToolUse` hook that rewrites each tool's input so that it asks for ISO 8601 dates",
+        "explanation": "`PreToolUse` acts on the input before the call. The output format is decided by the server, which you don't control."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "A `PostToolUse` hook runs after a tool returns and can transform the result before the model reads it. That normalizes data the same way every time, without touching servers you don't control.\n\n**Note:** In the current docs, the hook replaces the result through the `updatedToolOutput` field.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/hooks"
+    ],
+    "tags": [
+      "customer-support"
+    ]
+  },
+  {
+    "id": "agentic-architecture-005",
+    "chapter": "agentic-architecture",
+    "skill": "agent-sdk-hooks",
+    "type": "single",
+    "stem": "*Scenario: You are building a customer support agent with the Claude Agent SDK. Its MCP tools include `get_customer`, `lookup_order`, `process_refund` and `escalate_to_human`.*\n\nCompany policy says that every refund above $500 must be approved by a person. How should you enforce this in the Agent SDK?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A `PreToolUse` hook that denies `process_refund` above $500 and tells the agent to escalate",
+        "explanation": "Correct. The refund is stopped before it happens and the agent is redirected to escalation."
+      },
+      {
+        "id": "b",
+        "text": "A `PostToolUse` hook that checks the refunded amount and alerts a manager above $500",
+        "explanation": "`PostToolUse` runs after the tool has executed, so the refund has already been made."
+      },
+      {
+        "id": "c",
+        "text": "A system prompt rule that states the $500 limit, with an example of a correct escalation",
+        "explanation": "Prompt rules are followed most of the time, not every time. Compliance needs a guarantee."
+      },
+      {
+        "id": "d",
+        "text": "A second Claude call that judges whether each refund request complies with the policy",
+        "explanation": "The threshold is a simple numeric comparison. A second model adds cost and delay and still gives no guarantee."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "A rule that must always hold belongs in a `PreToolUse` hook, which sees the call before it runs, can deny it and can tell the agent what to do instead.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/hooks"
+    ],
+    "tags": [
+      "customer-support"
+    ]
+  },
+  {
+    "id": "agentic-architecture-006",
+    "chapter": "agentic-architecture",
+    "skill": "session-management",
+    "type": "single",
+    "stem": "*Scenario: Your team uses Claude Code to generate, refactor, debug and document code.*\n\nClaude has spent an hour analyzing a module. You now want to try two different refactoring approaches, both starting from that analysis, without one influencing the other. What should you use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`--resume` in two terminals, both continuing that same session",
+        "explanation": "Both continue one shared session instead of two separate branches."
+      },
+      {
+        "id": "b",
+        "text": "Two new sessions, each asked to analyze the module again",
+        "explanation": "They are independent, but you repeat an hour of analysis and may start from different conclusions."
+      },
+      {
+        "id": "c",
+        "text": "The same session, trying one approach and then the other",
+        "explanation": "The second attempt sees the first one's decisions, so it isn't independent."
+      },
+      {
+        "id": "d",
+        "text": "`fork_session`, to create two branches from the analyzed session",
+        "explanation": "Correct. Both approaches share the analysis but can't influence each other."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Forking creates a new session that starts with a copy of the original's history. Each branch then develops on its own, and the original stays unchanged.\n\n**Note:** On the command line, the equivalent is `--fork-session` together with `--resume` or `--continue`.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/sessions"
+    ],
+    "tags": [
+      "code-generation"
+    ]
+  },
+  {
+    "id": "agentic-architecture-007",
+    "chapter": "agentic-architecture",
+    "skill": "session-management",
+    "type": "single",
+    "stem": "*Scenario: Your team uses Claude Code to generate, refactor, debug and document code.*\n\nTwo weeks ago you investigated a service in a named session. Since then, most of the files it read have been rewritten and the folder structure has changed. You want to continue the investigation. What is the most reliable approach?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Resume the named session and list the files that have changed since then",
+        "explanation": "This is right when a few files have changed. Here nearly all the context is outdated."
+      },
+      {
+        "id": "b",
+        "text": "Resume the named session and ask Claude to verify its earlier conclusions",
+        "explanation": "The old results stay in context and can contradict or bias the new analysis."
+      },
+      {
+        "id": "c",
+        "text": "Start a new session with a short summary of the conclusions that still hold",
+        "explanation": "Correct. A clean start keeps valid conclusions and leaves the outdated file contents behind."
+      },
+      {
+        "id": "d",
+        "text": "Fork the named session, so that the outdated results stay in the original",
+        "explanation": "A fork copies the history, so it carries over exactly the outdated results."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Resuming works when earlier context is mostly valid. When most tool results are stale, a fresh session with a structured summary is more reliable.",
+    "tags": [
+      "code-generation"
+    ]
+  },
+  {
+    "id": "agentic-architecture-008",
+    "chapter": "agentic-architecture",
+    "skill": "coordinator-subagent",
+    "type": "single",
+    "stem": "*Scenario: You are building a research system with the Claude Agent SDK. A coordinator delegates to subagents that search the web, analyze documents, synthesize findings and write cited reports.*\n\nEvery question, including \"When was the company founded?\", passes through the search, analysis, synthesis and report subagents. Simple answers take minutes. What should you change?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Put a keyword filter in front that sends short questions to the search subagent",
+        "explanation": "Length doesn't measure complexity. A rigid rule replaces a decision the coordinator can make."
+      },
+      {
+        "id": "b",
+        "text": "Run all four subagents in parallel, so that the full pipeline finishes sooner",
+        "explanation": "Synthesis and reporting depend on earlier results, and simple questions still pay for four agents."
+      },
+      {
+        "id": "c",
+        "text": "Give each of the four subagents a smaller turn limit when the question is short",
+        "explanation": "The full pipeline still runs, only cut short, so answers may be incomplete."
+      },
+      {
+        "id": "d",
+        "text": "Let the coordinator assess each query and invoke only the subagents it needs",
+        "explanation": "Correct. Simple questions take a short path and complex ones still get the full team."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "A good coordinator analyzes each query and decides which subagents it needs, rather than sending everything through the full pipeline.",
+    "tags": [
+      "multi-agent-research"
+    ]
+  },
+  {
+    "id": "agentic-architecture-009",
+    "chapter": "agentic-architecture",
+    "skill": "coordinator-subagent",
+    "type": "single",
+    "stem": "*Scenario: You are building a research system with the Claude Agent SDK. A coordinator delegates to subagents that search the web, analyze documents, synthesize findings and write cited reports.*\n\nReports are well written but often lack an important aspect of the topic. The gap becomes visible only once the synthesis is finished. Which design best addresses this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The synthesis subagent gets every search tool and fills in the gaps that it notices",
+        "explanation": "It mixes roles, adds tools and takes control away from the coordinator."
+      },
+      {
+        "id": "b",
+        "text": "The coordinator checks the synthesis for gaps, sends targeted queries, then synthesizes again",
+        "explanation": "Correct. It acts at the moment the gap becomes visible and targets that gap."
+      },
+      {
+        "id": "c",
+        "text": "The report subagent adds a standard limitations section at the end of each report",
+        "explanation": "It says there may be gaps but doesn't fill them."
+      },
+      {
+        "id": "d",
+        "text": "The search subagent runs twice as many queries at the start of every research task",
+        "explanation": "It always costs more without knowing what will be missing. The gap appears only after synthesis."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "An iterative refinement loop has the coordinator evaluate the synthesis, delegate targeted follow-up research and synthesize again until coverage is sufficient.",
+    "tags": [
+      "multi-agent-research"
+    ]
+  },
+  {
+    "id": "agentic-architecture-010",
+    "chapter": "agentic-architecture",
+    "skill": "subagent-context",
+    "type": "single",
+    "stem": "*Scenario: You are building a research system with the Claude Agent SDK. A coordinator delegates to subagents that search the web, analyze documents, synthesize findings and write cited reports.*\n\nThe coordinator's responses say \"I'll delegate this to the search agent\", but no subagent ever starts. The agent definitions are correct, and `allowedTools` contains \"Read\" and \"WebSearch\". What is missing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A prompt rule that makes delegation mandatory",
+        "explanation": "The coordinator already tries to delegate. It lacks the mechanism, not the intention."
+      },
+      {
+        "id": "b",
+        "text": "\"WebSearch\" in each subagent's own tool list",
+        "explanation": "This would affect what a running subagent can do, but none is starting."
+      },
+      {
+        "id": "c",
+        "text": "The subagent names in `allowedTools`",
+        "explanation": "Subagents aren't separate tools. They are chosen through the parameters of the `Task` call."
+      },
+      {
+        "id": "d",
+        "text": "\"Task\" in the coordinator's `allowedTools`",
+        "explanation": "Correct. Without `Task`, the coordinator has no way to start a subagent."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Subagents are started through the `Task` tool. If the coordinator isn't allowed to use it, it can only describe the delegation in text.\n\n**Guide vs docs:** The exam guide calls this tool `Task`. The current docs call it `Agent`. For the exam, follow the guide.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/subagents"
+    ],
+    "tags": [
+      "multi-agent-research"
+    ]
+  },
+  {
+    "id": "agentic-architecture-011",
+    "chapter": "agentic-architecture",
+    "skill": "subagent-context",
+    "type": "single",
+    "stem": "*Scenario: You are building a research system with the Claude Agent SDK. A coordinator delegates to subagents that search the web, analyze documents, synthesize findings and write cited reports.*\n\nThe coordinator calls the synthesis subagent with the prompt \"Synthesize the findings gathered so far.\" The output is generic and cites no sources, although search and analysis worked well. What is the cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The findings weren't in the prompt, and subagents don't inherit the coordinator's context",
+        "explanation": "Correct. The prompt refers to findings the subagent never received."
+      },
+      {
+        "id": "b",
+        "text": "The synthesis subagent ran before the other two subagents had finished their own work",
+        "explanation": "The other subagents had done their work. Even in the right order, their results don't reach synthesis automatically."
+      },
+      {
+        "id": "c",
+        "text": "The synthesis subagent lacks a rule in its system prompt that requires it to cite sources",
+        "explanation": "A citation rule doesn't help when the subagent has no sources to cite."
+      },
+      {
+        "id": "d",
+        "text": "The search results were too long, so the oldest ones dropped out of the shared memory",
+        "explanation": "There is no shared memory between a coordinator and its subagents."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Subagents start with isolated context. Everything they need, including findings and source details, has to be in the prompt they receive.\n\n**Guide vs docs:** In the current docs, a subagent of type fork does copy the parent conversation. The guide's rule is about ordinary subagents.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/subagents"
+    ],
+    "tags": [
+      "multi-agent-research"
+    ]
+  },
+  {
+    "id": "agentic-architecture-012",
+    "chapter": "agentic-architecture",
+    "skill": "subagent-context",
+    "type": "single",
+    "stem": "*Scenario: You are building a research system with the Claude Agent SDK. A coordinator delegates to subagents that search the web, analyze documents, synthesize findings and write cited reports.*\n\nThree subagents research independent subtopics, and each takes two minutes. Logs show the coordinator calling one, waiting for the result, and then calling the next in a new turn. How do you cut the total time?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Have the coordinator emit all three Task calls in a single response",
+        "explanation": "Correct. Independent subtopics can run at the same time."
+      },
+      {
+        "id": "b",
+        "text": "Have one subagent research all three subtopics in a single long run",
+        "explanation": "It is still sequential, and it loads one context with three topics."
+      },
+      {
+        "id": "c",
+        "text": "Have the coordinator use a lower turn limit for all three subagents",
+        "explanation": "It cuts research short but doesn't change the one-after-another execution."
+      },
+      {
+        "id": "d",
+        "text": "Have each subagent call the next one directly when it has finished",
+        "explanation": "It is still sequential, and communication now bypasses the coordinator."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Several `Task` calls in one response run in parallel, so the total time approaches that of the slowest subagent instead of the sum of all three.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/subagents"
+    ],
+    "tags": [
+      "multi-agent-research"
+    ]
+  },
+  {
+    "id": "agentic-architecture-013",
+    "chapter": "agentic-architecture",
+    "skill": "task-decomposition",
+    "type": "single",
+    "stem": "*Scenario: You are building a research system with the Claude Agent SDK. A coordinator delegates to subagents that search the web, analyze documents, synthesize findings and write cited reports.*\n\nYour system uses a fixed five-step pipeline. It works for company profiles, but for questions such as \"Why did this market collapse?\" it misses leads that appear halfway through. What should you use for these questions?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The same five-step pipeline, run three times with the best answer selected",
+        "explanation": "It repeats the same limitation three times."
+      },
+      {
+        "id": "b",
+        "text": "Prompt chaining that analyzes every source separately and then combines them",
+        "explanation": "This suits predictable reviews with known aspects. It doesn't follow new leads."
+      },
+      {
+        "id": "c",
+        "text": "Adaptive decomposition that creates new subtasks from what each step reveals",
+        "explanation": "Correct. New leads become new subtasks as soon as they appear."
+      },
+      {
+        "id": "d",
+        "text": "A longer fixed pipeline with extra steps for the most common kinds of leads",
+        "explanation": "It is still predefined: it covers the leads you expected, not the ones that emerge."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Use fixed pipelines for predictable work. Open-ended investigations need adaptive decomposition, where each finding shapes the next subtasks.",
+    "tags": [
+      "multi-agent-research"
+    ]
+  },
+  {
+    "id": "agentic-architecture-014",
+    "chapter": "agentic-architecture",
+    "skill": "agentic-loops",
+    "type": "single",
+    "stem": "*Scenario: You are building an agent that helps engineers explore codebases and automate tasks, using built-in tools (Read, Write, Edit, Bash, Grep, Glob) and MCP servers.*\n\nYour custom agent calls the same search tool with the same input again and again. Your code runs the tool and writes the output to a log file, then sends the original messages back to Claude. What is wrong?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The tool call and its result aren't appended to the message history",
+        "explanation": "Correct. Claude sees the same conversation each time, so it asks for the same thing again."
+      },
+      {
+        "id": "b",
+        "text": "The loop has no iteration limit to stop repeated identical calls",
+        "explanation": "A limit would stop the repetition, but the agent still wouldn't get the result."
+      },
+      {
+        "id": "c",
+        "text": "The system prompt doesn't tell Claude to avoid repeating a search",
+        "explanation": "Claude has no way of knowing that it has already searched."
+      },
+      {
+        "id": "d",
+        "text": "The `max_tokens` value is too low for Claude to use the tool's result",
+        "explanation": "The result never reaches the model, whatever the output limit is."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "The model reasons only from the messages it receives. After each tool call, append both the tool request and its result to the history before the next request.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
+    ],
+    "tags": [
+      "developer-productivity"
+    ]
+  },
+  {
+    "id": "agentic-architecture-015",
+    "chapter": "agentic-architecture",
+    "skill": "agentic-loops",
+    "type": "single",
+    "stem": "*Scenario: You are building an agent that helps engineers explore codebases and automate tasks, using built-in tools (Read, Write, Edit, Bash, Grep, Glob) and MCP servers.*\n\nYour agent always stops after 8 iterations and then reports \"Task completed\". Short tasks work, but longer refactorings are left half finished. What is the best correction?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Raise the limit to 50 iterations, and keep reporting completion at the end",
+        "explanation": "An arbitrary limit is still the main mechanism, and the report can still be false."
+      },
+      {
+        "id": "b",
+        "text": "Stop on \"`end_turn`\", and keep a high cap that reports an incomplete run",
+        "explanation": "Correct. The loop ends when Claude is done, and a capped run is reported honestly."
+      },
+      {
+        "id": "c",
+        "text": "Estimate the iterations from the number of files, and set the limit to match",
+        "explanation": "The number of files doesn't predict the number of steps. It is still a preset limit."
+      },
+      {
+        "id": "d",
+        "text": "Ask Claude to write DONE when it finishes, and search the text for that word",
+        "explanation": "It depends on a natural-language signal that may be missing or appear by accident."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Let `stop_reason` decide when the work is finished. An iteration cap is only a safety net, and reaching it must be reported as incomplete, not as success.",
+    "tags": [
+      "developer-productivity"
+    ]
+  },
+  {
+    "id": "agentic-architecture-016",
+    "chapter": "agentic-architecture",
+    "skill": "task-decomposition",
+    "type": "single",
+    "stem": "*Scenario: You are building an agent that helps engineers explore codebases and automate tasks, using built-in tools (Read, Write, Edit, Bash, Grep, Glob) and MCP servers.*\n\nAn engineer asks the agent to \"document this legacy system\". It has 400 modules and almost no existing documentation. How should the agent break down the work?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Document the modules in alphabetical order, so that none of them is skipped",
+        "explanation": "It is complete, but it ignores priorities and dependencies."
+      },
+      {
+        "id": "b",
+        "text": "Load as many modules as fit in the context and document them all in one pass",
+        "explanation": "It dilutes attention, so the documentation becomes superficial."
+      },
+      {
+        "id": "c",
+        "text": "Map the structure, pick high-impact modules, and adjust the plan as it learns",
+        "explanation": "Correct. It explores first, prioritizes, and stays open to what it finds."
+      },
+      {
+        "id": "d",
+        "text": "Write a full plan for all 400 modules before opening any of the source files",
+        "explanation": "A plan made without exploring rests on assumptions and can't adapt."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "For open-ended work, map the structure first, find the high-impact areas, then follow a prioritized plan that adapts as dependencies are discovered.",
+    "tags": [
+      "developer-productivity"
+    ]
+  }
+]

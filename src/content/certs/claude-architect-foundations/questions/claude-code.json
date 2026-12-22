@@ -1,0 +1,464 @@
+[
+  {
+    "id": "claude-code-001",
+    "chapter": "claude-code",
+    "skill": "claude-md",
+    "type": "single",
+    "stem": "*Scenario: Your team uses Claude Code to generate, refactor, debug and document code.*\n\nClaude Code follows your team's API conventions on your machine, but not for a colleague who has just cloned the repository. You find the conventions in your `~/.claude/CLAUDE.md`. What is the right fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ask the colleague to run `/memory` so that the shared conventions are downloaded",
+        "explanation": "`/memory` shows and opens local memory files. It doesn't sync anything between people."
+      },
+      {
+        "id": "b",
+        "text": "Move the conventions to the project's `CLAUDE.md` and commit it to the repository",
+        "explanation": "Correct. A committed project CLAUDE.md reaches everyone who clones the repository."
+      },
+      {
+        "id": "c",
+        "text": "Add an `@~/.claude/CLAUDE.md` import line to the project's committed `CLAUDE.md`",
+        "explanation": "The path resolves in each person's own home folder. For the colleague the file is missing or different."
+      },
+      {
+        "id": "d",
+        "text": "Move the conventions to `CLAUDE.local.md` in the root of the project repository",
+        "explanation": "`CLAUDE.local.md` is for personal project preferences and belongs in `.gitignore`, so colleagues never get it."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "User-level instructions in `~/.claude/CLAUDE.md` apply only to you. Project-level instructions reach the whole team through version control.",
+    "references": [
+      "https://code.claude.com/docs/en/memory"
+    ],
+    "tags": [
+      "code-generation"
+    ]
+  },
+  {
+    "id": "claude-code-002",
+    "chapter": "claude-code",
+    "skill": "commands-skills",
+    "type": "single",
+    "stem": "*Scenario: Your team uses Claude Code to generate, refactor, debug and document code.*\n\nYour team's `/audit-deps` skill reads hundreds of files and prints long listings. After it runs, Claude loses track of the feature you were working on. Which change to `SKILL.md` addresses this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Move its instructions to `CLAUDE.md`, so they are loaded in every session",
+        "explanation": "This makes things worse: the instructions would always use context, and the output would still land in the conversation."
+      },
+      {
+        "id": "b",
+        "text": "Add `context: fork`, so the skill runs in a separate subagent context",
+        "explanation": "Correct. Isolation keeps the listings away from the feature work."
+      },
+      {
+        "id": "c",
+        "text": "Add `allowed-tools: Read Grep`, so the skill can use only those two tools",
+        "explanation": "This concerns tool permissions. The long listings would still land in the main context."
+      },
+      {
+        "id": "d",
+        "text": "Add argument-hint, so developers name the package they want to audit",
+        "explanation": "It only shows which arguments are expected. It isolates nothing."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "`context: fork` runs a skill in an isolated subagent context, so its verbose output stays out of the main conversation and only the result comes back.\n\n**Guide vs docs:** The exam guide describes `allowed-tools` as a restriction. The current docs say it pre-approves the listed tools while others stay available; `disallowed-tools` blocks tools.",
+    "references": [
+      "https://code.claude.com/docs/en/skills"
+    ],
+    "tags": [
+      "code-generation"
+    ]
+  },
+  {
+    "id": "claude-code-003",
+    "chapter": "claude-code",
+    "skill": "path-rules",
+    "type": "single",
+    "stem": "*Scenario: Your team uses Claude Code to generate, refactor, debug and document code.*\n\nSQL migration files live in a migrations folder inside each of 12 services. Their conventions take 150 lines, and most sessions never touch a migration. How should you store the conventions?",
+    "options": [
+      {
+        "id": "a",
+        "text": "In `.claude/rules/migrations.md` with no frontmatter, separate from `CLAUDE.md`",
+        "explanation": "Without `paths`, the rule loads at every start and uses context in sessions that never touch a migration."
+      },
+      {
+        "id": "b",
+        "text": "In a separate `CLAUDE.md` file placed inside each one of the 12 migrations folders",
+        "explanation": "These load on demand, but you would maintain 12 copies that drift apart."
+      },
+      {
+        "id": "c",
+        "text": "In `docs/migrations.md`, imported with `@docs/migrations.md` from the root `CLAUDE.md`",
+        "explanation": "Imports organize files but load at launch together with CLAUDE.md, so they save no context."
+      },
+      {
+        "id": "d",
+        "text": "In `.claude/rules/migrations.md` with a paths glob such as `**/migrations/*.sql`",
+        "explanation": "Correct. It loads on demand, applies in every service and has a single source."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "A rule file with `paths` frontmatter loads only when Claude works with matching files, wherever they are. One file covers all 12 folders and costs nothing in other sessions.",
+    "references": [
+      "https://code.claude.com/docs/en/memory"
+    ],
+    "tags": [
+      "code-generation"
+    ]
+  },
+  {
+    "id": "claude-code-004",
+    "chapter": "claude-code",
+    "skill": "plan-mode",
+    "type": "single",
+    "stem": "*Scenario: Your team uses Claude Code to generate, refactor, debug and document code.*\n\nWhich of these tasks gains the most from starting in plan mode?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Updating the wording of 30 log messages according to a list that is already approved",
+        "explanation": "Many edits, but mechanical and already decided. There are no alternatives to weigh."
+      },
+      {
+        "id": "b",
+        "text": "Adding a check to one form handler that rejects any end date before the start date",
+        "explanation": "One well-defined condition in one place. Planning would only add time."
+      },
+      {
+        "id": "c",
+        "text": "Fixing a null pointer error in one function, with a stack trace that shows the line",
+        "explanation": "A clear fix in one place. Direct execution is faster and just as safe."
+      },
+      {
+        "id": "d",
+        "text": "Replacing the payment SDK used in 50 files, with two possible integration designs",
+        "explanation": "Correct. Fifty files and two possible designs are the profile plan mode is made for."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Plan mode pays off when a change is large, has several valid approaches or involves architectural decisions. Small, well-understood changes are better done directly.",
+    "references": [
+      "https://code.claude.com/docs/en/permission-modes"
+    ],
+    "tags": [
+      "code-generation"
+    ]
+  },
+  {
+    "id": "claude-code-005",
+    "chapter": "claude-code",
+    "skill": "plan-mode",
+    "type": "single",
+    "stem": "*Scenario: Your team uses Claude Code to generate, refactor, debug and document code.*\n\nYou are planning a framework upgrade in a 300-file repository. Reading files to find usages fills the context before Claude starts writing the plan. What should you do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Open a new session for each folder and write a separate plan in every one of them",
+        "explanation": "Separate plans miss the dependencies between folders, which matter most in a framework upgrade."
+      },
+      {
+        "id": "b",
+        "text": "Leave plan mode and upgrade the files directly, one after another as they are found",
+        "explanation": "It gives up the analysis a large change needs."
+      },
+      {
+        "id": "c",
+        "text": "Send the discovery work to the Explore subagent and plan from its summary",
+        "explanation": "Correct. Verbose discovery stays isolated and the plan gets the findings it needs."
+      },
+      {
+        "id": "d",
+        "text": "Run `/compact` after every few files so that the session can continue reading",
+        "explanation": "Each compaction can lose findings, and the bulky reads still pass through the main session."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "The Explore subagent reads files in its own context and returns a summary. The main session keeps its space for the plan.",
+    "references": [
+      "https://code.claude.com/docs/en/sub-agents"
+    ],
+    "tags": [
+      "code-generation"
+    ]
+  },
+  {
+    "id": "claude-code-006",
+    "chapter": "claude-code",
+    "skill": "iterative-refinement",
+    "type": "single",
+    "stem": "*Scenario: Your team uses Claude Code to generate, refactor, debug and document code.*\n\nYou ask Claude to convert free-text log lines into structured events. You have rewritten the prose description three times, and each run still interprets some lines differently. What should you try next?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Give two or three sample log lines, each with the exact event you expect",
+        "explanation": "Correct. Examples remove the ambiguity that three prose versions left behind."
+      },
+      {
+        "id": "b",
+        "text": "Switch to plan mode so that Claude proposes the approach before converting",
+        "explanation": "Plan mode helps choose an approach. Here the unclear part is the transformation itself."
+      },
+      {
+        "id": "c",
+        "text": "Ask Claude to restate the requirements in its own words before it starts",
+        "explanation": "A paraphrase is still prose and can hide the same differences in interpretation."
+      },
+      {
+        "id": "d",
+        "text": "Write a longer description that defines every term used in the log lines",
+        "explanation": "A fourth prose version has the same weakness: it can be read in more than one way."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "When prose keeps being interpreted differently, concrete input/output examples are the most effective way to show the transformation you want.",
+    "tags": [
+      "code-generation"
+    ]
+  },
+  {
+    "id": "claude-code-007",
+    "chapter": "claude-code",
+    "skill": "commands-skills",
+    "type": "single",
+    "stem": "*Scenario: You are building an agent that helps engineers explore codebases and automate tasks, using built-in tools (Read, Write, Edit, Bash, Grep, Glob) and MCP servers.*\n\nYour team shares a `/scaffold` skill in `.claude/skills/`. You want your own version with extra steps, without affecting colleagues, and you still want to use the team version. What should you do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add your extra steps to the project's `CLAUDE.md` file",
+        "explanation": "It applies to every colleague in every session, not only when you run the skill."
+      },
+      {
+        "id": "b",
+        "text": "Edit the project skill and leave your change uncommitted",
+        "explanation": "You lose the team version locally and could commit the change by accident."
+      },
+      {
+        "id": "c",
+        "text": "Create a skill with a different name in `~/.claude/skills/`",
+        "explanation": "Correct. Your variant stays private and both versions remain usable."
+      },
+      {
+        "id": "d",
+        "text": "Create a skill with the same name in `~/.claude/skills/`",
+        "explanation": "The names collide, so you can't use the two separately."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Personal skills live in `~/.claude/skills/` and aren't shared. A different name keeps the team's skill available next to yours.",
+    "references": [
+      "https://code.claude.com/docs/en/skills"
+    ],
+    "tags": [
+      "developer-productivity"
+    ]
+  },
+  {
+    "id": "claude-code-008",
+    "chapter": "claude-code",
+    "skill": "ci-cd",
+    "type": "single",
+    "stem": "*Scenario: You are integrating Claude Code into a CI/CD pipeline that reviews pull requests, generates tests and posts feedback.*\n\nA CI job runs `claude -p` to review pull requests, then uses regular expressions to turn the prose into inline comments. It breaks whenever the wording changes. What is the most robust solution?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Use `--output-format stream-json` without giving a schema",
+        "explanation": "It structures the run's events, not the content of the findings, which stays free text."
+      },
+      {
+        "id": "b",
+        "text": "Use `--output-format json` together with `--json-schema`",
+        "explanation": "Correct. The schema defines the structure the script depends on."
+      },
+      {
+        "id": "c",
+        "text": "Use a second `claude -p` call to convert the prose to JSON",
+        "explanation": "It doubles the cost, and the conversion has the same lack of guarantees."
+      },
+      {
+        "id": "d",
+        "text": "Use `--append-system-prompt` to require JSON-only replies",
+        "explanation": "An instruction doesn't guarantee structure. Extra text or missing fields are still possible."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "`--output-format json` with `--json-schema` returns findings in a structure you define, so the script reads fields instead of guessing from prose.",
+    "references": [
+      "https://code.claude.com/docs/en/headless"
+    ],
+    "tags": [
+      "ci-cd"
+    ]
+  },
+  {
+    "id": "claude-code-009",
+    "chapter": "claude-code",
+    "skill": "ci-cd",
+    "type": "single",
+    "stem": "*Scenario: You are integrating Claude Code into a CI/CD pipeline that reviews pull requests, generates tests and posts feedback.*\n\nAn automated fix job sometimes loops for an hour and becomes expensive. You want Claude Code itself to stop such a run at defined limits. What should you add?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A timeout on the CI job's runner",
+        "explanation": "It stops the process from outside and ignores cost. The requirement is that Claude Code stops itself."
+      },
+      {
+        "id": "b",
+        "text": "`--system-prompt` with a cost warning",
+        "explanation": "It replaces the default prompt with a request to the model. It enforces nothing."
+      },
+      {
+        "id": "c",
+        "text": "`--max-turns` and `--max-budget-usd`",
+        "explanation": "Correct. These are the built-in limits for turns and spend."
+      },
+      {
+        "id": "d",
+        "text": "`--output-format json` to log the cost",
+        "explanation": "It shows the cost after the run but stops nothing."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "`--max-turns` and `--max-budget-usd` cap a non-interactive run from inside Claude Code: one limits agentic turns, the other the estimated spend.\n\n**Note:** The budget is checked after each response, so the final spend can pass the cap slightly.",
+    "references": [
+      "https://code.claude.com/docs/en/cli-reference"
+    ],
+    "tags": [
+      "ci-cd"
+    ]
+  },
+  {
+    "id": "claude-code-010",
+    "chapter": "claude-code",
+    "skill": "ci-cd",
+    "type": "single",
+    "stem": "*Scenario: You are integrating Claude Code into a CI/CD pipeline that reviews pull requests, generates tests and posts feedback.*\n\nAutomated reviews comment on generated files and post too many minor style remarks. You want to change this for reviews only, without affecting developers' normal Claude Code sessions. Where should the instructions go?",
+    "options": [
+      {
+        "id": "a",
+        "text": "In `.claude/rules/review.md` without a paths field",
+        "explanation": "Without `paths`, the rule loads in every developer's sessions."
+      },
+      {
+        "id": "b",
+        "text": "In `REVIEW.md` at the root of the repository",
+        "explanation": "Correct. It changes reviews without touching anyone's normal sessions."
+      },
+      {
+        "id": "c",
+        "text": "In `CLAUDE.md` at the root of the repository",
+        "explanation": "It also loads in normal sessions, which is what you wanted to avoid."
+      },
+      {
+        "id": "d",
+        "text": "In a deny rule for generated files in settings",
+        "explanation": "It blocks access in normal sessions too, and it doesn't limit style remarks."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "`REVIEW.md` holds repository instructions for code review only: what to flag, what to skip and how many minor remarks to post.",
+    "references": [
+      "https://code.claude.com/docs/en/code-review-customize"
+    ],
+    "tags": [
+      "ci-cd"
+    ]
+  },
+  {
+    "id": "claude-code-011",
+    "chapter": "claude-code",
+    "skill": "claude-md",
+    "type": "single",
+    "stem": "*Scenario: You are integrating Claude Code into a CI/CD pipeline that reviews pull requests, generates tests and posts feedback.*\n\nIn your repository, Claude Code must never edit files under `infra/prod/`, and the formatter must run after every file edit. Both are mandatory. Which configuration fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Two `CLAUDE.md` rules, both marked as mandatory at the beginning of the file",
+        "explanation": "CLAUDE.md guides but doesn't enforce. Neither requirement is guaranteed."
+      },
+      {
+        "id": "b",
+        "text": "A deny permission rule for `infra/prod/`, and a `CLAUDE.md` rule for the formatter",
+        "explanation": "The first half is right, but an instruction doesn't guarantee that the formatter always runs."
+      },
+      {
+        "id": "c",
+        "text": "A deny permission rule for `infra/prod/`, and a `PostToolUse` hook for the formatter",
+        "explanation": "Correct. Both requirements are enforced rather than requested."
+      },
+      {
+        "id": "d",
+        "text": "A `CLAUDE.md` rule for `infra/prod/`, and a `PostToolUse` hook for the formatter",
+        "explanation": "The formatter is guaranteed, but the prohibition is only guidance the model can miss."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Match the mechanism to the requirement: a permission rule for a prohibition, a hook for an action that must run every time, CLAUDE.md for preferences.",
+    "references": [
+      "https://code.claude.com/docs/en/permissions"
+    ],
+    "tags": [
+      "ci-cd"
+    ]
+  },
+  {
+    "id": "claude-code-012",
+    "chapter": "claude-code",
+    "skill": "iterative-refinement",
+    "type": "single",
+    "stem": "*Scenario: You are integrating Claude Code into a CI/CD pipeline that reviews pull requests, generates tests and posts feedback.*\n\nClaude generated a caching module, and three tests fail: expiry, eviction order and concurrent writes. All three involve the same shared state, and fixing one has already broken another. How should you give feedback?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Describe all three failures in one message and ask for a combined fix",
+        "explanation": "Correct. The failures share state, so they need one combined solution."
+      },
+      {
+        "id": "b",
+        "text": "Ask Claude to rewrite the module without showing it which tests fail",
+        "explanation": "It discards the most useful signal: the concrete test failures."
+      },
+      {
+        "id": "c",
+        "text": "Report the failures one at a time and confirm each fix before the next",
+        "explanation": "This suits independent problems. Here each fix breaks another."
+      },
+      {
+        "id": "d",
+        "text": "Open three parallel sessions and give each of them one failing test",
+        "explanation": "Three isolated solutions for the same shared state will conflict."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "When problems interact, give Claude all of them in one message so that it can find a solution that satisfies every constraint. Fix independent problems one at a time.",
+    "tags": [
+      "ci-cd"
+    ]
+  }
+]

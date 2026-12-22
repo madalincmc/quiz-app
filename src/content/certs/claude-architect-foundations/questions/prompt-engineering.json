@@ -1,0 +1,443 @@
+[
+  {
+    "id": "prompt-engineering-001",
+    "chapter": "prompt-engineering",
+    "skill": "explicit-criteria",
+    "type": "single",
+    "stem": "*Scenario: You are integrating Claude Code into a CI/CD pipeline that reviews pull requests, generates tests and posts feedback.*\n\nYour review prompt says \"Be conservative and report only high-confidence issues.\" Developers still see many irrelevant comments. What change is most likely to improve precision?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Strengthen the wording to \"Report only issues that are certainly real\"",
+        "explanation": "It is the same vague instruction, only stronger."
+      },
+      {
+        "id": "b",
+        "text": "List which issue types to report and which to skip, with specific criteria",
+        "explanation": "Correct. Specific categories tell Claude exactly what matters."
+      },
+      {
+        "id": "c",
+        "text": "Limit each review to five comments, so that fewer irrelevant ones appear",
+        "explanation": "It reduces the volume, not the proportion, and may drop the real problems."
+      },
+      {
+        "id": "d",
+        "text": "Ask for a confidence score from 1 to 10 and discard any finding below 8",
+        "explanation": "Self-reported confidence is poorly calibrated, so irrelevant comments can still score 9."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Precision improves with explicit criteria: which categories to report, which to skip and what counts as each. General advice such as \"be conservative\" defines nothing.",
+    "tags": [
+      "ci-cd"
+    ]
+  },
+  {
+    "id": "prompt-engineering-002",
+    "chapter": "prompt-engineering",
+    "skill": "explicit-criteria",
+    "type": "single",
+    "stem": "*Scenario: You are integrating Claude Code into a CI/CD pipeline that reviews pull requests, generates tests and posts feedback.*\n\nSecurity and bug findings are accurate, but 60% of the \"outdated comment\" findings are wrong. Developers have started to ignore every review comment. What should you do first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Turn off all the automated reviews until every category is accurate",
+        "explanation": "You also lose the accurate security and bug findings."
+      },
+      {
+        "id": "b",
+        "text": "Label the outdated comment findings as low severity and keep posting",
+        "explanation": "The noise remains, and developers keep ignoring everything."
+      },
+      {
+        "id": "c",
+        "text": "Turn off the outdated comment category while you improve its prompt",
+        "explanation": "Correct. Trust in the accurate categories recovers while you fix the problem."
+      },
+      {
+        "id": "d",
+        "text": "Ask developers to mark wrong findings so you can collect more data",
+        "explanation": "It asks for effort from people who have already lost trust, and the noise continues."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "One noisy category undermines trust in the accurate ones. Turn it off, improve its prompt, then bring it back.",
+    "tags": [
+      "ci-cd"
+    ]
+  },
+  {
+    "id": "prompt-engineering-003",
+    "chapter": "prompt-engineering",
+    "skill": "few-shot",
+    "type": "single",
+    "stem": "*Scenario: You are integrating Claude Code into a CI/CD pipeline that reviews pull requests, generates tests and posts feedback.*\n\nYour prompt describes in detail what each finding must contain. Even so, some findings have a location and a concrete fix, while others are vague. What is the most effective next step?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add two to four complete example findings that show the expected detail",
+        "explanation": "Correct. Complete examples show the expected level of detail directly."
+      },
+      {
+        "id": "b",
+        "text": "Run each review three times and keep the findings with the most detail",
+        "explanation": "It triples the cost and selects by length, not quality."
+      },
+      {
+        "id": "c",
+        "text": "Extend the instructions with a longer definition of an actionable finding",
+        "explanation": "The instructions are already detailed and still give uneven results."
+      },
+      {
+        "id": "d",
+        "text": "Lower the number of files per review, so that each finding gets more room",
+        "explanation": "This helps with diluted attention, but it doesn't show what a good finding looks like."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "When detailed instructions still give uneven results, two to four targeted few-shot examples are the most effective way to get consistent output.",
+    "tags": [
+      "ci-cd"
+    ]
+  },
+  {
+    "id": "prompt-engineering-004",
+    "chapter": "prompt-engineering",
+    "skill": "multi-pass-review",
+    "type": "single",
+    "stem": "*Scenario: You are integrating Claude Code into a CI/CD pipeline that reviews pull requests, generates tests and posts feedback.*\n\nOne Claude session writes a feature and then reviews its own code. It rarely finds problems, although human reviewers do. What is the most effective improvement?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Turn on extended thinking for the review step inside the same session",
+        "explanation": "It is more reasoning from the same assumptions."
+      },
+      {
+        "id": "b",
+        "text": "Ask the same session to review again as a strict and skeptical reviewer",
+        "explanation": "The role changes, but the context with the original justifications stays."
+      },
+      {
+        "id": "c",
+        "text": "Run `/compact` in the same session before the review, to free up context",
+        "explanation": "The summary keeps exactly those decisions and their reasons."
+      },
+      {
+        "id": "d",
+        "text": "Review the change in a separate instance that hasn't seen the reasoning",
+        "explanation": "Correct. Without the original reasoning, the reviewer questions the code more easily."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "A session that wrote the code keeps the reasoning behind it and rarely questions its own choices. An independent instance reviews with fresh eyes.",
+    "tags": [
+      "ci-cd"
+    ]
+  },
+  {
+    "id": "prompt-engineering-005",
+    "chapter": "prompt-engineering",
+    "skill": "multi-pass-review",
+    "type": "single",
+    "stem": "*Scenario: You are integrating Claude Code into a CI/CD pipeline that reviews pull requests, generates tests and posts feedback.*\n\nYou already review each file of a pull request in its own pass, and local issues are caught well. But you miss cases where a changed function breaks callers in other files. What should you add?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A single pass that reviews all of the files, in place of the current ones",
+        "explanation": "It brings back diluted attention and loses the per-file quality you have."
+      },
+      {
+        "id": "b",
+        "text": "A separate pass that examines the data flow and calls between files",
+        "explanation": "Correct. A dedicated pass sees the relationships that per-file passes can't."
+      },
+      {
+        "id": "c",
+        "text": "A final step that merges the per-file findings and removes duplicates",
+        "explanation": "It combines results that never contained the problem."
+      },
+      {
+        "id": "d",
+        "text": "A second pass over each file, to catch what the first pass had missed",
+        "explanation": "It repeats the same local view."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Large reviews need two kinds of pass: one per file for local issues and a separate one across files for data flow and calls between them.",
+    "tags": [
+      "ci-cd"
+    ]
+  },
+  {
+    "id": "prompt-engineering-006",
+    "chapter": "prompt-engineering",
+    "skill": "few-shot",
+    "type": "single",
+    "stem": "*Scenario: You are building a system that extracts data from unstructured documents and validates it against JSON schemas.*\n\nExtraction works on contracts that list payment terms in a table. When the terms appear inside a paragraph, the field is often returned as null even though the information is there. What should you do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add examples that show correct extraction from both tables and paragraphs",
+        "explanation": "Correct. Examples of both forms fix the missed paragraphs."
+      },
+      {
+        "id": "b",
+        "text": "Make the payment terms field required, so that it can't be returned as null",
+        "explanation": "It forces a value even in contracts that don't have the term, which invites invention."
+      },
+      {
+        "id": "c",
+        "text": "Convert every contract paragraph to a table before running the extraction",
+        "explanation": "It moves the problem to the conversion step, which has to understand the same paragraphs."
+      },
+      {
+        "id": "d",
+        "text": "Retry the request whenever the payment terms field comes back as null",
+        "explanation": "Without new guidance the model repeats the mistake, and correct nulls are retried for nothing."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Few-shot examples covering varied document structures show the model where information can appear, and they let it generalize to new layouts.",
+    "tags": [
+      "data-extraction"
+    ]
+  },
+  {
+    "id": "prompt-engineering-007",
+    "chapter": "prompt-engineering",
+    "skill": "structured-output",
+    "type": "single",
+    "stem": "*Scenario: You are building a system that extracts data from unstructured documents and validates it against JSON schemas.*\n\nYou receive invoices, contracts and delivery notes, and you don't know the type in advance. Each has its own extraction tool. Sometimes Claude answers in text instead of calling a tool. Which setting guarantees structured output while Claude picks the right schema?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`tool_choice: {\"type\": \"any\"}`",
+        "explanation": "Correct. Structured output is guaranteed, and Claude still picks the matching schema."
+      },
+      {
+        "id": "b",
+        "text": "`tool_choice: {\"type\": \"none\"}`",
+        "explanation": "It forbids tool calls, so it rules out structured output through tools."
+      },
+      {
+        "id": "c",
+        "text": "`tool_choice: {\"type\": \"tool\", \"name\": \"extract_invoice\"}`",
+        "explanation": "It guarantees a call but applies the invoice schema to contracts too."
+      },
+      {
+        "id": "d",
+        "text": "`tool_choice: {\"type\": \"auto\"}`",
+        "explanation": "This is the current behavior: Claude may answer in text."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "`tool_choice` `any` requires a tool call but leaves the choice to Claude. That fits several schemas and an unknown document type.\n\n**Guide vs docs:** The current docs say that Opus 5.5 and 5.6, Sonnet 5.5 and 5.6, and Fable 5.1 and 5.2 reject `any` with a 400 error. For the exam, follow the behavior in the guide.",
+    "references": [
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+    ],
+    "tags": [
+      "data-extraction"
+    ]
+  },
+  {
+    "id": "prompt-engineering-008",
+    "chapter": "prompt-engineering",
+    "skill": "structured-output",
+    "type": "single",
+    "stem": "*Scenario: You are building a system that extracts data from unstructured documents and validates it against JSON schemas.*\n\nSome invoices have no purchase order number. The schema defines `po_number` as a required string, and Claude fills in plausible but invented numbers. What is the best fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tell Claude in the prompt never to invent a value for any required field",
+        "explanation": "It contradicts the schema: the field is still required, so something must go in it."
+      },
+      {
+        "id": "b",
+        "text": "Retry the extraction until two consecutive runs return the same number",
+        "explanation": "The number isn't in the document. Two runs can invent the same value."
+      },
+      {
+        "id": "c",
+        "text": "Add a pattern to `po_number`, so that only correctly formatted values pass",
+        "explanation": "Claude will invent numbers in the right format, which are harder to spot."
+      },
+      {
+        "id": "d",
+        "text": "Make `po_number` nullable, so that Claude can return null when it is absent",
+        "explanation": "Correct. The schema allows an honest answer, so there is no pressure to invent."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Required fields push the model to produce something. If a source may not contain the information, make the field nullable so that \"absent\" is a valid answer.",
+    "tags": [
+      "data-extraction"
+    ]
+  },
+  {
+    "id": "prompt-engineering-009",
+    "chapter": "prompt-engineering",
+    "skill": "validation-retry",
+    "type": "single",
+    "stem": "*Scenario: You are building a system that extracts data from unstructured documents and validates it against JSON schemas.*\n\nAll invoice extractions pass strict JSON schema validation, yet in some the line items don't add up to the total. How should you detect this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Extract each invoice twice, and accept it if both runs are identical",
+        "explanation": "Both runs can repeat the same mistake, and the invoice itself may be inconsistent."
+      },
+      {
+        "id": "b",
+        "text": "Make the schema stricter, by limiting the range allowed for each amount",
+        "explanation": "A schema checks form and range, not the relationship between fields."
+      },
+      {
+        "id": "c",
+        "text": "Extract both the stated total and a calculated total, and flag differences",
+        "explanation": "Correct. Comparing the two values exposes an error the schema can't see."
+      },
+      {
+        "id": "d",
+        "text": "Replace the stated total with the sum of the extracted line items",
+        "explanation": "It hides the discrepancy, and it may replace a correct value when a line item was missed."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Strict schemas remove syntax errors, not semantic ones. Extracting a stated and a calculated total makes the inconsistency visible.",
+    "tags": [
+      "data-extraction"
+    ]
+  },
+  {
+    "id": "prompt-engineering-010",
+    "chapter": "prompt-engineering",
+    "skill": "validation-retry",
+    "type": "single",
+    "stem": "*Scenario: You are building a system that extracts data from unstructured documents and validates it against JSON schemas.*\n\nTwo extractions fail validation. In the first, a date is in the wrong format. In the second, a price is missing because it appears only in an annex that you weren't sent. How should you handle them?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Retry both with the original prompt, because model outputs vary between runs",
+        "explanation": "Without the specific error, a correction is luck, and the price is still missing."
+      },
+      {
+        "id": "b",
+        "text": "Retry the first with the specific error, and report the second as missing data",
+        "explanation": "Correct. Each failure gets the treatment that can actually work."
+      },
+      {
+        "id": "c",
+        "text": "Send both to human review, because validation errors are never safe to retry",
+        "explanation": "It uses human time on a format error that the model corrects easily."
+      },
+      {
+        "id": "d",
+        "text": "Retry both, and include the document, the failed output and the exact error",
+        "explanation": "The method is right for the first. For the second it wastes calls and invites an invented price."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Retry with the specific error works for format and structure problems. It can't produce information that the source doesn't contain.",
+    "tags": [
+      "data-extraction"
+    ]
+  },
+  {
+    "id": "prompt-engineering-011",
+    "chapter": "prompt-engineering",
+    "skill": "batch-processing",
+    "type": "single",
+    "stem": "*Scenario: You are building a system that extracts data from unstructured documents and validates it against JSON schemas.*\n\nDocuments arrive continuously, and each result is due within 36 hours of arrival. You use the Message Batches API, which can take up to 24 hours. Your post-processing takes 2 hours. Which submission schedule is the least frequent one that always meets the deadline?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Every 8 hours",
+        "explanation": "Correct. 8 + 24 + 2 = 34 hours, within the deadline."
+      },
+      {
+        "id": "b",
+        "text": "Every 12 hours",
+        "explanation": "12 + 24 + 2 = 38 hours, over the deadline."
+      },
+      {
+        "id": "c",
+        "text": "Every 24 hours",
+        "explanation": "24 + 24 + 2 = 50 hours, far over the deadline."
+      },
+      {
+        "id": "d",
+        "text": "Every 4 hours",
+        "explanation": "It meets the deadline (30 hours) but submits twice as often as needed."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Worst case = submission interval + 24 hours of batch processing + 2 hours of post-processing. To stay within 36 hours, the interval can be at most 10 hours.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+    ],
+    "tags": [
+      "data-extraction"
+    ]
+  },
+  {
+    "id": "prompt-engineering-012",
+    "chapter": "prompt-engineering",
+    "skill": "batch-processing",
+    "type": "single",
+    "stem": "*Scenario: You are building a system that extracts data from unstructured documents and validates it against JSON schemas.*\n\nIn a batch of 1,000 documents, 37 requests fail because the documents exceed the context limit. What is the most efficient way to finish the job?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Find the 37 by `custom_id` and resubmit them unchanged in a new batch",
+        "explanation": "They will fail again: the documents are just as long."
+      },
+      {
+        "id": "b",
+        "text": "Split all 1,000 documents into chunks and resubmit the complete batch",
+        "explanation": "You pay again for 963 documents that already succeeded."
+      },
+      {
+        "id": "c",
+        "text": "Find the 37 by their position in the results file, then chunk and resubmit",
+        "explanation": "Result order isn't guaranteed. Match results by `custom_id`."
+      },
+      {
+        "id": "d",
+        "text": "Find the 37 by `custom_id`, split them into chunks and resubmit only those",
+        "explanation": "Correct. It fixes the cause and pays only for the 37 documents."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "`custom_id` links each result to its request. Resubmit only the failed documents, and change what made them fail.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+    ],
+    "tags": [
+      "data-extraction"
+    ]
+  }
+]
